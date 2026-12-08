@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="HIROcamera" />
-  <title>HIROcamera v2.1 - 工事写真・黒板・PDFプレビュー</title>
+  <title>HIROcamera v2.2 - マイ工事・マイ黒板・工程カスタム・PDFプレビュー</title>
   <style>
     :root {
       --bg-dark: #0b1120;
@@ -97,7 +97,7 @@
     }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .form-label {
@@ -113,9 +113,9 @@
       background: #0f172a;
       border: 1px solid #334155;
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       outline: none;
     }
 
@@ -127,10 +127,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       border: none;
       border-radius: 10px;
-      padding: 11px 14px;
+      padding: 10px 13px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -145,7 +145,7 @@
     .btn-red { background: var(--accent-red); color: #fff; }
     .btn-cyan { background: #0284c7; color: #fff; }
     .btn-ghost { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
-    .btn-sm { padding: 7px 10px; font-size: 11px; border-radius: 8px; }
+    .btn-sm { padding: 6px 9px; font-size: 11px; border-radius: 8px; }
 
     /* ===== MAIN CAMERA APP ===== */
     #appMain {
@@ -165,8 +165,8 @@
       padding-bottom: 6px;
       padding-left: 10px;
       padding-right: 10px;
-      background: rgba(11, 17, 32, 0.92);
-      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+      background: rgba(11, 17, 32, 0.94);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.75);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -198,7 +198,7 @@
       border: 1px solid #0284c7;
       padding: 1px 6px;
       border-radius: 6px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .board-mode-pills {
@@ -237,7 +237,7 @@
       cursor: pointer;
     }
 
-    /* 工事名切替バー (1段目) */
+    /* 工事名切替バー (1段目：マイ工事自動反映) */
     .project-strip {
       display: flex;
       align-items: center;
@@ -275,22 +275,22 @@
       background: #2563eb;
       border-color: #60a5fa;
       color: #fff;
-      box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
     }
 
     .proj-add-chip {
       flex-shrink: 0;
-      background: rgba(59, 130, 246, 0.15);
+      background: rgba(59, 130, 246, 0.16);
       border: 1px dashed #3b82f6;
       color: #60a5fa;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 5px 9px;
       border-radius: 99px;
       cursor: pointer;
     }
 
-    /* 9工種切替バー (2段目) */
+    /* 工種・マイ黒板切替バー (2段目：基本9工種 + マイ黒板・追加黒板自動反映) */
     .worktype-strip {
       display: flex;
       align-items: center;
@@ -313,11 +313,29 @@
       white-space: nowrap;
     }
 
+    .wt-chip.is-custom {
+      border-color: #d97706;
+      color: #fde68a;
+    }
+
     .wt-chip.active {
       background: #10b981;
       border-color: #6ee7b7;
       color: #022c22;
       font-weight: 800;
+    }
+
+    .wt-add-chip {
+      flex-shrink: 0;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px dashed #10b981;
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     /* Viewfinder & Overlay Board */
@@ -439,7 +457,7 @@
     }
 
     .mini-fab {
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.84);
       border: 1px solid #475569;
       color: #fff;
       border-radius: 8px;
@@ -464,7 +482,7 @@
       gap: 8px;
     }
 
-    /* 連動工程ボタン (3段目) */
+    /* 連動工程ボタン (3段目：工程の追加・削除が即反映) */
     .step-strip {
       display: flex;
       align-items: center;
@@ -492,6 +510,19 @@
       border-color: #fcd34d;
       color: #000;
       font-weight: 800;
+    }
+
+    .step-edit-chip {
+      flex-shrink: 0;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px dashed #f59e0b;
+      color: #fcd34d;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     /* Shutter & Export Bar */
@@ -659,6 +690,36 @@
       gap: 6px;
     }
 
+    .step-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .step-edit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+
+    .step-edit-pill button {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      cursor: pointer;
+    }
+
     .photo-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -803,9 +864,9 @@
     <div class="gate-card">
       <div class="gate-logo">
         <span>📷 HIROcamera</span>
-        <span class="gate-badge">v2.1 PDFプレビュー対応</span>
+        <span class="gate-badge">v2.2 自由追加・完全連動版</span>
       </div>
-      <div class="gate-sub">現場写真・電子黒板・自動棲み分けPDF出力システム</div>
+      <div class="gate-sub">マイ工事・マイ黒板・工程カスタム・自動棲み分けPDF</div>
 
       <!-- 申請フォーム -->
       <div id="gateFormBox">
@@ -858,12 +919,12 @@
 
   <!-- ===== 2. MAIN CAMERA WORKSPACE ===== -->
   <div id="appMain" class="hidden">
-    <!-- Top Header + 工事切替 + 9工種切替 -->
+    <!-- Top Header + マイ工事バー + 工種・マイ黒板バー -->
     <div class="top-bar">
       <div class="top-row-1">
         <div class="app-title-wrap">
           <span class="app-title">HIROcamera</span>
-          <span class="ver-pill">v2.1</span>
+          <span class="ver-pill">v2.2</span>
         </div>
 
         <div class="board-mode-pills">
@@ -875,10 +936,10 @@
         <button id="btnOpenMenu" class="menu-btn">☰ メニュー</button>
       </div>
 
-      <!-- 1段目：工事名切替バー -->
+      <!-- 1段目：マイ工事切替バー（登録すると自動反映） -->
       <div class="project-strip" id="projectStrip"></div>
 
-      <!-- 2段目：9工種切替バー -->
+      <!-- 2段目：工種＆マイ黒板切替バー（追加・登録すると自動反映） -->
       <div class="worktype-strip" id="workTypeStrip"></div>
     </div>
 
@@ -923,12 +984,12 @@
           <div class="board-cell-lbl">撮影日</div>
           <div class="board-cell-val" id="bdDateAndMaker">2026/12/09 株式会社HIRO建設</div>
         </div>
-        <div class="board-edit-hint">✎ タップで黒板編集 ／ ドラッグで移動</div>
+        <div class="board-edit-hint">✎ タップで黒板・工程編集 ／ ドラッグで移動</div>
       </div>
 
       <!-- Right Floating Quick Tools -->
       <div class="board-size-ctrl">
-        <button id="btnEditBoardQuick" class="mini-fab">✎ 黒板編集</button>
+        <button id="btnEditBoardQuick" class="mini-fab">✎ 黒板・工程編集</button>
         <button id="btnToggleBoardSize" class="mini-fab">🔍 サイズ切替</button>
         <button id="btnSwitchCamera" class="mini-fab">🔄 カメラ切替</button>
       </div>
@@ -936,7 +997,7 @@
 
     <!-- Bottom Controls: 連動工程ボタン + シャッター + PDF/Excel保存 -->
     <div class="bottom-dock">
-      <!-- 3段目：選択中の工種に連動する工程ボタン -->
+      <!-- 3段目：選択中の工種に連動する工程ボタン（追加・削除すると即反映） -->
       <div class="step-strip" id="stepStrip"></div>
 
       <!-- 4段目：写真一覧・シャッター・PDF/Excel出力 -->
@@ -965,31 +1026,34 @@
     </div>
   </div>
 
-  <!-- ===== 3. MODAL: 黒板内容・カラー・マイ黒板編集 ===== -->
+  <!-- ===== 3. MODAL: 黒板編集・マイ黒板追加（ホーム上部バーに自動反映） ===== -->
   <div id="modalBoardEdit" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <span>✎ 黒板内容の編集・プリセット</span>
+        <span>✎ 黒板編集・マイ黒板登録（上部バー連動）</span>
         <button class="btn btn-ghost btn-sm" data-close="modalBoardEdit">閉じる</button>
       </div>
       <div class="modal-body">
-        <div class="form-group">
-          <label class="form-label">工事名（現在の選択工事）</label>
-          <input id="editProject" type="text" class="form-input" />
+        <div class="card-box" style="background:#172554;border-color:#3b82f6;padding:10px;">
+          <div style="font-size:11px;color:#bfdbfe;line-height:1.4;">
+            <strong>★ マイ黒板に登録</strong>を押すと、ホーム画面上部の「工種バー」に新しいボタンとして自動追加され、PDFもその工種名で独立して棲み分けされます。
+          </div>
         </div>
+
         <div class="grid-2">
           <div class="form-group">
-            <label class="form-label">分類工種（棲み分けキー）</label>
-            <select id="editWorkCat" class="form-input"></select>
+            <label class="form-label">上部バーのタブ名（棲み分け名）</label>
+            <input id="editTabLabel" type="text" class="form-input" placeholder="例：鉄部塗装 / 電気設備" />
           </div>
           <div class="form-group">
             <label class="form-label">黒板の工種表記</label>
-            <input id="editWorkTitle" type="text" class="form-input" />
+            <input id="editWorkTitle" type="text" class="form-input" placeholder="例：鉄部塗装工事" />
           </div>
         </div>
+
         <div class="grid-2">
           <div class="form-group">
-            <label class="form-label">工　程</label>
+            <label class="form-label">現在の工程</label>
             <input id="editStep" type="text" class="form-input" />
           </div>
           <div class="form-group">
@@ -997,10 +1061,12 @@
             <input id="editLocation" type="text" class="form-input" />
           </div>
         </div>
+
         <div class="form-group">
           <label class="form-label">施工内容・備考</label>
           <input id="editDetail" type="text" class="form-input" />
         </div>
+
         <div class="grid-2">
           <div class="form-group">
             <label class="form-label">撮影日</label>
@@ -1021,42 +1087,54 @@
           </div>
         </div>
 
-        <div class="grid-2">
-          <button id="btnSaveBoardEdit" class="btn btn-primary">✓ 黒板に反映する</button>
-          <button id="btnSaveCustomBoard" class="btn btn-amber">★ マイ黒板に登録</button>
+        <!-- この工種の工程ボタン編集（追加・削除が下部バーへ即反映） -->
+        <div class="card-box">
+          <div style="font-size:12px;font-weight:800;color:#fcd34d;margin-bottom:6px;">
+            🔘 この工種の工程ボタン一覧（追加・削除でホーム下部バーに即反映）
+          </div>
+          <div id="editStepsTagList" class="step-tag-list" style="margin-bottom:8px;"></div>
+          <div style="display:flex;gap:6px;">
+            <input id="newStepInput" type="text" class="form-input" placeholder="追加する工程名（例：ケレン2種 / 膜厚測定）" style="padding:7px 10px;font-size:12px;" />
+            <button id="btnAddStepToCurrent" type="button" class="btn btn-amber btn-sm" style="white-space:nowrap;">＋ 工程追加</button>
+          </div>
         </div>
 
-        <!-- マイ黒板一覧 -->
-        <div class="card-box" style="margin-top:4px;">
-          <div style="font-size:12px;font-weight:800;margin-bottom:6px;">★ 登録済みマイ黒板（タップで即切替）</div>
-          <div id="customBoardList" style="display:flex;flex-direction:column;gap:6px;"></div>
+        <div class="grid-2">
+          <button id="btnSaveBoardEdit" class="btn btn-primary">✓ この工種に上書き反映</button>
+          <button id="btnSaveAsNewWorkType" class="btn btn-amber">★ マイ黒板に新規追加</button>
+        </div>
+
+        <!-- 登録済み工種・マイ黒板一覧 -->
+        <div class="card-box">
+          <div style="font-size:12px;font-weight:800;margin-bottom:6px;">📋 ホーム上部バーに表示中の工種・マイ黒板一覧</div>
+          <div id="workTypeManageList" style="display:flex;flex-direction:column;gap:6px;"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===== 4. MODAL: 工事名の追加・管理 ===== -->
+  <!-- ===== 4. MODAL: マイ工事の追加・管理（ホーム上部バーに自動反映） ===== -->
   <div id="modalProjects" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <span>🏗️ 工事名の追加・切替管理</span>
+        <span>🏗️ マイ工事の登録・管理（ホーム上部バー連動）</span>
         <button class="btn btn-ghost btn-sm" data-close="modalProjects">閉じる</button>
       </div>
       <div class="modal-body">
         <div class="card-box">
-          <div style="font-size:12px;font-weight:800;margin-bottom:8px;">＋ 新しい工事を追加（A工事・B工事など）</div>
+          <div style="font-size:12px;font-weight:800;color:#93c5fd;margin-bottom:6px;">★ マイ工事に新規登録（上部バーへ自動反映＆PDF自動棲み分け）</div>
           <div class="form-group">
-            <label class="form-label">工事名（PDFファイル名・黒板に表示されます）</label>
+            <label class="form-label">工事名（ホーム上部バー・黒板・PDFファイル名に反映）</label>
             <input id="newProjName" type="text" class="form-input" placeholder="例：市営二葉住宅外装改修工事" />
           </div>
           <div class="form-group">
-            <label class="form-label">施工業者名（任意）</label>
+            <label class="form-label">施工業者名（この工事を選んだ時に自動切替）</label>
             <input id="newProjContractor" type="text" class="form-input" placeholder="例：株式会社HIRO建設" />
           </div>
-          <button id="btnAddProject" class="btn btn-primary btn-block">＋ この工事を追加して選択</button>
+          <button id="btnAddProject" class="btn btn-primary btn-block">★ マイ工事に登録してホームに反映</button>
         </div>
 
-        <div style="font-size:12px;font-weight:800;">登録済みの工事一覧</div>
+        <div style="font-size:12px;font-weight:800;">登録済みのマイ工事一覧（タップで切替・削除）</div>
         <div id="projectManageList" style="display:flex;flex-direction:column;gap:6px;"></div>
       </div>
     </div>
@@ -1076,7 +1154,7 @@
             <select id="filterProjSelect" class="form-input" style="padding:7px;font-size:12px;"></select>
           </div>
           <div>
-            <label class="form-label">工種で絞り込み</label>
+            <label class="form-label">工種・マイ黒板で絞り込み</label>
             <select id="filterWtSelect" class="form-input" style="padding:7px;font-size:12px;"></select>
           </div>
         </div>
@@ -1100,7 +1178,7 @@
       </div>
       <div class="modal-body">
         <div style="font-size:12px;color:#cbd5e1;line-height:1.45;">
-          バラバラに撮影しても<strong>「工事名 × 工種」</strong>ごとに自動仕分けされます。<strong>「👁️ 中身プレビュー」</strong>で仕上がりページをアプリ内で確認してから保存できます。
+          追加した<strong>マイ工事</strong>や<strong>マイ黒板（工種）</strong>も含め、<strong>「工事名 × 工種」</strong>ごとに自動棲み分けして別々のPDFを作成します。
         </div>
 
         <div class="grid-2">
@@ -1177,10 +1255,10 @@
       </div>
       <div class="modal-body">
         <button id="btnOpenProjectsFromMenu" class="btn btn-ghost btn-block" style="justify-content:flex-start;">
-          🏗️ 工事名の追加・切り替え管理（A工事 / B工事など）
+          🏗️ マイ工事の登録・管理（ホーム上部バー連動）
         </button>
         <button id="btnOpenBoardFromMenu" class="btn btn-ghost btn-block" style="justify-content:flex-start;">
-          ✎ 黒板の編集・マイ黒板プリセット登録
+          ✎ マイ黒板の登録・工種＆工程ボタンの追加削除
         </button>
         <button id="btnOpenPdfFromMenu" class="btn btn-ghost btn-block" style="justify-content:flex-start;">
           👁️ 工事名×工種別 PDFの中身プレビュー・出力
@@ -1188,11 +1266,14 @@
         <button id="btnOpenUserAdmin" class="btn btn-amber btn-block hidden" style="justify-content:flex-start;">
           👑 承認・ユーザー管理（クラウド同期）
         </button>
+        <button id="btnResetDefaultWorkTypes" class="btn btn-ghost btn-block" style="justify-content:flex-start;">
+          🔄 基本9工種・工程ボタンを初期状態に戻す
+        </button>
         <button id="btnClearAllPhotos" class="btn btn-red btn-block" style="justify-content:flex-start;">
           🗑️ 端末内の撮影写真をすべてリセット
         </button>
         <div style="font-size:11px;color:#94a3b8;text-align:center;margin-top:4px;">
-          HIROcamera v2.1 ｜ 9工種対応・アプリ内PDFプレビュー＆自動棲み分け出力版
+          HIROcamera v2.2 ｜ マイ工事・マイ黒板・工程自由編集・自動棲み分けPDF版
         </div>
       </div>
     </div>
@@ -1206,7 +1287,6 @@
         <button class="btn btn-ghost btn-sm" data-close="modalUserAdmin">閉じる</button>
       </div>
       <div class="modal-body">
-        <!-- 共有URL -->
         <div class="card-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div>
             <div style="font-size:12px;font-weight:800;">共有用URL</div>
@@ -1215,7 +1295,6 @@
           <button id="btnCopyShareUrl" class="btn btn-amber btn-sm">🔗 URLをコピー</button>
         </div>
 
-        <!-- 同期バー -->
         <div class="card-box" style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
           <div id="cloudStatusBadge" style="font-size:11px;font-weight:800;color:#6ee7b7;">同期: ☁ クラウド同期ON</div>
           <div style="display:flex;gap:6px;">
@@ -1224,11 +1303,9 @@
           </div>
         </div>
 
-        <!-- 申請・ユーザー一覧 -->
         <div style="font-size:13px;font-weight:800;">申請・ユーザー一覧</div>
         <div id="userRequestList" style="display:flex;flex-direction:column;gap:8px;"></div>
 
-        <!-- クラウド同期設定 -->
         <div class="card-box">
           <div style="font-size:12px;font-weight:800;color:#7dd3fc;margin-bottom:4px;">☁ クラウド同期設定 (Firebase Realtime Database URL)</div>
           <input id="cloudUrlInput" type="text" class="form-input" style="font-size:12px;margin-bottom:8px;" />
@@ -1238,7 +1315,6 @@
           </div>
         </div>
 
-        <!-- 管理者PIN変更 -->
         <div class="card-box">
           <div style="font-size:12px;font-weight:800;color:#fcd34d;margin-bottom:4px;">🔑 この端末の管理者PIN変更</div>
           <div style="display:flex;gap:6px;">
@@ -1252,90 +1328,111 @@
 
   <script>
     // =========================================================================
-    // 1. 基本設定（Firebase URL・管理者PIN・9工種フォーマット定義）
+    // 1. 基本設定（Firebase URL・管理者PIN・基本9工種フォーマット定義）
     // =========================================================================
     const DEFAULT_ADMIN_PIN = 'HIRO2026';
     const DEFAULT_CLOUD_URL = 'https://hirocamera-5ccc8-default-rtdb.firebaseio.com';
     const SHARE_PUBLIC_URL  = 'https://hiroapp0617.github.io/hirocamera/';
 
-    // 9工種と連動工程ボタン・初期黒板設定
-    const WORK_CATEGORIES = [
+    const DEFAULT_WORK_CATEGORIES = [
       {
         id: 'ashiba',
         label: '足場',
         workTitle: '足場仮設工事',
+        location: '1号棟 外周',
         detail: '枠組足場 組立・点検状況',
         theme: 'green',
+        isCustom: false,
         steps: ['現状', '組立前確認', '建地・布材組立', '壁つなぎ確認', 'メッシュシート張', '組立完了検査', '解体前確認', '解体完了']
       },
       {
         id: 'shuzen',
         label: '修繕',
         workTitle: '下地修繕工事',
+        location: '1号棟 南面 3F',
         detail: '外壁欠損部 樹脂モルタル充填',
         theme: 'green',
+        isCustom: false,
         steps: ['現状', '打診・マーキング', 'はつり・撤去', 'プライマー塗布', '樹脂モルタル充填', '成形・養生', '完了', '施工前後比較']
       },
       {
         id: 'sealing',
         label: 'シーリング',
         workTitle: 'シーリング工事',
+        location: '1号棟 南面 3F',
         detail: '外壁目地 シーリング打替え',
         theme: 'green',
+        isCustom: false,
         steps: ['現状', '既存撤去', '清掃・ボンドブレーカー', 'マスキング貼', 'プライマー塗布', 'シーリング充填', 'ヘラ押さえ仕上げ', '完了']
       },
       {
         id: 'toso',
         label: '塗装',
         workTitle: '外壁塗装工事',
+        location: '1号棟 南面 3F',
         detail: '外壁 塗装施工状況',
         theme: 'green',
+        isCustom: false,
         steps: ['現状', '高圧洗浄', '下地調整・ケレン', '下塗り', '中塗り', '上塗り', '仕上がり確認', '完了']
       },
       {
         id: 'bosui',
         label: '防水',
         workTitle: '防水工事',
+        location: '1号棟 バルコニー',
         detail: 'バルコニー床 ウレタン塗膜防水',
         theme: 'green',
+        isCustom: false,
         steps: ['現状', '下地処理・ケレン', 'プライマー塗布', '防水材1層目', '防水材2層目', 'トップコート塗布', '端末シール処理', '完了']
       },
       {
         id: 'okujo_bosui',
         label: '屋上防水',
         workTitle: '屋上防水工事',
+        location: '1号棟 屋上平場',
         detail: '屋上平場 通気緩衝工法',
         theme: 'green',
+        isCustom: false,
         steps: ['現状', '既存撤去・下地調整', '絶縁シート敷設', '脱気筒取付', 'ウレタン1層目', 'ウレタン2層目', 'トップコート塗布', '完了']
       },
       {
         id: 'safety_patrol',
         label: '安全パトロール',
         workTitle: '安全パトロール',
+        location: '現場全域',
         detail: '定期安全巡視・作業環境点検',
         theme: 'white',
+        isCustom: false,
         steps: ['朝礼・KY活動', '足場・手すり点検', '昇降設備・通路', 'フルハーネス・保護具', '仮設電気・分電盤', '資材整理整頓', '是正前（指摘）', '是正完了']
       },
       {
         id: 'dankai_kakunin',
         label: '段階確認',
         workTitle: '段階確認',
+        location: '1号棟 対象箇所',
         detail: '監理員立会 段階確認状況',
         theme: 'navy',
+        isCustom: false,
         steps: ['材料検収', '下地確認', '配筋・アンカー確認', '施工中立会', '膜厚・寸法測定', '試験・検査状況', '手直し完了確認', '段階確認完了']
       },
       {
         id: 'zairyo_kanban',
         label: '材料看板',
         workTitle: '材料検収・看板',
+        location: '資材置場',
         detail: '使用材料検収 規格・LOT確認',
         theme: 'white',
+        isCustom: false,
         steps: ['搬入状況', '材料看板（全体）', '缶ラベル・LOT確認', '数量検収', '保管状況', '使用前確認', '空缶確認', '出荷証明書照合']
       }
     ];
 
+    function cloneDefaultWorkCategories() {
+      return JSON.parse(JSON.stringify(DEFAULT_WORK_CATEGORIES));
+    }
+
     // =========================================================================
-    // 2. ローカルストレージ＆IndexedDB（大量写真保存対応）
+    // 2. ローカルストレージ＆IndexedDB（動的マイ工事・マイ黒板対応）
     // =========================================================================
     const LS_KEYS = {
       DEVICE_ID: 'hirocam_v2_device_id',
@@ -1343,8 +1440,8 @@
       CLOUD_URL: 'hirocam_v2_cloud_url',
       ADMIN_PIN: 'hirocam_v2_admin_pin',
       PROJECTS:  'hirocam_v2_projects',
+      WORK_CATS: 'hirocam_v2_work_categories',
       STATE:     'hirocam_v2_state',
-      CUSTOM_BD: 'hirocam_v2_custom_boards',
       REQUESTS:  'hirocam_v2_requests'
     };
 
@@ -1374,11 +1471,11 @@
       safeSet(LS_KEYS.DEVICE_ID, deviceId);
     }
 
-    let authCache    = safeGet(LS_KEYS.AUTH, { role: 'guest', status: 'none', name: '', company: '' });
-    let cloudDbUrl   = safeGet(LS_KEYS.CLOUD_URL, DEFAULT_CLOUD_URL);
-    let adminPin     = safeGet(LS_KEYS.ADMIN_PIN, DEFAULT_ADMIN_PIN);
-    let userRequests = safeGet(LS_KEYS.REQUESTS, []);
-    let customBoards = safeGet(LS_KEYS.CUSTOM_BD, []);
+    let authCache      = safeGet(LS_KEYS.AUTH, { role: 'guest', status: 'none', name: '', company: '' });
+    let cloudDbUrl     = safeGet(LS_KEYS.CLOUD_URL, DEFAULT_CLOUD_URL);
+    let adminPin       = safeGet(LS_KEYS.ADMIN_PIN, DEFAULT_ADMIN_PIN);
+    let userRequests   = safeGet(LS_KEYS.REQUESTS, []);
+    let workCategories = safeGet(LS_KEYS.WORK_CATS, cloneDefaultWorkCategories());
 
     let projects = safeGet(LS_KEYS.PROJECTS, [
       { id: 'proj_1', name: 'A工事（〇〇団地 外壁改修工事）', contractor: '株式会社HIRO建設' },
@@ -1387,15 +1484,15 @@
 
     let appState = safeGet(LS_KEYS.STATE, {
       projectId: projects[0].id,
-      workCatId: 'toso',
-      workTitle: '外壁塗装工事',
-      step: '現状',
+      workCatId: workCategories[3].id, // 初期選択: 塗装
+      workTitle: workCategories[3].workTitle,
+      step: workCategories[3].steps[0],
       location: '1号棟 南面 3F',
-      detail: '外壁 塗装施工状況',
+      detail: workCategories[3].detail,
       date: todayStr(),
       contractor: '株式会社HIRO建設',
       boardTheme: 'green',
-      boardMode: 'with', // 'with' | 'without' | 'both'
+      boardMode: 'with',
       boardScale: 1.0
     });
 
@@ -1682,7 +1779,7 @@
     });
 
     // =========================================================================
-    // 6. 工事名 × 9工種 × 連動工程 × 黒板UI制御
+    // 6. マイ工事 × 工種・マイ黒板 × 連動工程 × 黒板UI制御
     // =========================================================================
     function getCurrentProject() {
       let p = projects.find(x => x.id === appState.projectId);
@@ -1694,12 +1791,18 @@
     }
 
     function getCurrentWorkCat() {
-      return WORK_CATEGORIES.find(w => w.id === appState.workCatId) || WORK_CATEGORIES[0];
+      let wt = workCategories.find(w => w.id === appState.workCatId);
+      if (!wt && workCategories.length > 0) {
+        wt = workCategories[0];
+        appState.workCatId = wt.id;
+      }
+      return wt || workCategories[0];
     }
 
+    // 1段目：マイ工事バー（登録すると自動反映）
     function renderProjectStrip() {
       const strip = document.getElementById('projectStrip');
-      strip.innerHTML = '<span class="strip-tag">工事</span>';
+      strip.innerHTML = '<span class="strip-tag">マイ工事</span>';
       projects.forEach(p => {
         const btn = document.createElement('button');
         btn.className = 'proj-chip' + (p.id === appState.projectId ? ' active' : '');
@@ -1715,7 +1818,7 @@
 
       const addBtn = document.createElement('button');
       addBtn.className = 'proj-add-chip';
-      addBtn.textContent = '＋ 工事追加・管理';
+      addBtn.textContent = '＋ マイ工事追加';
       addBtn.addEventListener('click', () => {
         renderProjectManageList();
         openModal('modalProjects');
@@ -1723,31 +1826,44 @@
       strip.appendChild(addBtn);
     }
 
+    // 2段目：工種＆マイ黒板バー（登録・追加すると自動反映）
     function renderWorkTypeStrip() {
       const strip = document.getElementById('workTypeStrip');
       strip.innerHTML = '<span class="strip-tag">工種</span>';
-      WORK_CATEGORIES.forEach(wt => {
+      workCategories.forEach(wt => {
         const btn = document.createElement('button');
-        btn.className = 'wt-chip' + (wt.id === appState.workCatId ? ' active' : '');
-        btn.textContent = wt.label;
+        btn.className = 'wt-chip' + (wt.isCustom ? ' is-custom' : '') + (wt.id === appState.workCatId ? ' active' : '');
+        btn.textContent = wt.isCustom ? `★${wt.label}` : wt.label;
         btn.addEventListener('click', () => {
           appState.workCatId = wt.id;
           appState.workTitle = wt.workTitle;
           appState.detail = wt.detail;
-          appState.step = wt.steps[0];
-          appState.boardTheme = wt.theme;
+          if (wt.location) appState.location = wt.location;
+          appState.step = (wt.steps && wt.steps.length > 0) ? wt.steps[0] : '現状';
+          appState.boardTheme = wt.theme || 'green';
           saveStateAndRender();
           showToast(`工種切替: ${wt.label}（${wt.workTitle}）`);
         });
         strip.appendChild(btn);
       });
+
+      const addWtBtn = document.createElement('button');
+      addWtBtn.className = 'wt-add-chip';
+      addWtBtn.textContent = '＋ マイ黒板追加';
+      addWtBtn.addEventListener('click', () => {
+        openBoardEditModal(true);
+      });
+      strip.appendChild(addWtBtn);
     }
 
+    // 3段目：選択中の工種に連動する工程ボタン（追加・削除すると即反映）
     function renderStepStrip() {
       const strip = document.getElementById('stepStrip');
       const wt = getCurrentWorkCat();
+      const steps = (wt && Array.isArray(wt.steps) && wt.steps.length > 0) ? wt.steps : ['現状', '施工中', '完了'];
       strip.innerHTML = '';
-      wt.steps.forEach(st => {
+
+      steps.forEach(st => {
         const btn = document.createElement('button');
         btn.className = 'step-chip' + (st === appState.step ? ' active' : '');
         btn.textContent = st;
@@ -1757,6 +1873,15 @@
         });
         strip.appendChild(btn);
       });
+
+      const editStepBtn = document.createElement('button');
+      editStepBtn.className = 'step-edit-chip';
+      editStepBtn.textContent = '＋ 工程追加・編集';
+      editStepBtn.addEventListener('click', () => {
+        openBoardEditModal(false);
+        setTimeout(() => document.getElementById('newStepInput').focus(), 150);
+      });
+      strip.appendChild(editStepBtn);
     }
 
     function renderBoardOverlay() {
@@ -1782,6 +1907,7 @@
     function saveStateAndRender() {
       safeSet(LS_KEYS.STATE, appState);
       safeSet(LS_KEYS.PROJECTS, projects);
+      safeSet(LS_KEYS.WORK_CATS, workCategories);
       renderProjectStrip();
       renderWorkTypeStrip();
       renderStepStrip();
@@ -1841,115 +1967,213 @@
 
       board.addEventListener('touchend', () => {
         dragging = false;
-        if (!moved) openBoardEditModal();
+        if (!moved) openBoardEditModal(false);
       });
 
       board.addEventListener('click', () => {
-        if (!moved) openBoardEditModal();
+        if (!moved) openBoardEditModal(false);
       });
     })();
 
     // =========================================================================
-    // 7. 黒板編集・マイ黒板プリセット・工事追加モーダル
+    // 7. 黒板・工程編集＆マイ黒板追加（ホーム上部バー＆下部工程バーに即連動）
     // =========================================================================
-    function openBoardEditModal() {
-      const proj = getCurrentProject();
-      document.getElementById('editProject').value = proj.name;
-      const catSel = document.getElementById('editWorkCat');
-      catSel.innerHTML = WORK_CATEGORIES.map(w => `<option value="${w.id}">${w.label}（${w.workTitle}）</option>`).join('');
-      catSel.value = appState.workCatId;
-      document.getElementById('editWorkTitle').value = appState.workTitle;
-      document.getElementById('editStep').value = appState.step;
-      document.getElementById('editLocation').value = appState.location;
-      document.getElementById('editDetail').value = appState.detail;
+    let modalWorkingSteps = [];
+
+    function renderModalStepsTags() {
+      const wrap = document.getElementById('editStepsTagList');
+      wrap.innerHTML = '';
+      modalWorkingSteps.forEach((st, idx) => {
+        const pill = document.createElement('span');
+        pill.className = 'step-edit-pill';
+        pill.innerHTML = `<span>${st}</span><button type="button" title="削除">×</button>`;
+        pill.querySelector('button').addEventListener('click', () => {
+          if (modalWorkingSteps.length <= 1) {
+            showToast('工程は最低1つ必要です');
+            return;
+          }
+          modalWorkingSteps.splice(idx, 1);
+          // 現在の工種にも即反映して保存
+          const curWt = getCurrentWorkCat();
+          curWt.steps = [...modalWorkingSteps];
+          if (!curWt.steps.includes(appState.step)) {
+            appState.step = curWt.steps[0];
+          }
+          saveStateAndRender();
+          renderModalStepsTags();
+          showToast(`工程「${st}」を削除しました`);
+        });
+        wrap.appendChild(pill);
+      });
+    }
+
+    document.getElementById('btnAddStepToCurrent').addEventListener('click', () => {
+      const inp = document.getElementById('newStepInput');
+      const val = inp.value.trim();
+      if (!val) {
+        showToast('追加する工程名を入力してください');
+        return;
+      }
+      if (!modalWorkingSteps.includes(val)) {
+        modalWorkingSteps.push(val);
+      }
+      inp.value = '';
+      // 現在の工種にも即反映してホーム下部バーを更新
+      const curWt = getCurrentWorkCat();
+      curWt.steps = [...modalWorkingSteps];
+      appState.step = val;
+      document.getElementById('editStep').value = val;
+      saveStateAndRender();
+      renderModalStepsTags();
+      showToast(`工程「${val}」を追加し下部バーに反映しました`);
+    });
+
+    function openBoardEditModal(isNewMode = false) {
+      const wt = getCurrentWorkCat();
+      if (isNewMode) {
+        document.getElementById('editTabLabel').value = '';
+        document.getElementById('editWorkTitle').value = '';
+        document.getElementById('editStep').value = '現状';
+        document.getElementById('editLocation').value = appState.location;
+        document.getElementById('editDetail').value = '';
+        modalWorkingSteps = ['現状', '施工前', '施工中', '完了'];
+      } else {
+        document.getElementById('editTabLabel').value = wt.label;
+        document.getElementById('editWorkTitle').value = appState.workTitle;
+        document.getElementById('editStep').value = appState.step;
+        document.getElementById('editLocation').value = appState.location;
+        document.getElementById('editDetail').value = appState.detail;
+        modalWorkingSteps = Array.isArray(wt.steps) ? [...wt.steps] : ['現状', '施工中', '完了'];
+      }
       document.getElementById('editDate').value = appState.date;
       document.getElementById('editContractor').value = appState.contractor;
-      renderCustomBoardList();
+      renderModalStepsTags();
+      renderWorkTypeManageList();
       openModal('modalBoardEdit');
     }
 
-    document.getElementById('btnEditBoardQuick').addEventListener('click', openBoardEditModal);
+    document.getElementById('btnEditBoardQuick').addEventListener('click', () => openBoardEditModal(false));
 
     document.querySelectorAll('.board-theme-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         appState.boardTheme = btn.getAttribute('data-btheme');
-        renderBoardOverlay();
+        const curWt = getCurrentWorkCat();
+        curWt.theme = appState.boardTheme;
+        saveStateAndRender();
         showToast('黒板カラーを変更しました');
       });
     });
 
+    // 現在選択中の工種に上書き反映
     document.getElementById('btnSaveBoardEdit').addEventListener('click', () => {
-      const proj = getCurrentProject();
-      const newProjName = document.getElementById('editProject').value.trim();
-      if (newProjName) proj.name = newProjName;
-      appState.workCatId  = document.getElementById('editWorkCat').value;
-      appState.workTitle  = document.getElementById('editWorkTitle').value.trim() || getCurrentWorkCat().workTitle;
-      appState.step       = document.getElementById('editStep').value.trim() || '現状';
-      appState.location   = document.getElementById('editLocation').value.trim();
-      appState.detail     = document.getElementById('editDetail').value.trim();
+      const wt = getCurrentWorkCat();
+      const newLabel = document.getElementById('editTabLabel').value.trim();
+      const newTitle = document.getElementById('editWorkTitle').value.trim();
+      if (newLabel) wt.label = newLabel;
+      if (newTitle) wt.workTitle = newTitle;
+      wt.location = document.getElementById('editLocation').value.trim();
+      wt.detail   = document.getElementById('editDetail').value.trim();
+      wt.theme    = appState.boardTheme;
+      wt.steps    = [...modalWorkingSteps];
+
+      appState.workTitle  = wt.workTitle;
+      appState.step       = document.getElementById('editStep').value.trim() || wt.steps[0] || '現状';
+      appState.location   = wt.location;
+      appState.detail     = wt.detail;
       appState.date       = document.getElementById('editDate').value.trim() || todayStr();
       appState.contractor = document.getElementById('editContractor').value.trim();
+
       saveStateAndRender();
       closeModal('modalBoardEdit');
-      showToast('黒板内容を反映しました');
+      showToast(`「${wt.label}」を更新しました`);
     });
 
-    document.getElementById('btnSaveCustomBoard').addEventListener('click', () => {
-      const wtId = document.getElementById('editWorkCat').value;
-      const wtObj = WORK_CATEGORIES.find(w => w.id === wtId) || WORK_CATEGORIES[0];
-      const item = {
-        id: 'cb_' + Date.now(),
-        workCatId: wtId,
-        workCatLabel: wtObj.label,
-        workTitle: document.getElementById('editWorkTitle').value.trim() || wtObj.workTitle,
-        step: document.getElementById('editStep').value.trim() || '現状',
-        location: document.getElementById('editLocation').value.trim(),
-        detail: document.getElementById('editDetail').value.trim(),
-        theme: appState.boardTheme
-      };
-      customBoards.unshift(item);
-      safeSet(LS_KEYS.CUSTOM_BD, customBoards);
-      renderCustomBoardList();
-      showToast('マイ黒板に登録しました');
-    });
-
-    function renderCustomBoardList() {
-      const wrap = document.getElementById('customBoardList');
-      if (customBoards.length === 0) {
-        wrap.innerHTML = '<div style="font-size:11px;color:#94a3b8;">登録されたマイ黒板はまだありません（何種類でも登録できます）</div>';
+    // ★ マイ黒板に新規追加（上部バーに自動反映＆PDF独立棲み分け）
+    document.getElementById('btnSaveAsNewWorkType').addEventListener('click', () => {
+      const label = document.getElementById('editTabLabel').value.trim();
+      const workTitle = document.getElementById('editWorkTitle').value.trim() || label;
+      if (!label) {
+        showToast('上部バーのタブ名（例：鉄部塗装）を入力してください');
+        document.getElementById('editTabLabel').focus();
         return;
       }
+
+      const newWt = {
+        id: 'wt_custom_' + Date.now(),
+        label: label,
+        workTitle: workTitle,
+        location: document.getElementById('editLocation').value.trim(),
+        detail: document.getElementById('editDetail').value.trim() || `${workTitle} 施工状況`,
+        theme: appState.boardTheme || 'green',
+        isCustom: true,
+        steps: modalWorkingSteps.length > 0 ? [...modalWorkingSteps] : ['現状', '施工中', '完了']
+      };
+
+      workCategories.push(newWt);
+      appState.workCatId  = newWt.id;
+      appState.workTitle  = newWt.workTitle;
+      appState.step       = document.getElementById('editStep').value.trim() || newWt.steps[0];
+      appState.location   = newWt.location;
+      appState.detail     = newWt.detail;
+      appState.date       = document.getElementById('editDate').value.trim() || todayStr();
+      appState.contractor = document.getElementById('editContractor').value.trim();
+
+      saveStateAndRender();
+      closeModal('modalBoardEdit');
+      showToast(`★マイ黒板「${label}」をホーム上部バーに追加しました`);
+    });
+
+    function renderWorkTypeManageList() {
+      const wrap = document.getElementById('workTypeManageList');
       wrap.innerHTML = '';
-      customBoards.forEach(cb => {
+      workCategories.forEach(wt => {
         const row = document.createElement('div');
         row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;background:#1e293b;padding:8px 10px;border-radius:8px;gap:6px;';
         row.innerHTML = `
           <div style="flex:1;cursor:pointer;">
-            <div style="font-size:11px;font-weight:800;color:#6ee7b7;">【${cb.workCatLabel}】${cb.workTitle} / ${cb.step}</div>
-            <div style="font-size:10px;color:#cbd5e1;">${cb.location} ｜ ${cb.detail}</div>
+            <div style="font-size:11px;font-weight:800;color:${wt.id === appState.workCatId ? '#6ee7b7' : '#fff'};">
+              ${wt.id === appState.workCatId ? '● ' : ''}${wt.isCustom ? '★' : ''}${wt.label}（${wt.workTitle}）
+            </div>
+            <div style="font-size:10px;color:#94a3b8;">工程数: ${(wt.steps || []).length}個 ｜ ${wt.detail}</div>
           </div>
-          <button class="btn btn-red btn-sm">削除</button>
+          <div style="display:flex;gap:4px;">
+            <button class="btn btn-primary btn-sm sel-wt">選択</button>
+            ${workCategories.length > 1 ? '<button class="btn btn-red btn-sm del-wt">削除</button>' : ''}
+          </div>
         `;
-        row.firstElementChild.addEventListener('click', () => {
-          appState.workCatId = cb.workCatId;
-          appState.workTitle = cb.workTitle;
-          appState.step = cb.step;
-          appState.location = cb.location;
-          appState.detail = cb.detail;
-          appState.boardTheme = cb.theme || 'green';
+        row.querySelector('.sel-wt').addEventListener('click', () => {
+          appState.workCatId = wt.id;
+          appState.workTitle = wt.workTitle;
+          appState.detail = wt.detail;
+          if (wt.location) appState.location = wt.location;
+          appState.step = (wt.steps && wt.steps[0]) || '現状';
+          appState.boardTheme = wt.theme || 'green';
           saveStateAndRender();
-          closeModal('modalBoardEdit');
-          showToast(`マイ黒板「${cb.workCatLabel}」を適用`);
+          openBoardEditModal(false);
+          showToast(`「${wt.label}」を選択しました`);
         });
-        row.querySelector('button').addEventListener('click', () => {
-          customBoards = customBoards.filter(x => x.id !== cb.id);
-          safeSet(LS_KEYS.CUSTOM_BD, customBoards);
-          renderCustomBoardList();
-        });
+        const delBtn = row.querySelector('.del-wt');
+        if (delBtn) {
+          delBtn.addEventListener('click', () => {
+            if (!confirm(`工種「${wt.label}」を上部バーから削除しますか？`)) return;
+            workCategories = workCategories.filter(x => x.id !== wt.id);
+            if (appState.workCatId === wt.id) {
+              const first = workCategories[0];
+              appState.workCatId = first.id;
+              appState.workTitle = first.workTitle;
+              appState.step = first.steps[0] || '現状';
+              appState.detail = first.detail;
+            }
+            saveStateAndRender();
+            openBoardEditModal(false);
+            showToast(`「${wt.label}」を削除しました`);
+          });
+        }
         wrap.appendChild(row);
       });
     }
 
+    // マイ工事の登録・管理（ホーム上部バーに自動反映）
     function renderProjectManageList() {
       const list = document.getElementById('projectManageList');
       list.innerHTML = '';
@@ -1979,10 +2203,15 @@
         const delBtn = row.querySelector('.del-p');
         if (delBtn) {
           delBtn.addEventListener('click', () => {
+            if (!confirm(`マイ工事「${p.name}」を削除しますか？`)) return;
             projects = projects.filter(x => x.id !== p.id);
-            if (appState.projectId === p.id) appState.projectId = projects[0].id;
+            if (appState.projectId === p.id) {
+              appState.projectId = projects[0].id;
+              if (projects[0].contractor) appState.contractor = projects[0].contractor;
+            }
             saveStateAndRender();
             renderProjectManageList();
+            showToast('マイ工事を削除しました');
           });
         }
         list.appendChild(row);
@@ -2003,7 +2232,7 @@
       document.getElementById('newProjName').value = '';
       saveStateAndRender();
       closeModal('modalProjects');
-      showToast(`工事「${name}」を追加しました`);
+      showToast(`★マイ工事「${name}」をホーム上部バーに反映しました`);
     });
 
     // =========================================================================
@@ -2153,6 +2382,7 @@
       img.src = URL.createObjectURL(file);
     });
 
+    // 工事名 × 工種・マイ黒板の2軸でグループ化
     function getProjectWorkTypeGroups(boardFilter = 'with') {
       const map = new Map();
       photosCache.forEach(ph => {
@@ -2188,7 +2418,7 @@
     }
 
     // =========================================================================
-    // 9. 写真一覧モーダル（工事名×工種フィルタ）
+    // 9. 写真一覧モーダル（マイ工事×工種・マイ黒板フィルタ）
     // =========================================================================
     function openGalleryModal() {
       const projSel = document.getElementById('filterProjSelect');
@@ -2198,8 +2428,12 @@
       projSel.innerHTML = '<option value="ALL">すべての工事</option>' +
         uniqueProjs.map(name => `<option value="${name}">${name}</option>`).join('');
 
-      wtSel.innerHTML = '<option value="ALL">すべての工種（9工種）</option>' +
-        WORK_CATEGORIES.map(w => `<option value="${w.label}">${w.label}</option>`).join('');
+      const uniqueWts = Array.from(new Set([
+        ...workCategories.map(w => w.label),
+        ...photosCache.map(p => p.workCatLabel)
+      ]));
+      wtSel.innerHTML = '<option value="ALL">すべての工種・マイ黒板</option>' +
+        uniqueWts.map(lbl => `<option value="${lbl}">${lbl}</option>`).join('');
 
       renderGalleryGrid();
       openModal('modalGallery');
@@ -2352,7 +2586,6 @@
       });
     }
 
-    // プレビューとPDF出力の両方で使うA4ページレンダラー
     async function generateGroupPdfPages(group, perPage = 2) {
       const pw = 1240;
       const ph = 1754;
@@ -2365,11 +2598,9 @@
         canvas.height = ph;
         const ctx = canvas.getContext('2d');
 
-        // 白紙背景
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, pw, ph);
 
-        // ヘッダー帯
         ctx.fillStyle = '#0f172a';
         ctx.fillRect(50, 45, pw - 100, 74);
         ctx.fillStyle = '#ffffff';
@@ -2388,12 +2619,10 @@
           const item = slice[idx];
           const sy = topMargin + idx * (slotH + 18);
 
-          // 外枠
           ctx.strokeStyle = '#64748b';
           ctx.lineWidth = 2;
           ctx.strokeRect(50, sy, pw - 100, slotH);
 
-          // 左側：写真エリア
           const imgBoxW = 680;
           const imgBoxH = slotH - 24;
           const img = await loadImageAsync(item.dataUrl);
@@ -2404,7 +2633,6 @@
           const dy = sy + 12 + Math.round((imgBoxH - dh) / 2);
           ctx.drawImage(img, dx, dy, dw, dh);
 
-          // 右側：工事写真台帳情報枠
           const infoX = 758;
           const infoW = pw - 50 - infoX - 12;
           ctx.strokeStyle = '#94a3b8';
@@ -2684,13 +2912,27 @@
 
     document.getElementById('btnOpenBoardFromMenu').addEventListener('click', () => {
       closeModal('modalMenu');
-      openBoardEditModal();
+      openBoardEditModal(false);
     });
 
     document.getElementById('btnOpenPdfFromMenu').addEventListener('click', () => {
       closeModal('modalMenu');
       renderPdfGroupList();
       openModal('modalPdfExport');
+    });
+
+    document.getElementById('btnResetDefaultWorkTypes').addEventListener('click', () => {
+      if (!confirm('工種・工程ボタンを初期の9工種セットに戻しますか？（追加したマイ黒板は消えます）')) return;
+      workCategories = cloneDefaultWorkCategories();
+      const wt = workCategories[3];
+      appState.workCatId = wt.id;
+      appState.workTitle = wt.workTitle;
+      appState.step = wt.steps[0];
+      appState.detail = wt.detail;
+      appState.boardTheme = wt.theme;
+      saveStateAndRender();
+      closeModal('modalMenu');
+      showToast('基本9工種と工程ボタンを初期状態に戻しました');
     });
 
     document.getElementById('btnClearAllPhotos').addEventListener('click', async () => {
