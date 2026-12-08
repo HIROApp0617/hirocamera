@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="HIROcamera" />
-  <title>HIROcamera v2.2 - マイ工事・マイ黒板・工程カスタム・PDFプレビュー</title>
+  <title>HIROcamera v3.1 - ズーム対応・閉じるボタン改善・写真付Excel・改ざん検知</title>
   <style>
     :root {
       --bg-dark: #0b1120;
@@ -29,9 +29,7 @@
       user-select: none;
     }
 
-    input, textarea, select {
-      user-select: text;
-    }
+    input, textarea, select { user-select: text; }
 
     html, body {
       margin: 0;
@@ -46,7 +44,7 @@
 
     .hidden { display: none !important; }
 
-    /* ===== ACCESS GATE (認証ロック画面) ===== */
+    /* ===== ACCESS GATE ===== */
     #accessGate {
       position: fixed;
       inset: 0;
@@ -63,11 +61,11 @@
     .gate-card {
       width: 100%;
       max-width: 400px;
-      background: rgba(19, 28, 49, 0.95);
+      background: rgba(19, 28, 49, 0.96);
       border: 1px solid #334155;
       border-radius: 18px;
       padding: 22px 18px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
     }
 
     .gate-logo {
@@ -91,15 +89,12 @@
 
     .gate-sub {
       text-align: center;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-sub);
       margin-bottom: 16px;
     }
 
-    .form-group {
-      margin-bottom: 11px;
-    }
-
+    .form-group { margin-bottom: 10px; }
     .form-label {
       display: block;
       font-size: 11px;
@@ -118,10 +113,7 @@
       font-size: 13px;
       outline: none;
     }
-
-    .form-input:focus {
-      border-color: var(--accent-blue);
-    }
+    .form-input:focus { border-color: var(--accent-blue); }
 
     .btn {
       display: inline-flex;
@@ -130,13 +122,12 @@
       gap: 5px;
       border: none;
       border-radius: 10px;
-      padding: 10px 13px;
-      font-size: 13px;
+      padding: 10px 12px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: opacity 0.15s, transform 0.1s;
     }
-
     .btn:active { transform: scale(0.98); opacity: 0.85; }
     .btn-block { width: 100%; }
     .btn-primary { background: var(--accent-blue); color: #fff; }
@@ -144,8 +135,10 @@
     .btn-green { background: var(--accent-green); color: #052e16; }
     .btn-red { background: var(--accent-red); color: #fff; }
     .btn-cyan { background: #0284c7; color: #fff; }
+    .btn-purple { background: #7c3aed; color: #fff; }
     .btn-ghost { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
     .btn-sm { padding: 6px 9px; font-size: 11px; border-radius: 8px; }
+    .btn-xs { padding: 4px 7px; font-size: 10px; border-radius: 6px; }
 
     /* ===== MAIN CAMERA APP ===== */
     #appMain {
@@ -161,42 +154,38 @@
     .top-bar {
       position: relative;
       z-index: 30;
-      padding-top: calc(var(--safe-top) + 6px);
-      padding-bottom: 6px;
-      padding-left: 10px;
-      padding-right: 10px;
-      background: rgba(11, 17, 32, 0.94);
+      padding-top: max(10px, calc(var(--safe-top) + 8px));
+      padding-bottom: 5px;
+      padding-left: 8px;
+      padding-right: 8px;
+      background: rgba(11, 17, 32, 0.95);
       border-bottom: 1px solid rgba(51, 65, 85, 0.75);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .top-row-1 {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
 
     .app-title-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .app-title {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-    }
+    .app-title { font-size: 13px; font-weight: 800; }
 
     .ver-pill {
       font-size: 10px;
       background: #1e293b;
       color: #38bdf8;
       border: 1px solid #0284c7;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 6px;
       font-weight: 800;
     }
@@ -212,7 +201,7 @@
 
     .mode-pill {
       font-size: 10px;
-      padding: 4px 7px;
+      padding: 3px 6px;
       border-radius: 6px;
       border: none;
       background: transparent;
@@ -220,33 +209,28 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .mode-pill.active {
-      background: var(--accent-amber);
-      color: #000;
-    }
+    .mode-pill.active { background: var(--accent-amber); color: #000; }
 
     .menu-btn {
       background: #1e293b;
       border: 1px solid #475569;
       color: #fff;
       border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 13px;
+      padding: 4px 9px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* 工事名切替バー (1段目：マイ工事自動反映) */
-    .project-strip {
+    /* Strips */
+    .h-strip {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       overflow-x: auto;
       scrollbar-width: none;
-      padding-bottom: 1px;
     }
-    .project-strip::-webkit-scrollbar { display: none; }
+    .h-strip::-webkit-scrollbar { display: none; }
 
     .strip-tag {
       flex-shrink: 0;
@@ -254,7 +238,7 @@
       font-weight: 800;
       color: #94a3b8;
       background: #1e293b;
-      padding: 4px 6px;
+      padding: 3px 6px;
       border-radius: 6px;
     }
 
@@ -265,17 +249,17 @@
       color: #cbd5e1;
       font-size: 11px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 99px;
       cursor: pointer;
       white-space: nowrap;
     }
-
+    .proj-chip.is-pushed { border-color: #a855f7; color: #e9d5ff; }
     .proj-chip.active {
       background: #2563eb;
       border-color: #60a5fa;
       color: #fff;
-      box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.45);
     }
 
     .proj-add-chip {
@@ -283,22 +267,13 @@
       background: rgba(59, 130, 246, 0.16);
       border: 1px dashed #3b82f6;
       color: #60a5fa;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 5px 9px;
+      padding: 4px 8px;
       border-radius: 99px;
       cursor: pointer;
+      white-space: nowrap;
     }
-
-    /* 工種・マイ黒板切替バー (2段目：基本9工種 + マイ黒板・追加黒板自動反映) */
-    .worktype-strip {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .worktype-strip::-webkit-scrollbar { display: none; }
 
     .wt-chip {
       flex-shrink: 0;
@@ -307,17 +282,12 @@
       color: #cbd5e1;
       font-size: 11px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
     }
-
-    .wt-chip.is-custom {
-      border-color: #d97706;
-      color: #fde68a;
-    }
-
+    .wt-chip.is-custom { border-color: #d97706; color: #fde68a; }
     .wt-chip.active {
       background: #10b981;
       border-color: #6ee7b7;
@@ -330,30 +300,143 @@
       background: rgba(16, 185, 129, 0.16);
       border: 1px dashed #10b981;
       color: #6ee7b7;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 5px 9px;
+      padding: 4px 8px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    /* Viewfinder & Overlay Board */
+    /* 比率＆改ざん検知インジケータバー */
+    .ratio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ratio-pills {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ratio-pills::-webkit-scrollbar { display: none; }
+
+    .ratio-chip {
+      flex-shrink: 0;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ratio-chip.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .tamper-badge {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 800;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid #059669;
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Camera Stage + Aspect-Locked Capture Frame */
     .camera-stage {
       position: relative;
       flex: 1;
       width: 100%;
-      background: #050811;
+      background: #04070f;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
+    /* 選択比率（横4:3等）にロックされた撮影枠（縦持ちでも横4:3で映る） */
+    #captureFrame {
+      position: relative;
+      background: #0a0f1d;
+      overflow: hidden;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.72);
+    }
+
+    .frame-ratio-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 15;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      color: #bae6fd;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
     #cameraVideo {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
+      transform-origin: center center;
+      transition: transform 0.16s ease-out;
+    }
+
+    /* カメラズーム切替バー (0.5x / 1.0x / 1.2x / 1.5x) */
+    .zoom-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 26;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(11, 17, 32, 0.84);
+      border: 1px solid rgba(100, 116, 139, 0.75);
+      border-radius: 999px;
+      padding: 4px 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+    }
+
+    .zoom-btn {
+      min-width: 40px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 0 8px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, transform 0.1s;
+    }
+    .zoom-btn:active { transform: scale(0.92); }
+    .zoom-btn.active {
+      background: #f59e0b;
+      color: #000;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
     }
 
     .camera-fallback {
@@ -363,61 +446,48 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       color: #94a3b8;
-      font-size: 12px;
+      font-size: 11px;
       text-align: center;
-      padding: 20px;
+      padding: 14px;
       background: #090e1a;
+      z-index: 10;
     }
 
-    /* Draggable Digital Blackboard */
+    /* Draggable Digital Blackboard INSIDE captureFrame (座標完全連動) */
     #boardOverlay {
       position: absolute;
-      left: 12px;
-      bottom: 12px;
-      width: 235px;
+      left: 8px;
+      top: 8px;
+      width: 170px;
       border: 2px solid #cbd5e1;
-      border-radius: 4px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.65);
+      border-radius: 3px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.65);
       z-index: 20;
       touch-action: none;
-      font-size: 11px;
-      line-height: 1.25;
+      font-size: 9.5px;
+      line-height: 1.2;
       overflow: hidden;
     }
 
-    #boardOverlay.theme-green {
-      background: #14432a;
-      color: #ffffff;
-      border-color: #d97706;
-    }
-    #boardOverlay.theme-white {
-      background: #f8fafc;
-      color: #0f172a;
-      border-color: #334155;
-    }
-    #boardOverlay.theme-navy {
-      background: #172554;
-      color: #ffffff;
-      border-color: #93c5fd;
-    }
+    #boardOverlay.theme-green { background: #14432a; color: #ffffff; border-color: #d97706; }
+    #boardOverlay.theme-white { background: #f8fafc; color: #0f172a; border-color: #334155; }
+    #boardOverlay.theme-navy  { background: #172554; color: #ffffff; border-color: #93c5fd; }
 
     .board-row {
       display: flex;
       border-bottom: 1px solid rgba(255,255,255,0.35);
     }
-    #boardOverlay.theme-white .board-row {
-      border-bottom: 1px solid #94a3b8;
-    }
+    #boardOverlay.theme-white .board-row { border-bottom: 1px solid #94a3b8; }
     .board-row:last-child { border-bottom: none; }
 
     .board-cell-lbl {
-      width: 54px;
+      width: 38px;
       flex-shrink: 0;
-      padding: 4px 5px;
+      padding: 2.5px 3px;
       font-weight: 700;
-      font-size: 10px;
+      font-size: 8.5px;
       border-right: 1px solid rgba(255,255,255,0.35);
       display: flex;
       align-items: center;
@@ -429,16 +499,16 @@
 
     .board-cell-val {
       flex: 1;
-      padding: 4px 6px;
+      padding: 2.5px 4px;
       font-weight: 700;
       word-break: break-all;
     }
 
     .board-edit-hint {
-      font-size: 9px;
+      font-size: 8px;
       text-align: right;
-      padding: 2px 6px;
-      background: rgba(0,0,0,0.28);
+      padding: 1.5px 4px;
+      background: rgba(0,0,0,0.3);
       color: #fde68a;
     }
     #boardOverlay.theme-white .board-edit-hint {
@@ -446,51 +516,41 @@
       color: #1e293b;
     }
 
-    .board-size-ctrl {
+    .stage-tools {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 8px;
+      right: 8px;
       z-index: 25;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .mini-fab {
-      background: rgba(15, 23, 42, 0.84);
+      background: rgba(15, 23, 42, 0.85);
       border: 1px solid #475569;
       color: #fff;
       border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 11px;
+      padding: 5px 7px;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Bottom Controls */
+    /* Bottom Dock */
     .bottom-dock {
       position: relative;
       z-index: 30;
       background: rgba(11, 17, 32, 0.96);
       border-top: 1px solid #334155;
-      padding-top: 8px;
-      padding-bottom: calc(var(--safe-bottom) + 10px);
-      padding-left: 10px;
-      padding-right: 10px;
+      padding-top: 7px;
+      padding-bottom: calc(var(--safe-bottom) + 9px);
+      padding-left: 8px;
+      padding-right: 8px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
-
-    /* 連動工程ボタン (3段目：工程の追加・削除が即反映) */
-    .step-strip {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .step-strip::-webkit-scrollbar { display: none; }
 
     .step-chip {
       flex-shrink: 0;
@@ -499,56 +559,49 @@
       color: #e2e8f0;
       font-size: 11px;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
     }
-
-    .step-chip.active {
-      background: #f59e0b;
-      border-color: #fcd34d;
-      color: #000;
-      font-weight: 800;
-    }
+    .step-chip.active { background: #f59e0b; border-color: #fcd34d; color: #000; font-weight: 800; }
 
     .step-edit-chip {
       flex-shrink: 0;
       background: rgba(245, 158, 11, 0.16);
       border: 1px dashed #f59e0b;
       color: #fcd34d;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 6px 9px;
+      padding: 5px 8px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    /* Shutter & Export Bar */
     .action-row {
       display: grid;
-      grid-template-columns: 1fr auto 1.2fr;
+      grid-template-columns: 1fr auto 1.25fr;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .gallery-btn {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: #1e293b;
       border: 1px solid #475569;
       border-radius: 12px;
-      padding: 6px 8px;
+      padding: 5px 7px;
       color: #fff;
       cursor: pointer;
       text-align: left;
     }
 
     .thumb-box {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 8px;
       background: #0f172a;
       border: 1px solid #334155;
@@ -556,19 +609,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 15px;
       flex-shrink: 0;
     }
-
-    .thumb-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .thumb-box img { width: 100%; height: 100%; object-fit: cover; }
 
     .shutter-btn {
-      width: 66px;
-      height: 66px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
       background: #fff;
       border: 4px solid #64748b;
@@ -576,35 +624,28 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 0 20px rgba(255,255,255,0.25);
+      box-shadow: 0 0 18px rgba(255,255,255,0.25);
     }
-    .shutter-btn:active {
-      transform: scale(0.92);
-      background: #cbd5e1;
-    }
+    .shutter-btn:active { transform: scale(0.92); background: #cbd5e1; }
     .shutter-inner {
-      width: 50px;
-      height: 50px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 2px solid #0f172a;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 20px;
     }
 
-    .export-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .export-stack { display: flex; flex-direction: column; gap: 4px; }
 
     .export-btn {
       width: 100%;
-      padding: 7px 8px;
-      border-radius: 9px;
+      padding: 6px 7px;
+      border-radius: 8px;
       border: 1px solid #334155;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -615,59 +656,86 @@
     .export-pdf { background: #1d4ed8; color: #fff; border-color: #3b82f6; }
     .export-xls { background: #065f46; color: #ecfdf5; border-color: #10b981; }
 
-    /* ===== MODALS ===== */
+    /* ===== MODALS（iPhoneノッチ・上部バーを避けて確実にタップできる下寄せ配置） ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 150;
-      background: rgba(2, 6, 23, 0.85);
+      background: rgba(2, 6, 23, 0.86);
       backdrop-filter: blur(4px);
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 14px;
+      padding-top: max(84px, calc(var(--safe-top) + 70px));
+      padding-left: 10px;
+      padding-right: 10px;
+      padding-bottom: max(18px, calc(var(--safe-bottom) + 14px));
     }
 
     .modal-box {
       width: 100%;
-      max-width: 480px;
-      max-height: 90vh;
+      max-width: 500px;
+      max-height: 100%;
       background: var(--bg-card);
-      border: 1px solid #334155;
-      border-radius: 16px;
+      border: 1px solid #475569;
+      border-radius: 18px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.75);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+    }
+
+    @media (orientation: landscape) {
+      .modal-backdrop {
+        align-items: center;
+        padding-top: max(18px, calc(var(--safe-top) + 12px));
+        padding-bottom: max(14px, calc(var(--safe-bottom) + 10px));
+      }
     }
 
     .modal-header {
-      padding: 13px 16px;
+      padding: 13px 15px;
       background: #0f172a;
       border-bottom: 1px solid #334155;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       flex-shrink: 0;
     }
 
+    .modal-close-btn {
+      background: #334155;
+      border: 1px solid #64748b;
+      color: #fff;
+      border-radius: 9px;
+      padding: 8px 14px;
+      min-height: 36px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .modal-close-btn:active { transform: scale(0.95); background: #475569; }
+
     .modal-body {
-      padding: 14px 16px;
+      padding: 13px 14px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       flex: 1;
     }
 
     .modal-footer {
-      padding: 11px 14px;
+      padding: 10px 12px;
       background: #0f172a;
       border-top: 1px solid #334155;
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
@@ -675,27 +743,13 @@
       background: #0f172a;
       border: 1px solid #334155;
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-    }
-
-    .step-tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .step-tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .step-edit-pill {
       display: inline-flex;
       align-items: center;
@@ -705,10 +759,9 @@
       color: #f8fafc;
       font-size: 11px;
       font-weight: 700;
-      padding: 5px 8px;
+      padding: 4px 8px;
       border-radius: 8px;
     }
-
     .step-edit-pill button {
       background: #ef4444;
       color: #fff;
@@ -720,44 +773,64 @@
       cursor: pointer;
     }
 
-    .photo-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
+    /* Gallery Cards with Checkboxes & Actions */
+    .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .photo-item {
+      position: relative;
       background: #0f172a;
-      border: 1px solid #334155;
+      border: 2px solid #334155;
       border-radius: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
+    .photo-item.selected { border-color: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.35); }
+
+    .photo-check {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 5;
+      width: 22px;
+      height: 22px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .photo-status-pill {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 5;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #6ee7b7;
+      border: 1px solid #059669;
+    }
 
     .photo-item img {
       width: 100%;
       aspect-ratio: 4 / 3;
-      object-fit: cover;
+      object-fit: contain;
       background: #000;
     }
 
-    .photo-meta {
-      padding: 6px 8px;
-      font-size: 10px;
-      line-height: 1.35;
-    }
+    .photo-meta { padding: 6px 7px; font-size: 10px; line-height: 1.35; }
 
     .badge-tag {
       display: inline-block;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 4px;
       font-size: 9px;
       font-weight: 800;
       margin-right: 3px;
     }
     .tag-proj { background: #1e3a8a; color: #93c5fd; }
-    .tag-wt { background: #064e3b; color: #6ee7b7; }
+    .tag-wt   { background: #064e3b; color: #6ee7b7; }
+    .tag-ann  { background: #7c2d12; color: #fdba74; }
 
     .group-row {
       background: #0f172a;
@@ -769,11 +842,60 @@
       gap: 8px;
     }
 
-    /* ===== PDF 仕上がりプレビュー専用スタイル ===== */
-    #modalPdfPreview {
-      z-index: 180;
+    /* Annotation Editor Canvas */
+    #modalAnnotate { z-index: 185; }
+    .annot-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      justify-content: space-between;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 7px;
+    }
+    .tool-btn {
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tool-btn.active { background: #3b82f6; border-color: #93c5fd; color: #fff; }
+
+    .color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #475569;
+      cursor: pointer;
+    }
+    .color-dot.active { border-color: #fff; transform: scale(1.15); box-shadow: 0 0 8px rgba(255,255,255,0.6); }
+
+    .annot-canvas-wrap {
+      width: 100%;
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+    #annotCanvas {
+      max-width: 100%;
+      max-height: 46vh;
+      touch-action: none;
+      display: block;
     }
 
+    /* PDF Preview */
+    #modalPdfPreview { z-index: 180; }
     .preview-toolbar {
       display: flex;
       align-items: center;
@@ -785,35 +907,20 @@
       border: 1px solid #334155;
       flex-wrap: wrap;
     }
-
     .preview-scroll-area {
       background: #060913;
       border: 1px solid #334155;
       border-radius: 12px;
       padding: 12px;
       overflow: auto;
-      max-height: 58vh;
+      max-height: 56vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 16px;
     }
-
-    .pdf-sheet-wrap {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .pdf-sheet-label {
-      font-size: 11px;
-      font-weight: 800;
-      color: #93c5fd;
-      align-self: flex-start;
-    }
-
+    .pdf-sheet-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .pdf-sheet-label { font-size: 11px; font-weight: 800; color: #93c5fd; align-self: flex-start; }
     .pdf-sheet-img {
       width: 100%;
       height: auto;
@@ -822,25 +929,27 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.8);
       border: 1px solid #475569;
       display: block;
-      transition: width 0.15s ease;
     }
 
     .toast {
       position: fixed;
-      top: calc(var(--safe-top) + 70px);
+      top: calc(var(--safe-top) + 65px);
       left: 50%;
       transform: translateX(-50%);
       z-index: 300;
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(15, 23, 42, 0.97);
       border: 1px solid #3b82f6;
       color: #fff;
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 99px;
       font-size: 12px;
       font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.55);
       pointer-events: none;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .flash-effect {
@@ -859,16 +968,15 @@
   <div id="flashEffect" class="flash-effect"></div>
   <div id="toast" class="toast hidden"></div>
 
-  <!-- ===== 1. ACCESS GATE (利用申請・管理者ログイン) ===== -->
+  <!-- ===== 1. ACCESS GATE ===== -->
   <div id="accessGate">
     <div class="gate-card">
       <div class="gate-logo">
         <span>📷 HIROcamera</span>
-        <span class="gate-badge">v2.2 自由追加・完全連動版</span>
+        <span class="gate-badge">v3.1 ズーム＆UI改善版</span>
       </div>
-      <div class="gate-sub">マイ工事・マイ黒板・工程カスタム・自動棲み分けPDF</div>
+      <div class="gate-sub">縦持4:3撮影・写真付Excel・SHA-256改ざん検知・図形書込・個別工事配信</div>
 
-      <!-- 申請フォーム -->
       <div id="gateFormBox">
         <div class="form-group">
           <label class="form-label">お名前（必須）</label>
@@ -887,7 +995,6 @@
         </button>
       </div>
 
-      <!-- 承認待ち画面 -->
       <div id="gatePendingBox" class="hidden" style="text-align:center;padding:10px 0;">
         <div style="font-size:34px;margin-bottom:6px;">⏳</div>
         <div style="font-size:15px;font-weight:800;margin-bottom:6px;">管理者の承認待ちです</div>
@@ -898,7 +1005,6 @@
         <button id="btnRecheckStatus" class="btn btn-amber btn-block">🔄 承認状態を確認する</button>
       </div>
 
-      <!-- 利用停止画面 -->
       <div id="gateRevokedBox" class="hidden" style="text-align:center;padding:10px 0;">
         <div style="font-size:34px;margin-bottom:6px;">⛔</div>
         <div style="font-size:15px;font-weight:800;color:#fca5a5;margin-bottom:6px;">現在この端末は利用停止中です</div>
@@ -906,7 +1012,6 @@
         <button id="btnRecheckRevoked" class="btn btn-ghost btn-block">🔄 状態を再確認</button>
       </div>
 
-      <!-- 管理者PINログイン -->
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid #334155;">
         <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;font-weight:700;">👑 管理者ログイン（PIN入力）</div>
         <div style="display:flex;gap:6px;">
@@ -919,93 +1024,113 @@
 
   <!-- ===== 2. MAIN CAMERA WORKSPACE ===== -->
   <div id="appMain" class="hidden">
-    <!-- Top Header + マイ工事バー + 工種・マイ黒板バー -->
     <div class="top-bar">
       <div class="top-row-1">
         <div class="app-title-wrap">
           <span class="app-title">HIROcamera</span>
-          <span class="ver-pill">v2.2</span>
+          <span class="ver-pill">v3.1</span>
         </div>
 
         <div class="board-mode-pills">
           <button class="mode-pill active" data-bmode="with">黒板あり</button>
           <button class="mode-pill" data-bmode="without">なし</button>
-          <button class="mode-pill" data-bmode="both">両方保存</button>
+          <button class="mode-pill" data-bmode="both">両方</button>
         </div>
 
         <button id="btnOpenMenu" class="menu-btn">☰ メニュー</button>
       </div>
 
-      <!-- 1段目：マイ工事切替バー（登録すると自動反映） -->
-      <div class="project-strip" id="projectStrip"></div>
+      <!-- 1段目：マイ工事バー（個別配信された工事も自動反映） -->
+      <div class="h-strip" id="projectStrip"></div>
 
-      <!-- 2段目：工種＆マイ黒板切替バー（追加・登録すると自動反映） -->
-      <div class="worktype-strip" id="workTypeStrip"></div>
+      <!-- 2段目：工種＆マイ黒板バー -->
+      <div class="h-strip" id="workTypeStrip"></div>
+
+      <!-- 3段目：仕上がり比率（縦持ちで横4:3等）＆改ざん検知バッジ -->
+      <div class="ratio-bar">
+        <div class="ratio-pills" id="ratioStrip">
+          <button class="ratio-chip active" data-ratio="4:3">📐 横4:3 (国交省標準)</button>
+          <button class="ratio-chip" data-ratio="16:9">横16:9</button>
+          <button class="ratio-chip" data-ratio="1:1">1:1</button>
+          <button class="ratio-chip" data-ratio="3:4">縦3:4</button>
+        </div>
+        <button id="btnOpenTamperQuick" class="tamper-badge">🛡️ SHA-256検知ON</button>
+      </div>
     </div>
 
-    <!-- Camera Viewfinder -->
+    <!-- Camera Stage with Aspect-Locked Capture Frame -->
     <div class="camera-stage" id="cameraStage">
-      <video id="cameraVideo" autoplay playsinline muted></video>
-      <div id="cameraFallback" class="camera-fallback hidden">
-        <div style="font-size:32px;">📷</div>
-        <div>カメラを起動中、またはプレビューモードです。<br>下のボタンからカメラ再起動・画像取込が可能です。</div>
-        <div style="display:flex;gap:8px;margin-top:6px;">
-          <button id="btnRetryCamera" class="btn btn-primary btn-sm">カメラを再起動</button>
-          <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
-            📁 端末写真から黒板合成
-            <input id="filePickInput" type="file" accept="image/*" class="hidden" />
-          </label>
+      <div id="captureFrame">
+        <div class="frame-ratio-tag" id="frameRatioTag">出力枠: 横4:3 (1280×960)</div>
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <div id="cameraFallback" class="camera-fallback hidden">
+          <div style="font-size:28px;">📷</div>
+          <div>カメラを起動中、またはプレビューモードです</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+            <button id="btnRetryCamera" class="btn btn-primary btn-xs">カメラ再起動</button>
+            <label class="btn btn-ghost btn-xs" style="cursor:pointer;">
+              📁 端末写真から取込
+              <input id="filePickInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
         </div>
-      </div>
 
-      <!-- Digital Blackboard Overlay (ドラッグ移動＆タップ編集) -->
-      <div id="boardOverlay" class="theme-green">
-        <div class="board-row">
-          <div class="board-cell-lbl">工事名</div>
-          <div class="board-cell-val" id="bdProject">〇〇団地 外壁改修工事</div>
+        <!-- Draggable Digital Blackboard INSIDE captureFrame -->
+        <div id="boardOverlay" class="theme-green">
+          <div class="board-row">
+            <div class="board-cell-lbl">工事名</div>
+            <div class="board-cell-val" id="bdProject">〇〇団地 外壁改修工事</div>
+          </div>
+          <div class="board-row">
+            <div class="board-cell-lbl">工　種</div>
+            <div class="board-cell-val" id="bdWorkType">外壁塗装工事</div>
+          </div>
+          <div class="board-row">
+            <div class="board-cell-lbl">工　程</div>
+            <div class="board-cell-val" id="bdStep">現状</div>
+          </div>
+          <div class="board-row">
+            <div class="board-cell-lbl">場　所</div>
+            <div class="board-cell-val" id="bdLocation">1号棟 南面 3F</div>
+          </div>
+          <div class="board-row">
+            <div class="board-cell-lbl">内　容</div>
+            <div class="board-cell-val" id="bdDetail">外壁 塗装施工状況</div>
+          </div>
+          <div class="board-row">
+            <div class="board-cell-lbl">撮影日</div>
+            <div class="board-cell-val" id="bdDateAndMaker">2026/12/09 株式会社HIRO建設</div>
+          </div>
+          <div class="board-edit-hint">ドラッグ移動(位置保存連動)／タップ編集</div>
         </div>
-        <div class="board-row">
-          <div class="board-cell-lbl">工　種</div>
-          <div class="board-cell-val" id="bdWorkType">外壁塗装工事</div>
-        </div>
-        <div class="board-row">
-          <div class="board-cell-lbl">工　程</div>
-          <div class="board-cell-val" id="bdStep">現状</div>
-        </div>
-        <div class="board-row">
-          <div class="board-cell-lbl">場　所</div>
-          <div class="board-cell-val" id="bdLocation">1号棟 南面 3F</div>
-        </div>
-        <div class="board-row">
-          <div class="board-cell-lbl">内　容</div>
-          <div class="board-cell-val" id="bdDetail">外壁 塗装施工状況</div>
-        </div>
-        <div class="board-row">
-          <div class="board-cell-lbl">撮影日</div>
-          <div class="board-cell-val" id="bdDateAndMaker">2026/12/09 株式会社HIRO建設</div>
-        </div>
-        <div class="board-edit-hint">✎ タップで黒板・工程編集 ／ ドラッグで移動</div>
       </div>
 
       <!-- Right Floating Quick Tools -->
-      <div class="board-size-ctrl">
-        <button id="btnEditBoardQuick" class="mini-fab">✎ 黒板・工程編集</button>
-        <button id="btnToggleBoardSize" class="mini-fab">🔍 サイズ切替</button>
-        <button id="btnSwitchCamera" class="mini-fab">🔄 カメラ切替</button>
+      <div class="stage-tools">
+        <button id="btnEditBoardQuick" class="mini-fab">✎ 黒板編集</button>
+        <button id="btnToggleBoardSize" class="mini-fab">🔍 サイズ</button>
+        <button id="btnResetBoardPos" class="mini-fab">↙ 位置戻す</button>
+        <button id="btnSwitchCamera" class="mini-fab">🔄 カメラ</button>
+      </div>
+
+      <!-- カメラ倍率切替バー (0.5x / 1.0x / 1.2x / 1.5x) -->
+      <div class="zoom-bar" id="zoomBar">
+        <button class="zoom-btn" data-zoom="0.5">0.5x</button>
+        <button class="zoom-btn active" data-zoom="1">1.0x</button>
+        <button class="zoom-btn" data-zoom="1.2">1.2x</button>
+        <button class="zoom-btn" data-zoom="1.5">1.5x</button>
       </div>
     </div>
 
-    <!-- Bottom Controls: 連動工程ボタン + シャッター + PDF/Excel保存 -->
+    <!-- Bottom Controls -->
     <div class="bottom-dock">
-      <!-- 3段目：選択中の工種に連動する工程ボタン（追加・削除すると即反映） -->
-      <div class="step-strip" id="stepStrip"></div>
+      <div class="h-strip" id="stepStrip"></div>
 
-      <!-- 4段目：写真一覧・シャッター・PDF/Excel出力 -->
       <div class="action-row">
         <button id="btnOpenGallery" class="gallery-btn">
           <div class="thumb-box" id="lastThumbBox">🖼️</div>
           <div>
-            <div style="font-size:11px;font-weight:800;">写真一覧</div>
+            <div style="font-size:11px;font-weight:800;">写真一覧・編集</div>
             <div id="photoCountLabel" style="font-size:10px;color:#93c5fd;">0枚保存中</div>
           </div>
         </button>
@@ -1016,30 +1141,24 @@
 
         <div class="export-stack">
           <button id="btnOpenPdfModal" class="export-btn export-pdf">
-            📄 PDF確認・保存 (<span id="pdfGroupBadge">0</span>件)
+            📄 PDF保存 (<span id="pdfGroupBadge">0</span>)
           </button>
-          <button id="btnExportExcel" class="export-btn export-xls">
-            📊 Excel台帳保存
+          <button id="btnOpenExcelModal" class="export-btn export-xls">
+            📊 写真付Excel (.xlsx)
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===== 3. MODAL: 黒板編集・マイ黒板追加（ホーム上部バーに自動反映） ===== -->
+  <!-- ===== 3. MODAL: 黒板・工程編集＆マイ黒板追加 ===== -->
   <div id="modalBoardEdit" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
         <span>✎ 黒板編集・マイ黒板登録（上部バー連動）</span>
-        <button class="btn btn-ghost btn-sm" data-close="modalBoardEdit">閉じる</button>
+        <button class="modal-close-btn" data-close="modalBoardEdit">✕ 閉じる</button>
       </div>
       <div class="modal-body">
-        <div class="card-box" style="background:#172554;border-color:#3b82f6;padding:10px;">
-          <div style="font-size:11px;color:#bfdbfe;line-height:1.4;">
-            <strong>★ マイ黒板に登録</strong>を押すと、ホーム画面上部の「工種バー」に新しいボタンとして自動追加され、PDFもその工種名で独立して棲み分けされます。
-          </div>
-        </div>
-
         <div class="grid-2">
           <div class="form-group">
             <label class="form-label">上部バーのタブ名（棲み分け名）</label>
@@ -1081,140 +1200,227 @@
         <div class="form-group">
           <label class="form-label">黒板カラー</label>
           <div class="grid-3">
-            <button type="button" class="btn btn-ghost btn-sm board-theme-btn" data-btheme="green">🟩 標準グリーン</button>
-            <button type="button" class="btn btn-ghost btn-sm board-theme-btn" data-btheme="white">⬜ ホワイトボード</button>
+            <button type="button" class="btn btn-ghost btn-sm board-theme-btn" data-btheme="green">🟩 グリーン</button>
+            <button type="button" class="btn btn-ghost btn-sm board-theme-btn" data-btheme="white">⬜ ホワイト</button>
             <button type="button" class="btn btn-ghost btn-sm board-theme-btn" data-btheme="navy">🟦 ネイビー</button>
           </div>
         </div>
 
-        <!-- この工種の工程ボタン編集（追加・削除が下部バーへ即反映） -->
         <div class="card-box">
-          <div style="font-size:12px;font-weight:800;color:#fcd34d;margin-bottom:6px;">
-            🔘 この工種の工程ボタン一覧（追加・削除でホーム下部バーに即反映）
+          <div style="font-size:11.5px;font-weight:800;color:#fcd34d;margin-bottom:6px;">
+            🔘 この工種の工程ボタン（追加・削除で下部バーへ即反映）
           </div>
           <div id="editStepsTagList" class="step-tag-list" style="margin-bottom:8px;"></div>
           <div style="display:flex;gap:6px;">
-            <input id="newStepInput" type="text" class="form-input" placeholder="追加する工程名（例：ケレン2種 / 膜厚測定）" style="padding:7px 10px;font-size:12px;" />
-            <button id="btnAddStepToCurrent" type="button" class="btn btn-amber btn-sm" style="white-space:nowrap;">＋ 工程追加</button>
+            <input id="newStepInput" type="text" class="form-input" placeholder="追加する工程名" style="padding:7px 10px;font-size:12px;" />
+            <button id="btnAddStepToCurrent" type="button" class="btn btn-amber btn-sm" style="white-space:nowrap;">＋ 追加</button>
           </div>
         </div>
 
         <div class="grid-2">
-          <button id="btnSaveBoardEdit" class="btn btn-primary">✓ この工種に上書き反映</button>
+          <button id="btnSaveBoardEdit" class="btn btn-primary">✓ この工種に上書き</button>
           <button id="btnSaveAsNewWorkType" class="btn btn-amber">★ マイ黒板に新規追加</button>
         </div>
 
-        <!-- 登録済み工種・マイ黒板一覧 -->
         <div class="card-box">
-          <div style="font-size:12px;font-weight:800;margin-bottom:6px;">📋 ホーム上部バーに表示中の工種・マイ黒板一覧</div>
+          <div style="font-size:12px;font-weight:800;margin-bottom:6px;">📋 登録中の工種・マイ黒板一覧</div>
           <div id="workTypeManageList" style="display:flex;flex-direction:column;gap:6px;"></div>
         </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-block" data-close="modalBoardEdit" style="padding:11px;font-size:13px;">✕ 閉じる</button>
       </div>
     </div>
   </div>
 
-  <!-- ===== 4. MODAL: マイ工事の追加・管理（ホーム上部バーに自動反映） ===== -->
+  <!-- ===== 4. MODAL: マイ工事の追加・管理・配信同期 ===== -->
   <div id="modalProjects" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <span>🏗️ マイ工事の登録・管理（ホーム上部バー連動）</span>
-        <button class="btn btn-ghost btn-sm" data-close="modalProjects">閉じる</button>
+        <span>🏗️ マイ工事の登録・管理・配信同期</span>
+        <button class="modal-close-btn" data-close="modalProjects">✕ 閉じる</button>
       </div>
       <div class="modal-body">
+        <div class="card-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1e1b4b;border-color:#7c3aed;">
+          <div style="font-size:11px;color:#e9d5ff;">
+            <strong>☁ 管理者からの個別配信工事</strong><br>
+            自分に割り当てられた工事だけを取得します
+          </div>
+          <button id="btnSyncAssignedProjects" class="btn btn-purple btn-sm" style="white-space:nowrap;">🔄 配信同期</button>
+        </div>
+
         <div class="card-box">
-          <div style="font-size:12px;font-weight:800;color:#93c5fd;margin-bottom:6px;">★ マイ工事に新規登録（上部バーへ自動反映＆PDF自動棲み分け）</div>
+          <div style="font-size:12px;font-weight:800;color:#93c5fd;margin-bottom:6px;">★ マイ工事に新規登録（上部バーへ自動反映）</div>
           <div class="form-group">
-            <label class="form-label">工事名（ホーム上部バー・黒板・PDFファイル名に反映）</label>
+            <label class="form-label">工事名</label>
             <input id="newProjName" type="text" class="form-input" placeholder="例：市営二葉住宅外装改修工事" />
           </div>
           <div class="form-group">
-            <label class="form-label">施工業者名（この工事を選んだ時に自動切替）</label>
+            <label class="form-label">施工業者名</label>
             <input id="newProjContractor" type="text" class="form-input" placeholder="例：株式会社HIRO建設" />
           </div>
           <button id="btnAddProject" class="btn btn-primary btn-block">★ マイ工事に登録してホームに反映</button>
         </div>
 
-        <div style="font-size:12px;font-weight:800;">登録済みのマイ工事一覧（タップで切替・削除）</div>
+        <div style="font-size:12px;font-weight:800;">登録済みのマイ工事一覧</div>
         <div id="projectManageList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-block" data-close="modalProjects" style="padding:11px;font-size:13px;">✕ 閉じる</button>
       </div>
     </div>
   </div>
 
-  <!-- ===== 5. MODAL: 写真一覧（工事名×工種フィルタ） ===== -->
+  <!-- ===== 5. MODAL: 写真一覧（単体保存・カメラロール一括保存・図形書込・検証） ===== -->
   <div id="modalGallery" class="modal-backdrop hidden">
-    <div class="modal-box">
+    <div class="modal-box" style="max-width:540px;">
       <div class="modal-header">
-        <span>🖼️ 撮影写真一覧・絞り込み</span>
-        <button class="btn btn-ghost btn-sm" data-close="modalGallery">閉じる</button>
+        <span>🖼️ 写真一覧・単体／一括保存・図形書込</span>
+        <button class="modal-close-btn" data-close="modalGallery">✕ 閉じる</button>
       </div>
       <div class="modal-body">
         <div class="grid-2">
           <div>
-            <label class="form-label">工事名で絞り込み</label>
-            <select id="filterProjSelect" class="form-input" style="padding:7px;font-size:12px;"></select>
+            <label class="form-label">工事名フィルタ</label>
+            <select id="filterProjSelect" class="form-input" style="padding:6px;font-size:11.5px;"></select>
           </div>
           <div>
-            <label class="form-label">工種・マイ黒板で絞り込み</label>
-            <select id="filterWtSelect" class="form-input" style="padding:7px;font-size:12px;"></select>
+            <label class="form-label">工種フィルタ</label>
+            <select id="filterWtSelect" class="form-input" style="padding:6px;font-size:11.5px;"></select>
           </div>
         </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span id="galleryFilterCount" style="font-size:12px;font-weight:700;color:#93c5fd;">表示：0枚</span>
-          <button id="btnDeleteFiltered" class="btn btn-red btn-sm">🗑️ 表示中の写真を削除</button>
+        <div class="card-box" style="padding:9px 10px;display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:11px;font-weight:800;color:#fcd34d;">表示・保存する画像の切替：</span>
+            <select id="galleryImageVariant" class="form-input" style="width:auto;padding:4px 8px;font-size:11px;">
+              <option value="best">黒板あり（図形書込あれば優先）</option>
+              <option value="board">黒板あり（原本）</option>
+              <option value="raw">黒板なし（元写真）</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <span id="galleryFilterCount" style="font-size:11.5px;font-weight:800;color:#93c5fd;">表示：0枚（選択：0枚）</span>
+            <div style="display:flex;gap:5px;">
+              <button id="btnSelectAllGallery" class="btn btn-ghost btn-xs">☑ 全選択/解除</button>
+              <button id="btnDeleteSelected" class="btn btn-red btn-xs">🗑️ 選択削除</button>
+            </div>
+          </div>
         </div>
 
         <div id="photoGrid" class="photo-grid"></div>
       </div>
+      <div class="modal-footer" style="flex-direction:column;gap:6px;">
+        <button id="btnBatchSaveCameraRoll" class="btn btn-green btn-block">
+          📱 選択した写真をまとめて本体カメラロールへ保存（<span id="selectedSaveCount">0</span>枚）
+        </button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="font-size:9.5px;color:#94a3b8;flex:1;">
+            ※iPhoneは共有画面「◯枚の画像を保存」でカメラロール一括保存
+          </div>
+          <button class="btn btn-ghost btn-sm" data-close="modalGallery" style="white-space:nowrap;">✕ 閉じる</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- ===== 6. MODAL: 工事名×工種別 PDFプレビュー＆出力 ===== -->
+  <!-- ===== 5B. MODAL: ✏️ 写真への図形書き込みエディタ（◯・□・線・矢印・ペン） ===== -->
+  <div id="modalAnnotate" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-header">
+        <span>✏️ 写真に図形・線を書き込む</span>
+        <button class="modal-close-btn" data-close="modalAnnotate">✕ 閉じる</button>
+      </div>
+      <div class="modal-body" style="gap:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+          <div style="font-size:10.5px;color:#93c5fd;">
+            ※原本データとSHA-256ハッシュは消さずに、注釈版として別保存します
+          </div>
+          <select id="annotBaseSelect" class="form-input" style="width:auto;padding:4px 7px;font-size:11px;">
+            <option value="board">ベース: 黒板あり写真</option>
+            <option value="raw">ベース: 黒板なし写真</option>
+          </select>
+        </div>
+
+        <div class="annot-toolbar">
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button class="tool-btn active" data-tool="circle">◯ 丸</button>
+            <button class="tool-btn" data-tool="rect">□ 四角</button>
+            <button class="tool-btn" data-tool="line">／ 線</button>
+            <button class="tool-btn" data-tool="arrow">↗ 矢印</button>
+            <button class="tool-btn" data-tool="pen">✎ ペン</button>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;">
+            <button class="color-dot active" data-color="#ef4444" style="background:#ef4444;" title="赤"></button>
+            <button class="color-dot" data-color="#facc15" style="background:#facc15;" title="黄"></button>
+            <button class="color-dot" data-color="#38bdf8" style="background:#38bdf8;" title="青"></button>
+            <button class="color-dot" data-color="#22c55e" style="background:#22c55e;" title="緑"></button>
+            <button class="color-dot" data-color="#ffffff" style="background:#ffffff;" title="白"></button>
+            <select id="annotWidthSelect" class="form-input" style="width:auto;padding:3px 5px;font-size:11px;">
+              <option value="4">細</option>
+              <option value="7" selected>中</option>
+              <option value="12">太</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="annot-canvas-wrap">
+          <canvas id="annotCanvas"></canvas>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnAnnotUndo" class="btn btn-ghost btn-sm">↩ 1つ戻す</button>
+        <button id="btnAnnotClear" class="btn btn-red btn-sm">🗑️ 全消去</button>
+        <button id="btnAnnotSave" class="btn btn-primary" style="flex:1;">✓ 書き込みを保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 6. MODAL: 工事名×工種別 PDF出力＆プレビュー ===== -->
   <div id="modalPdfExport" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
         <span>📄 工事名 × 工種別 PDF確認・保存</span>
-        <button class="btn btn-ghost btn-sm" data-close="modalPdfExport">閉じる</button>
+        <button class="modal-close-btn" data-close="modalPdfExport">✕ 閉じる</button>
       </div>
       <div class="modal-body">
-        <div style="font-size:12px;color:#cbd5e1;line-height:1.45;">
-          追加した<strong>マイ工事</strong>や<strong>マイ黒板（工種）</strong>も含め、<strong>「工事名 × 工種」</strong>ごとに自動棲み分けして別々のPDFを作成します。
-        </div>
-
         <div class="grid-2">
           <div>
             <label class="form-label">1ページあたりの枚数</label>
-            <select id="pdfPerPage" class="form-input" style="padding:8px;font-size:12px;">
+            <select id="pdfPerPage" class="form-input" style="padding:7px;font-size:12px;">
               <option value="2">2枚／ページ（標準・見やすい）</option>
               <option value="3">3枚／ページ（工事写真帳・標準）</option>
             </select>
           </div>
           <div>
-            <label class="form-label">黒板の有無フィルタ</label>
-            <select id="pdfBoardFilter" class="form-input" style="padding:8px;font-size:12px;">
-              <option value="with">黒板あり写真のみ</option>
-              <option value="all">すべての写真</option>
-              <option value="without">黒板なし写真のみ</option>
+            <label class="form-label">出力する写真タイプ</label>
+            <select id="pdfVariantSelect" class="form-input" style="padding:7px;font-size:12px;">
+              <option value="best">黒板あり（図形書込あれば反映）</option>
+              <option value="board">黒板あり（原本のみ）</option>
+              <option value="raw">黒板なし写真</option>
             </select>
           </div>
         </div>
 
         <button id="btnExportAllGroupsPdf" class="btn btn-amber btn-block">
-          📚 すべての「工事名 × 工種」を個別のPDFで一括保存
+          📚 すべての「工事名 × 工種」を個別PDFで一括保存
         </button>
 
-        <div style="font-size:12px;font-weight:800;margin-top:4px;">分類グループ一覧（中身プレビュー・個別保存）</div>
+        <div style="font-size:12px;font-weight:800;">分類グループ一覧（プレビュー・個別PDF保存）</div>
         <div id="pdfGroupList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-block" data-close="modalPdfExport" style="padding:11px;font-size:13px;">✕ 閉じる</button>
       </div>
     </div>
   </div>
 
-  <!-- ===== 6B. MODAL: 👁️ PDF仕上がりページ直接プレビュー ===== -->
+  <!-- ===== 6B. MODAL: 👁️ PDF仕上がりプレビュー ===== -->
   <div id="modalPdfPreview" class="modal-backdrop hidden">
     <div class="modal-box" style="max-width:540px;">
       <div class="modal-header">
         <span id="previewModalTitle">👁️ PDF仕上がりプレビュー</span>
-        <button class="btn btn-ghost btn-sm" data-close="modalPdfPreview">戻る</button>
+        <button class="modal-close-btn" data-close="modalPdfPreview">✕ 戻る</button>
       </div>
       <div class="modal-body" style="gap:8px;">
         <div class="preview-toolbar">
@@ -1232,39 +1438,115 @@
             <button id="btnZoomInPreview" class="btn btn-ghost btn-sm">＋</button>
           </div>
         </div>
-
         <div id="previewScrollArea" class="preview-scroll-area"></div>
       </div>
       <div class="modal-footer">
-        <button id="btnDownloadFromPreview" class="btn btn-primary" style="flex:1.2;">
-          📄 このPDFを保存する
-        </button>
-        <button id="btnShareFromPreview" class="btn btn-green" style="flex:1;">
-          📤 LINE・ファイルへ送る
-        </button>
+        <button class="btn btn-ghost btn-sm" data-close="modalPdfPreview">✕ 戻る</button>
+        <button id="btnDownloadFromPreview" class="btn btn-primary" style="flex:1.1;">📄 PDF保存</button>
+        <button id="btnShareFromPreview" class="btn btn-green" style="flex:1;">📤 LINE等へ送る</button>
       </div>
     </div>
   </div>
 
-  <!-- ===== 7. MODAL: メニュー（ユーザー管理・PIN・設定） ===== -->
+  <!-- ===== 6C. MODAL: 📊 写真付きExcel（.xlsx）出力 ===== -->
+  <div id="modalExcelExport" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>📊 写真付きExcel (.xlsx) 出力</span>
+        <button class="modal-close-btn" data-close="modalExcelExport">✕ 閉じる</button>
+      </div>
+      <div class="modal-body">
+        <div class="card-box" style="background:#064e3b;border-color:#10b981;font-size:11.5px;color:#d1fae5;line-height:1.45;">
+          <strong>完全オフライン対応：</strong>写真画像がセルに綺麗に埋め込まれた本物の <strong>Excelブック (.xlsx)</strong> を工事名×工種ごとに自動作成します（SHA-256改ざん検証ハッシュ記載済み）。
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Excelに埋め込む写真タイプ</label>
+          <select id="excelVariantSelect" class="form-input" style="padding:8px;font-size:12px;">
+            <option value="best">黒板あり（図形書込があれば反映）</option>
+            <option value="board">黒板あり（原本のみ）</option>
+            <option value="raw">黒板なし写真</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <button id="btnExportAllGroupsExcel" class="btn btn-green">📊 全グループを個別.xlsxで保存</button>
+          <button id="btnExportMergedExcel" class="btn btn-primary">📚 全写真まとめ1冊.xlsx保存</button>
+        </div>
+
+        <button id="btnExportCsvFallback" class="btn btn-ghost btn-sm">📄 文字のみの台帳CSVを保存</button>
+
+        <div style="font-size:12px;font-weight:800;">分類グループ一覧（工事名 × 工種ごとの写真付Excel）</div>
+        <div id="excelGroupList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-block" data-close="modalExcelExport" style="padding:11px;font-size:13px;">✕ 閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 6D. MODAL: 🛡️ 改ざん検知・SHA-256原本検証センター ===== -->
+  <div id="modalTamperCheck" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>🛡️ 改ざん検知・SHA-256原本検証</span>
+        <button class="modal-close-btn" data-close="modalTamperCheck">✕ 閉じる</button>
+      </div>
+      <div class="modal-body">
+        <div class="card-box" style="background:#0c4a6e;border-color:#0284c7;font-size:11px;color:#e0f2fe;line-height:1.45;">
+          <strong>国交省デジタル写真基準を意識した信憑性管理：</strong><br>
+          撮影直後の原本画像ごとに <strong>SHA-256暗号学的ハッシュ値</strong> と撮影日時・解像度（標準1280×960＝123万画素）を記録しています。<br>
+          ※公共工事の公式電子納品検定（J-COMSIA認定）を取得する場合は、将来的に協会公式SDKを組み込んだネイティブアプリ申請が必要です。
+        </div>
+
+        <button id="btnRunAllTamperVerify" class="btn btn-green btn-block">🔍 端末内の全写真を一括改ざん検証する</button>
+
+        <div class="card-box">
+          <div style="font-size:12px;font-weight:800;margin-bottom:6px;">📂 外部JPEGファイルの原本一致チェック</div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-bottom:8px;">
+            LINEやPC経由で戻ってきた写真ファイルが、HIROcamera撮影時の原本から1ビットも改ざんされていないか照合します。
+          </div>
+          <label class="btn btn-primary btn-sm btn-block" style="cursor:pointer;">
+            📁 検証したいJPEG写真を選ぶ
+            <input id="externalVerifyInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <div id="externalVerifyResult" style="margin-top:8px;font-size:11.5px;"></div>
+        </div>
+
+        <div style="font-size:12px;font-weight:800;">端末内写真の検証結果一覧</div>
+        <div id="tamperResultList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-block" data-close="modalTamperCheck" style="padding:11px;font-size:13px;">✕ 閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 7. MODAL: メニュー ===== -->
   <div id="modalMenu" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
         <span>☰ メニュー・管理設定</span>
-        <button class="btn btn-ghost btn-sm" data-close="modalMenu">閉じる</button>
+        <button class="modal-close-btn" data-close="modalMenu">✕ 閉じる</button>
       </div>
       <div class="modal-body">
         <button id="btnOpenProjectsFromMenu" class="btn btn-ghost btn-block" style="justify-content:flex-start;">
-          🏗️ マイ工事の登録・管理（ホーム上部バー連動）
+          🏗️ マイ工事の登録・配信同期
         </button>
         <button id="btnOpenBoardFromMenu" class="btn btn-ghost btn-block" style="justify-content:flex-start;">
-          ✎ マイ黒板の登録・工種＆工程ボタンの追加削除
+          ✎ マイ黒板の登録・工程ボタンの追加削除
         </button>
         <button id="btnOpenPdfFromMenu" class="btn btn-ghost btn-block" style="justify-content:flex-start;">
-          👁️ 工事名×工種別 PDFの中身プレビュー・出力
+          📄 工事名×工種別 PDFプレビュー・保存
+        </button>
+        <button id="btnOpenExcelFromMenu" class="btn btn-ghost btn-block" style="justify-content:flex-start;">
+          📊 写真付きExcel (.xlsx) 出力
+        </button>
+        <button id="btnOpenTamperFromMenu" class="btn btn-ghost btn-block" style="justify-content:flex-start;">
+          🛡️ 改ざん検知・SHA-256原本検証
         </button>
         <button id="btnOpenUserAdmin" class="btn btn-amber btn-block hidden" style="justify-content:flex-start;">
-          👑 承認・ユーザー管理（クラウド同期）
+          👑 承認・ユーザー管理 ＆ 対象者への工事個別配信
         </button>
         <button id="btnResetDefaultWorkTypes" class="btn btn-ghost btn-block" style="justify-content:flex-start;">
           🔄 基本9工種・工程ボタンを初期状態に戻す
@@ -1272,19 +1554,22 @@
         <button id="btnClearAllPhotos" class="btn btn-red btn-block" style="justify-content:flex-start;">
           🗑️ 端末内の撮影写真をすべてリセット
         </button>
-        <div style="font-size:11px;color:#94a3b8;text-align:center;margin-top:4px;">
-          HIROcamera v2.2 ｜ マイ工事・マイ黒板・工程自由編集・自動棲み分けPDF版
+        <div style="font-size:10.5px;color:#94a3b8;text-align:center;margin-top:4px;">
+          HIROcamera v3.1 ｜ 0.5x〜1.5xズーム・閉じる改善・写真付Excel・改ざん検知・図形書込
         </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-block" data-close="modalMenu" style="padding:11px;font-size:13px;">✕ メニューを閉じる</button>
       </div>
     </div>
   </div>
 
-  <!-- ===== 8. MODAL: 👑 承認・ユーザー管理 ===== -->
+  <!-- ===== 8. MODAL: 👑 承認・ユーザー管理＆対象者個別工事配信 ===== -->
   <div id="modalUserAdmin" class="modal-backdrop hidden">
-    <div class="modal-box">
+    <div class="modal-box" style="max-width:520px;">
       <div class="modal-header">
-        <span>👑 承認・ユーザー管理</span>
-        <button class="btn btn-ghost btn-sm" data-close="modalUserAdmin">閉じる</button>
+        <span>👑 承認・ユーザー管理＆個別工事配信</span>
+        <button class="modal-close-btn" data-close="modalUserAdmin">✕ 閉じる</button>
       </div>
       <div class="modal-body">
         <div class="card-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -1292,7 +1577,7 @@
             <div style="font-size:12px;font-weight:800;">共有用URL</div>
             <div style="font-size:10px;color:#94a3b8;">相手が開くと利用申請画面が表示されます</div>
           </div>
-          <button id="btnCopyShareUrl" class="btn btn-amber btn-sm">🔗 URLをコピー</button>
+          <button id="btnCopyShareUrl" class="btn btn-amber btn-sm">🔗 URLコピー</button>
         </div>
 
         <div class="card-box" style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
@@ -1301,6 +1586,27 @@
             <button id="btnReloadRequests" class="btn btn-ghost btn-sm">🔄 再読込</button>
             <button id="btnTestRequest" class="btn btn-primary btn-sm">+ テスト申請</button>
           </div>
+        </div>
+
+        <!-- 📤 対象スタッフだけへの工事個別配信 -->
+        <div class="card-box" style="background:#1e1b4b;border-color:#7c3aed;">
+          <div style="font-size:12.5px;font-weight:800;color:#e9d5ff;margin-bottom:6px;">
+            📤 対象のスタッフだけに工事名を個別配信（全員は変わりません）
+          </div>
+          <div class="form-group">
+            <label class="form-label">配信する工事名（既存から選ぶか直接入力）</label>
+            <select id="pushProjPresetSelect" class="form-input" style="font-size:12px;margin-bottom:6px;"></select>
+            <input id="pushProjNameInput" type="text" class="form-input" placeholder="配信する工事名を入力" style="font-size:12px;" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">施工業者名</label>
+            <input id="pushProjContractorInput" type="text" class="form-input" placeholder="例：株式会社HIRO建設" style="font-size:12px;" />
+          </div>
+          <div class="form-label">配信先スタッフを選択（チェックした人だけに反映）：</div>
+          <div id="pushTargetUserList" style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;max-height:140px;overflow-y:auto;"></div>
+          <button id="btnSendProjectToSelected" class="btn btn-purple btn-block btn-sm">
+            🚀 チェックした対象者だけに工事名を配信する
+          </button>
         </div>
 
         <div style="font-size:13px;font-weight:800;">申請・ユーザー一覧</div>
@@ -1323,108 +1629,47 @@
           </div>
         </div>
       </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-block" data-close="modalUserAdmin" style="padding:11px;font-size:13px;">✕ 閉じる</button>
+      </div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. 基本設定（Firebase URL・管理者PIN・基本9工種フォーマット定義）
+    // 1. 基本設定・定数・出力比率定義
     // =========================================================================
     const DEFAULT_ADMIN_PIN = 'HIRO2026';
     const DEFAULT_CLOUD_URL = 'https://hirocamera-5ccc8-default-rtdb.firebaseio.com';
     const SHARE_PUBLIC_URL  = 'https://hiroapp0617.github.io/hirocamera/';
 
+    // 縦持ちスマホでも確実に横4:3（国交省123万画素標準）等で撮れる出力比率定義
+    const ASPECT_PRESETS = {
+      '4:3':  { label: '横4:3',  ratio: 4 / 3,  outW: 1280, outH: 960  },
+      '16:9': { label: '横16:9', ratio: 16 / 9, outW: 1280, outH: 720  },
+      '1:1':  { label: '1:1',    ratio: 1,      outW: 1080, outH: 1080 },
+      '3:4':  { label: '縦3:4',  ratio: 3 / 4,  outW: 960,  outH: 1280 }
+    };
+
     const DEFAULT_WORK_CATEGORIES = [
-      {
-        id: 'ashiba',
-        label: '足場',
-        workTitle: '足場仮設工事',
-        location: '1号棟 外周',
-        detail: '枠組足場 組立・点検状況',
-        theme: 'green',
-        isCustom: false,
-        steps: ['現状', '組立前確認', '建地・布材組立', '壁つなぎ確認', 'メッシュシート張', '組立完了検査', '解体前確認', '解体完了']
-      },
-      {
-        id: 'shuzen',
-        label: '修繕',
-        workTitle: '下地修繕工事',
-        location: '1号棟 南面 3F',
-        detail: '外壁欠損部 樹脂モルタル充填',
-        theme: 'green',
-        isCustom: false,
-        steps: ['現状', '打診・マーキング', 'はつり・撤去', 'プライマー塗布', '樹脂モルタル充填', '成形・養生', '完了', '施工前後比較']
-      },
-      {
-        id: 'sealing',
-        label: 'シーリング',
-        workTitle: 'シーリング工事',
-        location: '1号棟 南面 3F',
-        detail: '外壁目地 シーリング打替え',
-        theme: 'green',
-        isCustom: false,
-        steps: ['現状', '既存撤去', '清掃・ボンドブレーカー', 'マスキング貼', 'プライマー塗布', 'シーリング充填', 'ヘラ押さえ仕上げ', '完了']
-      },
-      {
-        id: 'toso',
-        label: '塗装',
-        workTitle: '外壁塗装工事',
-        location: '1号棟 南面 3F',
-        detail: '外壁 塗装施工状況',
-        theme: 'green',
-        isCustom: false,
-        steps: ['現状', '高圧洗浄', '下地調整・ケレン', '下塗り', '中塗り', '上塗り', '仕上がり確認', '完了']
-      },
-      {
-        id: 'bosui',
-        label: '防水',
-        workTitle: '防水工事',
-        location: '1号棟 バルコニー',
-        detail: 'バルコニー床 ウレタン塗膜防水',
-        theme: 'green',
-        isCustom: false,
-        steps: ['現状', '下地処理・ケレン', 'プライマー塗布', '防水材1層目', '防水材2層目', 'トップコート塗布', '端末シール処理', '完了']
-      },
-      {
-        id: 'okujo_bosui',
-        label: '屋上防水',
-        workTitle: '屋上防水工事',
-        location: '1号棟 屋上平場',
-        detail: '屋上平場 通気緩衝工法',
-        theme: 'green',
-        isCustom: false,
-        steps: ['現状', '既存撤去・下地調整', '絶縁シート敷設', '脱気筒取付', 'ウレタン1層目', 'ウレタン2層目', 'トップコート塗布', '完了']
-      },
-      {
-        id: 'safety_patrol',
-        label: '安全パトロール',
-        workTitle: '安全パトロール',
-        location: '現場全域',
-        detail: '定期安全巡視・作業環境点検',
-        theme: 'white',
-        isCustom: false,
-        steps: ['朝礼・KY活動', '足場・手すり点検', '昇降設備・通路', 'フルハーネス・保護具', '仮設電気・分電盤', '資材整理整頓', '是正前（指摘）', '是正完了']
-      },
-      {
-        id: 'dankai_kakunin',
-        label: '段階確認',
-        workTitle: '段階確認',
-        location: '1号棟 対象箇所',
-        detail: '監理員立会 段階確認状況',
-        theme: 'navy',
-        isCustom: false,
-        steps: ['材料検収', '下地確認', '配筋・アンカー確認', '施工中立会', '膜厚・寸法測定', '試験・検査状況', '手直し完了確認', '段階確認完了']
-      },
-      {
-        id: 'zairyo_kanban',
-        label: '材料看板',
-        workTitle: '材料検収・看板',
-        location: '資材置場',
-        detail: '使用材料検収 規格・LOT確認',
-        theme: 'white',
-        isCustom: false,
-        steps: ['搬入状況', '材料看板（全体）', '缶ラベル・LOT確認', '数量検収', '保管状況', '使用前確認', '空缶確認', '出荷証明書照合']
-      }
+      { id: 'ashiba', label: '足場', workTitle: '足場仮設工事', location: '1号棟 外周', detail: '枠組足場 組立・点検状況', theme: 'green', isCustom: false,
+        steps: ['現状', '組立前確認', '建地・布材組立', '壁つなぎ確認', 'メッシュシート張', '組立完了検査', '解体前確認', '解体完了'] },
+      { id: 'shuzen', label: '修繕', workTitle: '下地修繕工事', location: '1号棟 南面 3F', detail: '外壁欠損部 樹脂モルタル充填', theme: 'green', isCustom: false,
+        steps: ['現状', '打診・マーキング', 'はつり・撤去', 'プライマー塗布', '樹脂モルタル充填', '成形・養生', '完了', '施工前後比較'] },
+      { id: 'sealing', label: 'シーリング', workTitle: 'シーリング工事', location: '1号棟 南面 3F', detail: '外壁目地 シーリング打替え', theme: 'green', isCustom: false,
+        steps: ['現状', '既存撤去', '清掃・ボンドブレーカー', 'マスキング貼', 'プライマー塗布', 'シーリング充填', 'ヘラ押さえ仕上げ', '完了'] },
+      { id: 'toso', label: '塗装', workTitle: '外壁塗装工事', location: '1号棟 南面 3F', detail: '外壁 塗装施工状況', theme: 'green', isCustom: false,
+        steps: ['現状', '高圧洗浄', '下地調整・ケレン', '下塗り', '中塗り', '上塗り', '仕上がり確認', '完了'] },
+      { id: 'bosui', label: '防水', workTitle: '防水工事', location: '1号棟 バルコニー', detail: 'バルコニー床 ウレタン塗膜防水', theme: 'green', isCustom: false,
+        steps: ['現状', '下地処理・ケレン', 'プライマー塗布', '防水材1層目', '防水材2層目', 'トップコート塗布', '端末シール処理', '完了'] },
+      { id: 'okujo_bosui', label: '屋上防水', workTitle: '屋上防水工事', location: '1号棟 屋上平場', detail: '屋上平場 通気緩衝工法', theme: 'green', isCustom: false,
+        steps: ['現状', '既存撤去・下地調整', '絶縁シート敷設', '脱気筒取付', 'ウレタン1層目', 'ウレタン2層目', 'トップコート塗布', '完了'] },
+      { id: 'safety_patrol', label: '安全パトロール', workTitle: '安全パトロール', location: '現場全域', detail: '定期安全巡視・作業環境点検', theme: 'white', isCustom: false,
+        steps: ['朝礼・KY活動', '足場・手すり点検', '昇降設備・通路', 'フルハーネス・保護具', '仮設電気・分電盤', '資材整理整頓', '是正前（指摘）', '是正完了'] },
+      { id: 'dankai_kakunin', label: '段階確認', workTitle: '段階確認', location: '1号棟 対象箇所', detail: '監理員立会 段階確認状況', theme: 'navy', isCustom: false,
+        steps: ['材料検収', '下地確認', '配筋・アンカー確認', '施工中立会', '膜厚・寸法測定', '試験・検査状況', '手直し完了確認', '段階確認完了'] },
+      { id: 'zairyo_kanban', label: '材料看板', workTitle: '材料検収・看板', location: '資材置場', detail: '使用材料検収 規格・LOT確認', theme: 'white', isCustom: false,
+        steps: ['搬入状況', '材料看板（全体）', '缶ラベル・LOT確認', '数量検収', '保管状況', '使用前確認', '空缶確認', '出荷証明書照合'] }
     ];
 
     function cloneDefaultWorkCategories() {
@@ -1432,7 +1677,7 @@
     }
 
     // =========================================================================
-    // 2. ローカルストレージ＆IndexedDB（動的マイ工事・マイ黒板対応）
+    // 2. ローカルストレージ＆IndexedDB
     // =========================================================================
     const LS_KEYS = {
       DEVICE_ID: 'hirocam_v2_device_id',
@@ -1446,12 +1691,7 @@
     };
 
     function safeGet(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
     }
     function safeSet(key, val) {
       try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
@@ -1459,10 +1699,7 @@
 
     function todayStr() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}/${m}/${day}`;
+      return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
     }
 
     let deviceId = safeGet(LS_KEYS.DEVICE_ID, null);
@@ -1484,7 +1721,7 @@
 
     let appState = safeGet(LS_KEYS.STATE, {
       projectId: projects[0].id,
-      workCatId: workCategories[3].id, // 初期選択: 塗装
+      workCatId: workCategories[3].id,
       workTitle: workCategories[3].workTitle,
       step: workCategories[3].steps[0],
       location: '1号棟 南面 3F',
@@ -1493,10 +1730,15 @@
       contractor: '株式会社HIRO建設',
       boardTheme: 'green',
       boardMode: 'with',
-      boardScale: 1.0
+      boardScale: 1.0,
+      aspectRatio: '4:3',
+      boardPos: { rx: 0.03, ry: 0.45 } // captureFrame内の相対座標（ドラッグ連動）
     });
+    if (!appState.aspectRatio) appState.aspectRatio = '4:3';
+    if (!appState.boardPos) appState.boardPos = { rx: 0.03, ry: 0.45 };
+    if (!appState.cameraZoom) appState.cameraZoom = 1.0;
 
-    // IndexedDB for Photos
+    // IndexedDB
     const DB_NAME = 'HIROcameraV2DB';
     const STORE_NAME = 'photos';
     let dbInstance = null;
@@ -1511,10 +1753,7 @@
             db.createObjectStore(STORE_NAME, { keyPath: 'id' });
           }
         };
-        req.onsuccess = (e) => {
-          dbInstance = e.target.result;
-          resolve(dbInstance);
-        };
+        req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
         req.onerror = (e) => reject(e);
       });
     }
@@ -1523,8 +1762,7 @@
       if (!dbInstance) await openPhotoDB();
       return new Promise((resolve) => {
         const tx = dbInstance.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
+        const req = tx.objectStore(STORE_NAME).getAll();
         req.onsuccess = () => {
           photosCache = (req.result || []).sort((a, b) => a.timestamp - b.timestamp);
           updatePhotoBadges();
@@ -1539,10 +1777,7 @@
       return new Promise((resolve, reject) => {
         const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
         tx.objectStore(STORE_NAME).put(record);
-        tx.oncomplete = async () => {
-          await loadAllPhotos();
-          resolve();
-        };
+        tx.oncomplete = async () => { await loadAllPhotos(); resolve(); };
         tx.onerror = (e) => reject(e);
       });
     }
@@ -1553,15 +1788,89 @@
         const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
         const store = tx.objectStore(STORE_NAME);
         ids.forEach(id => store.delete(id));
-        tx.oncomplete = async () => {
-          await loadAllPhotos();
-          resolve();
-        };
+        tx.oncomplete = async () => { await loadAllPhotos(); resolve(); };
       });
     }
 
+    // 写真レコードから指定タイプ（best / board / raw）のDataURLを取得
+    function getPhotoDataUrl(ph, variant = 'best') {
+      if (variant === 'raw') return ph.rawDataUrl || ph.dataUrl;
+      if (variant === 'board') return ph.boardDataUrl || ph.dataUrl;
+      // 'best': 注釈画像 > 黒板あり > dataUrl
+      return ph.annotatedDataUrl || ph.boardDataUrl || ph.dataUrl;
+    }
+
     // =========================================================================
-    // 3. UIヘルパー・トースト通知
+    // 3. SHA-256 暗号ハッシュ計算（改ざん検知用・完全オフライン対応）
+    // =========================================================================
+    function dataUrlToUint8Array(dataUrl) {
+      const b64 = dataUrl.split(',')[1] || '';
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    // Pure JS SHA-256 fallback (for non-HTTPS local testing)
+    function sha256PureJs(bytes) {
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      const l = bytes.length;
+      const bitLen = l * 8;
+      const padLen = ((l + 9 + 63) & ~63);
+      const buf = new Uint8Array(padLen);
+      buf.set(bytes);
+      buf[l] = 0x80;
+      const dv = new DataView(buf.buffer);
+      dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+      dv.setUint32(padLen - 4, bitLen >>> 0, false);
+
+      const W = new Uint32Array(64);
+      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+      for (let i = 0; i < padLen; i += 64) {
+        for (let t = 0; t < 16; t++) W[t] = dv.getUint32(i + t * 4, false);
+        for (let t = 16; t < 64; t++) {
+          const s0 = rotr(W[t-15], 7) ^ rotr(W[t-15], 18) ^ (W[t-15] >>> 3);
+          const s1 = rotr(W[t-2], 17) ^ rotr(W[t-2], 19) ^ (W[t-2] >>> 10);
+          W[t] = (W[t-16] + s0 + W[t-7] + s1) >>> 0;
+        }
+        let [a,b,c,d,e,f,g,h] = H;
+        for (let t = 0; t < 64; t++) {
+          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ ((~e) & g);
+          const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const temp2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + temp1) >>> 0;
+          d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+        }
+        H = [(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,(H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+      }
+      return H.map(v => v.toString(16).padStart(8, '0')).join('');
+    }
+
+    async function computeSha256Hex(uint8Bytes) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const hashBuf = await crypto.subtle.digest('SHA-256', uint8Bytes);
+          return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
+      return sha256PureJs(uint8Bytes);
+    }
+
+    // =========================================================================
+    // 4. UIヘルパー・モーダル
     // =========================================================================
     let toastTimer = null;
     function showToast(msg) {
@@ -1569,26 +1878,28 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2700);
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.remove('hidden');
-    }
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
-
+    function openModal(id)  { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
     document.querySelectorAll('[data-close]').forEach(btn => {
       btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
     });
+    // モーダルの外側（暗い背景）をタップしても閉じられるようにする（図形書込モーダルは誤操作防止で除外）
+    document.querySelectorAll('.modal-backdrop').forEach(bd => {
+      bd.addEventListener('click', (e) => {
+        if (e.target === bd && bd.id !== 'modalAnnotate') {
+          closeModal(bd.id);
+        }
+      });
+    });
 
     // =========================================================================
-    // 4. 認証ゲート＆Firebase Realtime Database同期
+    // 5. Firebase Realtime Database同期（認証＆対象者個別工事配信）
     // =========================================================================
     function cleanFirebaseBaseUrl(url) {
-      if (!url) return '';
-      return url.trim().replace(/\/+$/, '');
+      return url ? url.trim().replace(/\/+$/, '') : '';
     }
 
     async function syncRequestsFromCloud() {
@@ -1601,9 +1912,7 @@
         const list = [];
         if (data && typeof data === 'object') {
           Object.keys(data).forEach(k => {
-            if (data[k] && typeof data[k] === 'object') {
-              list.push({ id: k, ...data[k] });
-            }
+            if (data[k] && typeof data[k] === 'object') list.push({ id: k, ...data[k] });
           });
         }
         list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -1611,7 +1920,6 @@
         safeSet(LS_KEYS.REQUESTS, userRequests);
         return list;
       } catch (err) {
-        console.warn('Cloud sync read failed:', err);
         return userRequests;
       }
     }
@@ -1622,19 +1930,13 @@
       if (idx >= 0) userRequests[idx] = reqObj;
       else userRequests.unshift(reqObj);
       safeSet(LS_KEYS.REQUESTS, userRequests);
-
       if (!base) return true;
       try {
         const res = await fetch(`${base}/requests/${encodeURIComponent(reqObj.id)}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(reqObj)
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reqObj)
         });
         return res.ok;
-      } catch (err) {
-        console.warn('Cloud sync write failed:', err);
-        return false;
-      }
+      } catch (err) { return false; }
     }
 
     async function deleteRequestFromCloud(reqId) {
@@ -1642,9 +1944,47 @@
       userRequests = userRequests.filter(r => r.id !== reqId);
       safeSet(LS_KEYS.REQUESTS, userRequests);
       if (!base) return;
+      try { await fetch(`${base}/requests/${encodeURIComponent(reqId)}.json`, { method: 'DELETE' }); } catch (e) {}
+    }
+
+    // 自分（deviceId）宛てに管理者から個別配信された工事だけを取得して反映
+    async function syncMyAssignedProjects(silent = false) {
+      const base = cleanFirebaseBaseUrl(cloudDbUrl);
+      if (!base) return 0;
       try {
-        await fetch(`${base}/requests/${encodeURIComponent(reqId)}.json`, { method: 'DELETE' });
-      } catch (e) {}
+        const res = await fetch(`${base}/assignments/${encodeURIComponent(deviceId)}.json?t=${Date.now()}`);
+        if (!res.ok) return 0;
+        const data = await res.json();
+        if (!data || typeof data !== 'object') {
+          if (!silent) showToast('新しい配信工事はありません');
+          return 0;
+        }
+        let addedCount = 0;
+        Object.keys(data).forEach(pid => {
+          const item = data[pid];
+          if (!item || !item.name) return;
+          const exists = projects.find(p => p.id === pid || p.name === item.name);
+          if (!exists) {
+            projects.push({
+              id: pid,
+              name: item.name,
+              contractor: item.contractor || appState.contractor,
+              pushedFromAdmin: true
+            });
+            addedCount++;
+          }
+        });
+        if (addedCount > 0) {
+          saveStateAndRender();
+          showToast(`☁ 管理者から${addedCount}件の工事が配信されました`);
+        } else if (!silent) {
+          showToast('配信工事は最新です');
+        }
+        return addedCount;
+      } catch (e) {
+        if (!silent) showToast('オフラインのため配信同期をスキップしました');
+        return 0;
+      }
     }
 
     async function evaluateAccessGate() {
@@ -1698,19 +2038,8 @@
       const name = document.getElementById('reqName').value.trim();
       const company = document.getElementById('reqCompany').value.trim();
       const note = document.getElementById('reqNote').value.trim();
-      if (!name || !company) {
-        showToast('お名前と会社名を入力してください');
-        return;
-      }
-      const reqObj = {
-        id: deviceId,
-        deviceId: deviceId,
-        name,
-        company,
-        note,
-        status: 'pending',
-        createdAt: Date.now()
-      };
+      if (!name || !company) { showToast('お名前と会社名を入力してください'); return; }
+      const reqObj = { id: deviceId, deviceId, name, company, note, status: 'pending', createdAt: Date.now() };
       await pushRequestToCloud(reqObj);
       authCache = { role: 'user', status: 'pending', name, company };
       safeSet(LS_KEYS.AUTH, authCache);
@@ -1721,14 +2050,9 @@
     document.getElementById('btnRecheckStatus').addEventListener('click', async () => {
       showToast('承認状態を確認中...');
       await evaluateAccessGate();
-      if (authCache.status !== 'approved') {
-        showToast('まだ承認待ちです');
-      }
+      if (authCache.status !== 'approved') showToast('まだ承認待ちです');
     });
-
-    document.getElementById('btnRecheckRevoked').addEventListener('click', async () => {
-      await evaluateAccessGate();
-    });
+    document.getElementById('btnRecheckRevoked').addEventListener('click', () => evaluateAccessGate());
 
     document.getElementById('btnAdminLogin').addEventListener('click', () => {
       const val = document.getElementById('adminPinInput').value.trim();
@@ -1743,13 +2067,44 @@
     });
 
     // =========================================================================
-    // 5. カメラ制御（背面カメラ優先・切替・フォールバック）
+    // 6. カメラ制御＆アスペクト比撮影枠（縦持ちのまま横4:3など）
     // =========================================================================
     let currentStream = null;
     let facingMode = 'environment';
     let cameraInitialized = false;
+    let activeZoomFactor = appState.cameraZoom || 1.0;
+    let effectiveDigitalZoom = 1.0;
+    let activeZoomModeLabel = '1.0x';
+    let currentVideoDeviceId = null;
+    let ultraWideDeviceId = null;
+    let standardBackDeviceId = null;
+    let multiCamDeviceId = null;
 
-    async function startCamera() {
+    async function detectCameraLenses() {
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const videos = devices.filter(d => d.kind === 'videoinput');
+        ultraWideDeviceId = null;
+        standardBackDeviceId = null;
+        multiCamDeviceId = null;
+
+        videos.forEach(d => {
+          const lbl = (d.label || '').toLowerCase();
+          const isFront = /front|user|facetime|前面|インカメラ/.test(lbl);
+          if (isFront) return;
+          if (/ultra\s*wide|超広角|0\.5/.test(lbl)) {
+            if (!ultraWideDeviceId) ultraWideDeviceId = d.deviceId;
+          } else if (/triple|dual\s*wide|トリプル|デュアル広角/.test(lbl)) {
+            if (!multiCamDeviceId) multiCamDeviceId = d.deviceId;
+          } else if (/back|rear|environment|背面|wide/.test(lbl)) {
+            if (!standardBackDeviceId) standardBackDeviceId = d.deviceId;
+          }
+        });
+      } catch (e) {}
+    }
+
+    async function startCamera(specificDeviceId = null, skipZoomApply = false) {
       const video = document.getElementById('cameraVideo');
       const fallback = document.getElementById('cameraFallback');
       if (currentStream) {
@@ -1757,56 +2112,228 @@
         currentStream = null;
       }
       try {
+        const videoConstraints = specificDeviceId
+          ? { deviceId: { exact: specificDeviceId }, width: { ideal: 1920 }, height: { ideal: 1440 } }
+          : { facingMode: { ideal: facingMode }, width: { ideal: 1920 }, height: { ideal: 1440 } };
+
         const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: facingMode }, width: { ideal: 1920 }, height: { ideal: 1440 } },
+          video: videoConstraints,
           audio: false
         });
         currentStream = stream;
+        const track = stream.getVideoTracks()[0];
+        const settings = track && track.getSettings ? track.getSettings() : {};
+        currentVideoDeviceId = settings.deviceId || specificDeviceId || null;
+
         video.srcObject = stream;
         await video.play();
         video.classList.remove('hidden');
         fallback.classList.add('hidden');
+
+        await detectCameraLenses();
+        if (!standardBackDeviceId && facingMode === 'environment' && currentVideoDeviceId && currentVideoDeviceId !== ultraWideDeviceId) {
+          standardBackDeviceId = currentVideoDeviceId;
+        }
+
+        if (!skipZoomApply) {
+          await applyCameraZoom(activeZoomFactor, false);
+        }
       } catch (err) {
         video.classList.add('hidden');
         fallback.classList.remove('hidden');
       }
     }
 
-    document.getElementById('btnRetryCamera').addEventListener('click', startCamera);
+    function updateZoomButtonsUi() {
+      document.querySelectorAll('#zoomBar .zoom-btn').forEach(btn => {
+        const z = Number(btn.getAttribute('data-zoom'));
+        btn.classList.toggle('active', Math.abs(z - activeZoomFactor) < 0.01);
+      });
+      const preset = ASPECT_PRESETS[appState.aspectRatio] || ASPECT_PRESETS['4:3'];
+      const tag = document.getElementById('frameRatioTag');
+      if (tag) {
+        tag.textContent = `出力枠: ${preset.label} (${preset.outW}×${preset.outH}) ｜ ${activeZoomModeLabel}`;
+      }
+    }
+
+    async function applyCameraZoom(targetZoom, showNotify = true) {
+      activeZoomFactor = Number(targetZoom) || 1.0;
+      appState.cameraZoom = activeZoomFactor;
+      safeSet(LS_KEYS.STATE, appState);
+
+      const video = document.getElementById('cameraVideo');
+      const track = currentStream ? currentStream.getVideoTracks()[0] : null;
+      const caps = (track && track.getCapabilities) ? track.getCapabilities() : {};
+
+      // === 0.5倍（超広角・縮小） ===
+      if (activeZoomFactor < 1.0) {
+        // 1) ネイティブ光学/ハードウェアズームが0.5倍に対応している場合
+        if (caps.zoom && caps.zoom.min <= activeZoomFactor) {
+          try {
+            await track.applyConstraints({ advanced: [{ zoom: activeZoomFactor }] });
+            effectiveDigitalZoom = 1.0;
+            video.style.transform = 'scale(1)';
+            activeZoomModeLabel = '0.5x(超広角)';
+            updateZoomButtonsUi();
+            if (showNotify) showToast('🔍 0.5倍（超広角ズーム）に切替ました');
+            return;
+          } catch (e) {}
+        }
+
+        // 2) 背面超広角レンズ（Ultra Wide）が利用可能な場合はレンズ自体を切替
+        if (facingMode === 'environment' && ultraWideDeviceId) {
+          if (currentVideoDeviceId !== ultraWideDeviceId) {
+            await startCamera(ultraWideDeviceId, true);
+          }
+          effectiveDigitalZoom = 1.0;
+          video.style.transform = 'scale(1)';
+          activeZoomModeLabel = '0.5x(超広角レンズ)';
+          updateZoomButtonsUi();
+          if (showNotify) showToast('🔍 0.5倍（超広角レンズ）に切替ました');
+          return;
+        }
+
+        // 3) トリプル/デュアル広角レンズがある場合は切替して0.5倍ズームを試行
+        if (facingMode === 'environment' && multiCamDeviceId && currentVideoDeviceId !== multiCamDeviceId) {
+          await startCamera(multiCamDeviceId, true);
+          const t2 = currentStream ? currentStream.getVideoTracks()[0] : null;
+          const c2 = (t2 && t2.getCapabilities) ? t2.getCapabilities() : {};
+          if (c2.zoom && c2.zoom.min <= 0.5) {
+            try {
+              await t2.applyConstraints({ advanced: [{ zoom: 0.5 }] });
+              effectiveDigitalZoom = 1.0;
+              video.style.transform = 'scale(1)';
+              activeZoomModeLabel = '0.5x(超広角)';
+              updateZoomButtonsUi();
+              if (showNotify) showToast('🔍 0.5倍（超広角ズーム）に切替ました');
+              return;
+            } catch (e) {}
+          }
+        }
+
+        // 4) ブラウザ制約で0.5倍レンズが取得できない場合（最小画角にリセットして案内）
+        if (caps.zoom) {
+          try { await track.applyConstraints({ advanced: [{ zoom: caps.zoom.min }] }); } catch (e) {}
+        }
+        effectiveDigitalZoom = 1.0;
+        video.style.transform = 'scale(1)';
+        activeZoomModeLabel = '最大広角(1.0x)';
+        updateZoomButtonsUi();
+        if (showNotify) showToast('ℹ️ このブラウザは0.5倍超広角非対応のため最大広角(1.0x)で表示中');
+        return;
+      }
+
+      // === 1.0倍・1.2倍・1.5倍（標準・拡大） ===
+      // 超広角レンズを使っていた場合は標準背面カメラへ戻す
+      if (facingMode === 'environment' && ultraWideDeviceId && currentVideoDeviceId === ultraWideDeviceId) {
+        await startCamera(standardBackDeviceId || null, true);
+      }
+
+      const activeTrack = currentStream ? currentStream.getVideoTracks()[0] : null;
+      const activeCaps = (activeTrack && activeTrack.getCapabilities) ? activeTrack.getCapabilities() : {};
+
+      // ネイティブズームが範囲内なら優先適用
+      if (activeCaps.zoom && activeZoomFactor >= activeCaps.zoom.min && activeZoomFactor <= activeCaps.zoom.max) {
+        try {
+          await activeTrack.applyConstraints({ advanced: [{ zoom: activeZoomFactor }] });
+          effectiveDigitalZoom = 1.0;
+          video.style.transform = 'scale(1)';
+          activeZoomModeLabel = `${activeZoomFactor.toFixed(1)}x`;
+          updateZoomButtonsUi();
+          if (showNotify) showToast(`🔍 ${activeZoomFactor.toFixed(1)}倍（カメラズーム）`);
+          return;
+        } catch (e) {}
+      }
+
+      // ネイティブズーム非対応端末（多くのiOS Safari等）はプレビュー＋撮影クロップ連動のデジタルズームを適用
+      effectiveDigitalZoom = activeZoomFactor;
+      video.style.transform = `scale(${effectiveDigitalZoom})`;
+      activeZoomModeLabel = `${activeZoomFactor.toFixed(1)}x`;
+      updateZoomButtonsUi();
+      if (showNotify) {
+        showToast(activeZoomFactor === 1.0 ? '🔍 1.0倍（標準）' : `🔍 ${activeZoomFactor.toFixed(1)}倍（デジタルズーム）`);
+      }
+    }
+
+    document.querySelectorAll('#zoomBar .zoom-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const z = Number(btn.getAttribute('data-zoom'));
+        applyCameraZoom(z, true);
+      });
+    });
+
+    document.getElementById('btnRetryCamera').addEventListener('click', () => startCamera());
     document.getElementById('btnSwitchCamera').addEventListener('click', () => {
       facingMode = (facingMode === 'environment') ? 'user' : 'environment';
+      currentVideoDeviceId = null;
       startCamera();
     });
 
+    function updateCaptureFrameLayout() {
+      const stage = document.getElementById('cameraStage');
+      const frame = document.getElementById('captureFrame');
+      const sW = stage.clientWidth;
+      const sH = stage.clientHeight;
+      if (sW <= 0 || sH <= 0) return;
+
+      const preset = ASPECT_PRESETS[appState.aspectRatio] || ASPECT_PRESETS['4:3'];
+      const targetRatio = preset.ratio;
+
+      const padW = sW - 12;
+      const padH = sH - 12;
+      let fw, fh;
+      if (padW / padH > targetRatio) {
+        fh = padH;
+        fw = Math.round(fh * targetRatio);
+      } else {
+        fw = padW;
+        fh = Math.round(fw / targetRatio);
+      }
+
+      frame.style.width = fw + 'px';
+      frame.style.height = fh + 'px';
+      document.getElementById('frameRatioTag').textContent = `出力枠: ${preset.label} (${preset.outW}×${preset.outH}) ｜ ${activeZoomModeLabel}`;
+
+      applyBoardPositionFromState();
+    }
+
+    window.addEventListener('resize', () => {
+      updateCaptureFrameLayout();
+    });
+
+    // 比率ボタン切替
+    document.querySelectorAll('.ratio-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        appState.aspectRatio = btn.getAttribute('data-ratio');
+        saveStateAndRender();
+        updateCaptureFrameLayout();
+        const preset = ASPECT_PRESETS[appState.aspectRatio];
+        showToast(`仕上がり比率: ${preset.label} (${preset.outW}×${preset.outH})`);
+      });
+    });
+
     // =========================================================================
-    // 6. マイ工事 × 工種・マイ黒板 × 連動工程 × 黒板UI制御
+    // 7. マイ工事 × 工種 × 工程 × 黒板UI＆座標完全連動
     // =========================================================================
     function getCurrentProject() {
       let p = projects.find(x => x.id === appState.projectId);
-      if (!p && projects.length > 0) {
-        p = projects[0];
-        appState.projectId = p.id;
-      }
+      if (!p && projects.length > 0) { p = projects[0]; appState.projectId = p.id; }
       return p || { id: 'proj_default', name: '標準工事', contractor: '株式会社HIRO建設' };
     }
 
     function getCurrentWorkCat() {
       let wt = workCategories.find(w => w.id === appState.workCatId);
-      if (!wt && workCategories.length > 0) {
-        wt = workCategories[0];
-        appState.workCatId = wt.id;
-      }
+      if (!wt && workCategories.length > 0) { wt = workCategories[0]; appState.workCatId = wt.id; }
       return wt || workCategories[0];
     }
 
-    // 1段目：マイ工事バー（登録すると自動反映）
     function renderProjectStrip() {
       const strip = document.getElementById('projectStrip');
       strip.innerHTML = '<span class="strip-tag">マイ工事</span>';
       projects.forEach(p => {
         const btn = document.createElement('button');
-        btn.className = 'proj-chip' + (p.id === appState.projectId ? ' active' : '');
-        btn.textContent = p.name;
+        btn.className = 'proj-chip' + (p.pushedFromAdmin ? ' is-pushed' : '') + (p.id === appState.projectId ? ' active' : '');
+        btn.textContent = (p.pushedFromAdmin ? '☁' : '') + p.name;
         btn.addEventListener('click', () => {
           appState.projectId = p.id;
           if (p.contractor) appState.contractor = p.contractor;
@@ -1818,15 +2345,21 @@
 
       const addBtn = document.createElement('button');
       addBtn.className = 'proj-add-chip';
-      addBtn.textContent = '＋ マイ工事追加';
+      addBtn.textContent = '＋ マイ工事';
       addBtn.addEventListener('click', () => {
         renderProjectManageList();
         openModal('modalProjects');
       });
       strip.appendChild(addBtn);
+
+      const syncBtn = document.createElement('button');
+      syncBtn.className = 'proj-add-chip';
+      syncBtn.style.cssText = 'border-color:#a855f7;color:#e9d5ff;background:rgba(168,85,247,0.16);';
+      syncBtn.textContent = '🔄 配信同期';
+      syncBtn.addEventListener('click', () => syncMyAssignedProjects(false));
+      strip.appendChild(syncBtn);
     }
 
-    // 2段目：工種＆マイ黒板バー（登録・追加すると自動反映）
     function renderWorkTypeStrip() {
       const strip = document.getElementById('workTypeStrip');
       strip.innerHTML = '<span class="strip-tag">工種</span>';
@@ -1842,21 +2375,18 @@
           appState.step = (wt.steps && wt.steps.length > 0) ? wt.steps[0] : '現状';
           appState.boardTheme = wt.theme || 'green';
           saveStateAndRender();
-          showToast(`工種切替: ${wt.label}（${wt.workTitle}）`);
+          showToast(`工種切替: ${wt.label}`);
         });
         strip.appendChild(btn);
       });
 
       const addWtBtn = document.createElement('button');
       addWtBtn.className = 'wt-add-chip';
-      addWtBtn.textContent = '＋ マイ黒板追加';
-      addWtBtn.addEventListener('click', () => {
-        openBoardEditModal(true);
-      });
+      addWtBtn.textContent = '＋ マイ黒板';
+      addWtBtn.addEventListener('click', () => openBoardEditModal(true));
       strip.appendChild(addWtBtn);
     }
 
-    // 3段目：選択中の工種に連動する工程ボタン（追加・削除すると即反映）
     function renderStepStrip() {
       const strip = document.getElementById('stepStrip');
       const wt = getCurrentWorkCat();
@@ -1867,16 +2397,13 @@
         const btn = document.createElement('button');
         btn.className = 'step-chip' + (st === appState.step ? ' active' : '');
         btn.textContent = st;
-        btn.addEventListener('click', () => {
-          appState.step = st;
-          saveStateAndRender();
-        });
+        btn.addEventListener('click', () => { appState.step = st; saveStateAndRender(); });
         strip.appendChild(btn);
       });
 
       const editStepBtn = document.createElement('button');
       editStepBtn.className = 'step-edit-chip';
-      editStepBtn.textContent = '＋ 工程追加・編集';
+      editStepBtn.textContent = '＋ 工程編集';
       editStepBtn.addEventListener('click', () => {
         openBoardEditModal(false);
         setTimeout(() => document.getElementById('newStepInput').focus(), 150);
@@ -1884,24 +2411,50 @@
       strip.appendChild(editStepBtn);
     }
 
+    function applyBoardPositionFromState() {
+      const frame = document.getElementById('captureFrame');
+      const board = document.getElementById('boardOverlay');
+      const fw = frame.clientWidth;
+      const fh = frame.clientHeight;
+      if (fw <= 0 || fh <= 0) return;
+
+      // 黒板の幅を撮影枠幅の割合 × スケールで設定（サイズ変更も完全連動）
+      const baseRatioW = 0.38;
+      const targetW = Math.round(fw * baseRatioW * (appState.boardScale || 1.0));
+      board.style.width = Math.max(115, Math.min(fw - 8, targetW)) + 'px';
+
+      const bw = board.offsetWidth;
+      const bh = board.offsetHeight;
+      const left = Math.max(2, Math.min(fw - bw - 2, Math.round((appState.boardPos.rx || 0.03) * fw)));
+      const top  = Math.max(2, Math.min(fh - bh - 2, Math.round((appState.boardPos.ry || 0.45) * fh)));
+      board.style.left = left + 'px';
+      board.style.top = top + 'px';
+    }
+
     function renderBoardOverlay() {
       const proj = getCurrentProject();
       const board = document.getElementById('boardOverlay');
-      if (appState.boardMode === 'without') {
-        board.classList.add('hidden');
-      } else {
-        board.classList.remove('hidden');
-      }
-      board.className = `theme-${appState.boardTheme || 'green'}`;
-      board.style.transform = `scale(${appState.boardScale || 1.0})`;
-      board.style.transformOrigin = 'bottom left';
+      if (appState.boardMode === 'without') board.classList.add('hidden');
+      else board.classList.remove('hidden');
 
+      board.className = `theme-${appState.boardTheme || 'green'}`;
       document.getElementById('bdProject').textContent = proj.name;
       document.getElementById('bdWorkType').textContent = appState.workTitle;
       document.getElementById('bdStep').textContent = appState.step;
       document.getElementById('bdLocation').textContent = appState.location;
       document.getElementById('bdDetail').textContent = appState.detail;
       document.getElementById('bdDateAndMaker').textContent = `${appState.date}  ${appState.contractor}`;
+
+      // 比率ボタンのactive状態
+      document.querySelectorAll('.ratio-chip').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-ratio') === appState.aspectRatio);
+      });
+      // 黒板モードのactive状態
+      document.querySelectorAll('.mode-pill').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-bmode') === appState.boardMode);
+      });
+
+      applyBoardPositionFromState();
     }
 
     function saveStateAndRender() {
@@ -1916,67 +2469,81 @@
 
     document.querySelectorAll('.mode-pill').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
         appState.boardMode = btn.getAttribute('data-bmode');
         saveStateAndRender();
       });
     });
 
     document.getElementById('btnToggleBoardSize').addEventListener('click', () => {
-      const scales = [0.85, 1.0, 1.2];
+      const scales = [0.8, 1.0, 1.2];
       const idx = scales.indexOf(appState.boardScale || 1.0);
       appState.boardScale = scales[(idx + 1) % scales.length];
       saveStateAndRender();
       showToast(`黒板サイズ: ${Math.round(appState.boardScale * 100)}%`);
     });
 
-    // 黒板ドラッグ移動
+    document.getElementById('btnResetBoardPos').addEventListener('click', () => {
+      appState.boardPos = { rx: 0.03, ry: 0.50 };
+      saveStateAndRender();
+      showToast('黒板を左下の標準位置に戻しました');
+    });
+
+    // 黒板ドラッグ移動（タッチ＆マウス両対応・相対座標を保存して撮影画像と完全連動）
     (function enableBoardDrag() {
       const board = document.getElementById('boardOverlay');
-      const stage = document.getElementById('cameraStage');
-      let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 12, origTop = 0;
+      const frame = document.getElementById('captureFrame');
+      let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+      function onStart(clientX, clientY) {
+        dragging = true;
+        moved = false;
+        origLeft = board.offsetLeft;
+        origTop = board.offsetTop;
+        startX = clientX;
+        startY = clientY;
+      }
+
+      function onMove(clientX, clientY) {
+        if (!dragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+        const fw = frame.clientWidth;
+        const fh = frame.clientHeight;
+        const nx = Math.max(2, Math.min(fw - board.offsetWidth - 2, origLeft + dx));
+        const ny = Math.max(2, Math.min(fh - board.offsetHeight - 2, origTop + dy));
+        board.style.left = nx + 'px';
+        board.style.top = ny + 'px';
+        appState.boardPos = { rx: nx / fw, ry: ny / fh };
+      }
+
+      function onEnd() {
+        if (!dragging) return;
+        dragging = false;
+        if (moved) {
+          safeSet(LS_KEYS.STATE, appState);
+        } else {
+          openBoardEditModal(false);
+        }
+      }
 
       board.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
-        dragging = true;
-        moved = false;
-        const rect = board.getBoundingClientRect();
-        const sRect = stage.getBoundingClientRect();
-        origLeft = rect.left - sRect.left;
-        origTop = rect.top - sRect.top;
-        board.style.bottom = 'auto';
-        board.style.left = origLeft + 'px';
-        board.style.top = origTop + 'px';
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
+        onStart(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
-
       board.addEventListener('touchmove', (e) => {
         if (!dragging) return;
-        const dx = e.touches[0].clientX - startX;
-        const dy = e.touches[0].clientY - startY;
-        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
-        const sRect = stage.getBoundingClientRect();
-        const bRect = board.getBoundingClientRect();
-        const nx = Math.max(4, Math.min(sRect.width - bRect.width - 4, origLeft + dx));
-        const ny = Math.max(4, Math.min(sRect.height - bRect.height - 4, origTop + dy));
-        board.style.left = nx + 'px';
-        board.style.top = ny + 'px';
+        onMove(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
+      board.addEventListener('touchend', () => onEnd());
 
-      board.addEventListener('touchend', () => {
-        dragging = false;
-        if (!moved) openBoardEditModal(false);
-      });
-
-      board.addEventListener('click', () => {
-        if (!moved) openBoardEditModal(false);
-      });
+      board.addEventListener('mousedown', (e) => { e.preventDefault(); onStart(e.clientX, e.clientY); });
+      window.addEventListener('mousemove', (e) => { if (dragging) onMove(e.clientX, e.clientY); });
+      window.addEventListener('mouseup', () => { if (dragging) onEnd(); });
     })();
 
     // =========================================================================
-    // 7. 黒板・工程編集＆マイ黒板追加（ホーム上部バー＆下部工程バーに即連動）
+    // 8. 黒板・工程編集＆マイ工事管理モーダル
     // =========================================================================
     let modalWorkingSteps = [];
 
@@ -1986,19 +2553,13 @@
       modalWorkingSteps.forEach((st, idx) => {
         const pill = document.createElement('span');
         pill.className = 'step-edit-pill';
-        pill.innerHTML = `<span>${st}</span><button type="button" title="削除">×</button>`;
+        pill.innerHTML = `<span>${st}</span><button type="button">×</button>`;
         pill.querySelector('button').addEventListener('click', () => {
-          if (modalWorkingSteps.length <= 1) {
-            showToast('工程は最低1つ必要です');
-            return;
-          }
+          if (modalWorkingSteps.length <= 1) { showToast('工程は最低1つ必要です'); return; }
           modalWorkingSteps.splice(idx, 1);
-          // 現在の工種にも即反映して保存
           const curWt = getCurrentWorkCat();
           curWt.steps = [...modalWorkingSteps];
-          if (!curWt.steps.includes(appState.step)) {
-            appState.step = curWt.steps[0];
-          }
+          if (!curWt.steps.includes(appState.step)) appState.step = curWt.steps[0];
           saveStateAndRender();
           renderModalStepsTags();
           showToast(`工程「${st}」を削除しました`);
@@ -2010,22 +2571,16 @@
     document.getElementById('btnAddStepToCurrent').addEventListener('click', () => {
       const inp = document.getElementById('newStepInput');
       const val = inp.value.trim();
-      if (!val) {
-        showToast('追加する工程名を入力してください');
-        return;
-      }
-      if (!modalWorkingSteps.includes(val)) {
-        modalWorkingSteps.push(val);
-      }
+      if (!val) { showToast('追加する工程名を入力してください'); return; }
+      if (!modalWorkingSteps.includes(val)) modalWorkingSteps.push(val);
       inp.value = '';
-      // 現在の工種にも即反映してホーム下部バーを更新
       const curWt = getCurrentWorkCat();
       curWt.steps = [...modalWorkingSteps];
       appState.step = val;
       document.getElementById('editStep').value = val;
       saveStateAndRender();
       renderModalStepsTags();
-      showToast(`工程「${val}」を追加し下部バーに反映しました`);
+      showToast(`工程「${val}」を追加しました`);
     });
 
     function openBoardEditModal(isNewMode = false) {
@@ -2057,14 +2612,12 @@
     document.querySelectorAll('.board-theme-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         appState.boardTheme = btn.getAttribute('data-btheme');
-        const curWt = getCurrentWorkCat();
-        curWt.theme = appState.boardTheme;
+        getCurrentWorkCat().theme = appState.boardTheme;
         saveStateAndRender();
         showToast('黒板カラーを変更しました');
       });
     });
 
-    // 現在選択中の工種に上書き反映
     document.getElementById('btnSaveBoardEdit').addEventListener('click', () => {
       const wt = getCurrentWorkCat();
       const newLabel = document.getElementById('editTabLabel').value.trim();
@@ -2088,27 +2641,20 @@
       showToast(`「${wt.label}」を更新しました`);
     });
 
-    // ★ マイ黒板に新規追加（上部バーに自動反映＆PDF独立棲み分け）
     document.getElementById('btnSaveAsNewWorkType').addEventListener('click', () => {
       const label = document.getElementById('editTabLabel').value.trim();
       const workTitle = document.getElementById('editWorkTitle').value.trim() || label;
-      if (!label) {
-        showToast('上部バーのタブ名（例：鉄部塗装）を入力してください');
-        document.getElementById('editTabLabel').focus();
-        return;
-      }
-
+      if (!label) { showToast('上部バーのタブ名を入力してください'); return; }
       const newWt = {
         id: 'wt_custom_' + Date.now(),
-        label: label,
-        workTitle: workTitle,
+        label,
+        workTitle,
         location: document.getElementById('editLocation').value.trim(),
         detail: document.getElementById('editDetail').value.trim() || `${workTitle} 施工状況`,
         theme: appState.boardTheme || 'green',
         isCustom: true,
         steps: modalWorkingSteps.length > 0 ? [...modalWorkingSteps] : ['現状', '施工中', '完了']
       };
-
       workCategories.push(newWt);
       appState.workCatId  = newWt.id;
       appState.workTitle  = newWt.workTitle;
@@ -2117,10 +2663,9 @@
       appState.detail     = newWt.detail;
       appState.date       = document.getElementById('editDate').value.trim() || todayStr();
       appState.contractor = document.getElementById('editContractor').value.trim();
-
       saveStateAndRender();
       closeModal('modalBoardEdit');
-      showToast(`★マイ黒板「${label}」をホーム上部バーに追加しました`);
+      showToast(`★マイ黒板「${label}」を追加しました`);
     });
 
     function renderWorkTypeManageList() {
@@ -2128,17 +2673,17 @@
       wrap.innerHTML = '';
       workCategories.forEach(wt => {
         const row = document.createElement('div');
-        row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;background:#1e293b;padding:8px 10px;border-radius:8px;gap:6px;';
+        row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;background:#1e293b;padding:7px 9px;border-radius:8px;gap:6px;';
         row.innerHTML = `
-          <div style="flex:1;cursor:pointer;">
+          <div style="flex:1;">
             <div style="font-size:11px;font-weight:800;color:${wt.id === appState.workCatId ? '#6ee7b7' : '#fff'};">
               ${wt.id === appState.workCatId ? '● ' : ''}${wt.isCustom ? '★' : ''}${wt.label}（${wt.workTitle}）
             </div>
-            <div style="font-size:10px;color:#94a3b8;">工程数: ${(wt.steps || []).length}個 ｜ ${wt.detail}</div>
+            <div style="font-size:10px;color:#94a3b8;">工程: ${(wt.steps || []).length}個</div>
           </div>
           <div style="display:flex;gap:4px;">
-            <button class="btn btn-primary btn-sm sel-wt">選択</button>
-            ${workCategories.length > 1 ? '<button class="btn btn-red btn-sm del-wt">削除</button>' : ''}
+            <button class="btn btn-primary btn-xs sel-wt">選択</button>
+            ${workCategories.length > 1 ? '<button class="btn btn-red btn-xs del-wt">削除</button>' : ''}
           </div>
         `;
         row.querySelector('.sel-wt').addEventListener('click', () => {
@@ -2150,47 +2695,42 @@
           appState.boardTheme = wt.theme || 'green';
           saveStateAndRender();
           openBoardEditModal(false);
-          showToast(`「${wt.label}」を選択しました`);
         });
         const delBtn = row.querySelector('.del-wt');
         if (delBtn) {
           delBtn.addEventListener('click', () => {
-            if (!confirm(`工種「${wt.label}」を上部バーから削除しますか？`)) return;
+            if (!confirm(`工種「${wt.label}」を削除しますか？`)) return;
             workCategories = workCategories.filter(x => x.id !== wt.id);
             if (appState.workCatId === wt.id) {
               const first = workCategories[0];
-              appState.workCatId = first.id;
-              appState.workTitle = first.workTitle;
-              appState.step = first.steps[0] || '現状';
-              appState.detail = first.detail;
+              appState.workCatId = first.id; appState.workTitle = first.workTitle;
+              appState.step = first.steps[0] || '現状'; appState.detail = first.detail;
             }
             saveStateAndRender();
             openBoardEditModal(false);
-            showToast(`「${wt.label}」を削除しました`);
           });
         }
         wrap.appendChild(row);
       });
     }
 
-    // マイ工事の登録・管理（ホーム上部バーに自動反映）
     function renderProjectManageList() {
       const list = document.getElementById('projectManageList');
       list.innerHTML = '';
       projects.forEach(p => {
         const row = document.createElement('div');
         row.className = 'card-box';
-        row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;';
+        row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;';
         row.innerHTML = `
           <div>
             <div style="font-size:12px;font-weight:800;color:${p.id === appState.projectId ? '#60a5fa' : '#fff'};">
-              ${p.id === appState.projectId ? '● ' : ''}${p.name}
+              ${p.id === appState.projectId ? '● ' : ''}${p.pushedFromAdmin ? '☁ ' : ''}${p.name}
             </div>
             <div style="font-size:10px;color:#94a3b8;">施工業者: ${p.contractor || '未設定'}</div>
           </div>
           <div style="display:flex;gap:4px;">
-            <button class="btn btn-primary btn-sm sel-p">選択</button>
-            ${projects.length > 1 ? '<button class="btn btn-red btn-sm del-p">削除</button>' : ''}
+            <button class="btn btn-primary btn-xs sel-p">選択</button>
+            ${projects.length > 1 ? '<button class="btn btn-red btn-xs del-p">削除</button>' : ''}
           </div>
         `;
         row.querySelector('.sel-p').addEventListener('click', () => {
@@ -2198,20 +2738,15 @@
           if (p.contractor) appState.contractor = p.contractor;
           saveStateAndRender();
           closeModal('modalProjects');
-          showToast(`選択工事: ${p.name}`);
         });
         const delBtn = row.querySelector('.del-p');
         if (delBtn) {
           delBtn.addEventListener('click', () => {
             if (!confirm(`マイ工事「${p.name}」を削除しますか？`)) return;
             projects = projects.filter(x => x.id !== p.id);
-            if (appState.projectId === p.id) {
-              appState.projectId = projects[0].id;
-              if (projects[0].contractor) appState.contractor = projects[0].contractor;
-            }
+            if (appState.projectId === p.id) appState.projectId = projects[0].id;
             saveStateAndRender();
             renderProjectManageList();
-            showToast('マイ工事を削除しました');
           });
         }
         list.appendChild(row);
@@ -2221,10 +2756,7 @@
     document.getElementById('btnAddProject').addEventListener('click', () => {
       const name = document.getElementById('newProjName').value.trim();
       const contractor = document.getElementById('newProjContractor').value.trim() || appState.contractor;
-      if (!name) {
-        showToast('新しい工事名を入力してください');
-        return;
-      }
+      if (!name) { showToast('新しい工事名を入力してください'); return; }
       const newP = { id: 'proj_' + Date.now(), name, contractor };
       projects.push(newP);
       appState.projectId = newP.id;
@@ -2232,18 +2764,30 @@
       document.getElementById('newProjName').value = '';
       saveStateAndRender();
       closeModal('modalProjects');
-      showToast(`★マイ工事「${name}」をホーム上部バーに反映しました`);
+      showToast(`★マイ工事「${name}」を追加しました`);
+    });
+
+    document.getElementById('btnSyncAssignedProjects').addEventListener('click', async () => {
+      await syncMyAssignedProjects(false);
+      renderProjectManageList();
     });
 
     // =========================================================================
-    // 8. 撮影＆電子黒板の高精細Canvas合成保存
+    // 9. 撮影（縦持ち→横4:3切り出し・黒板座標完全連動・SHA-256ハッシュ生成）
     // =========================================================================
-    function drawBlackboardOnCanvas(ctx, cw, ch, meta) {
-      const bw = Math.round(cw * 0.36);
-      const rowH = Math.round(bw * 0.115);
-      const bh = rowH * 6;
-      const bx = Math.round(cw * 0.025);
-      const by = ch - bh - Math.round(ch * 0.025);
+    function drawBlackboardAtCoords(ctx, cw, ch, meta, normRect) {
+      // normRect: { rx, ry, rw, rh }（0〜1の相対座標）
+      let bw = Math.round((normRect.rw || 0.38) * cw);
+      let bh = Math.round((normRect.rh || 0.30) * ch);
+      // 最小・最大ガード
+      bw = Math.max(Math.round(cw * 0.26), Math.min(Math.round(cw * 0.55), bw));
+      const rowH = Math.max(24, Math.round(bh / 6));
+      bh = rowH * 6;
+
+      let bx = Math.round((normRect.rx || 0.03) * cw);
+      let by = Math.round((normRect.ry || 0.50) * ch);
+      bx = Math.max(8, Math.min(cw - bw - 8, bx));
+      by = Math.max(8, Math.min(ch - bh - 8, by));
 
       let bg = '#14432a', fg = '#ffffff', line = 'rgba(255,255,255,0.55)', border = '#d97706', lblBg = 'rgba(0,0,0,0.18)';
       if (meta.boardTheme === 'white') {
@@ -2277,20 +2821,13 @@
         const ry = by + i * rowH;
         ctx.fillStyle = lblBg;
         ctx.fillRect(bx, ry, lblW, rowH);
-
         if (i > 0) {
           ctx.strokeStyle = line;
           ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(bx, ry);
-          ctx.lineTo(bx + bw, ry);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(bx, ry); ctx.lineTo(bx + bw, ry); ctx.stroke();
         }
         ctx.strokeStyle = line;
-        ctx.beginPath();
-        ctx.moveTo(bx + lblW, ry);
-        ctx.lineTo(bx + lblW, ry + rowH);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(bx + lblW, ry); ctx.lineTo(bx + lblW, ry + rowH); ctx.stroke();
 
         ctx.fillStyle = fg;
         const midY = ry + rowH / 2;
@@ -2305,10 +2842,43 @@
       flash.style.opacity = '0.85';
       setTimeout(() => { flash.style.opacity = '0'; }, 120);
 
-      const maxSide = 1280;
-      const scale = Math.min(1, maxSide / Math.max(srcW, srcH));
-      const cw = Math.round(srcW * scale);
-      const ch = Math.round(srcH * scale);
+      // 選択中の出力比率（縦持ちでも横4:3 = 1280×960へ切り出し）
+      const preset = ASPECT_PRESETS[appState.aspectRatio] || ASPECT_PRESETS['4:3'];
+      const outW = preset.outW;
+      const outH = preset.outH;
+      const targetRatio = outW / outH;
+      const srcRatio = srcW / srcH;
+
+      let cropX = 0, cropY = 0, cropW = srcW, cropH = srcH;
+      if (srcRatio > targetRatio) {
+        cropH = srcH;
+        cropW = srcH * targetRatio;
+        cropX = (srcW - cropW) / 2;
+      } else {
+        cropW = srcW;
+        cropH = srcW / targetRatio;
+        cropY = (srcH - cropH) / 2;
+      }
+
+      // デジタルズーム（1.2x / 1.5x等）が有効な場合、中央基準でクロップ拡大して見た目通り保存
+      if (effectiveDigitalZoom > 1.0) {
+        cropW = cropW / effectiveDigitalZoom;
+        cropH = cropH / effectiveDigitalZoom;
+        cropX = (srcW - cropW) / 2;
+        cropY = (srcH - cropH) / 2;
+      }
+
+      // 黒板の現在位置・サイズをcaptureFrame比で取得（見たままの座標を完全連動）
+      const frame = document.getElementById('captureFrame');
+      const board = document.getElementById('boardOverlay');
+      const fw = Math.max(1, frame.clientWidth);
+      const fh = Math.max(1, frame.clientHeight);
+      const normRect = {
+        rx: (board.offsetLeft || 0) / fw,
+        ry: (board.offsetTop || 0) / fh,
+        rw: (board.offsetWidth || fw * 0.38) / fw,
+        rh: (board.offsetHeight || fh * 0.30) / fh
+      };
 
       const proj = getCurrentProject();
       const wt = getCurrentWorkCat();
@@ -2324,30 +2894,47 @@
         date: appState.date,
         contractor: appState.contractor,
         boardTheme: appState.boardTheme,
+        aspectRatio: appState.aspectRatio,
+        resolution: `${outW}x${outH}`,
+        capturedAtIso: new Date().toISOString(),
         timestamp: Date.now()
       };
 
-      const modesToSave = (appState.boardMode === 'both') ? [true, false] : [appState.boardMode === 'with'];
+      // 1) 黒板なし元画像（rawDataUrl）を生成＆SHA-256計算
+      const rawCanvas = document.createElement('canvas');
+      rawCanvas.width = outW;
+      rawCanvas.height = outH;
+      const rawCtx = rawCanvas.getContext('2d');
+      rawCtx.drawImage(sourceEl, cropX, cropY, cropW, cropH, 0, 0, outW, outH);
+      const rawDataUrl = rawCanvas.toDataURL('image/jpeg', 0.85);
+      const rawHash = await computeSha256Hex(dataUrlToUint8Array(rawDataUrl));
 
-      for (const withBoard of modesToSave) {
-        const canvas = document.createElement('canvas');
-        canvas.width = cw;
-        canvas.height = ch;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(sourceEl, 0, 0, cw, ch);
-        if (withBoard) {
-          drawBlackboardOnCanvas(ctx, cw, ch, baseMeta);
-        }
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
-        await savePhotoRecord({
-          ...baseMeta,
-          id: 'ph_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          hasBoard: withBoard,
-          dataUrl
-        });
-      }
+      // 2) 黒板あり画像（boardDataUrl）を座標連動で生成＆SHA-256計算
+      const bdCanvas = document.createElement('canvas');
+      bdCanvas.width = outW;
+      bdCanvas.height = outH;
+      const bdCtx = bdCanvas.getContext('2d');
+      bdCtx.drawImage(rawCanvas, 0, 0);
+      drawBlackboardAtCoords(bdCtx, outW, outH, baseMeta, normRect);
+      const boardDataUrl = bdCanvas.toDataURL('image/jpeg', 0.85);
+      const origHash = await computeSha256Hex(dataUrlToUint8Array(boardDataUrl));
 
-      showToast(`📸 保存完了：【${wt.label}】${appState.step}`);
+      const hasBoardDefault = appState.boardMode !== 'without';
+
+      await savePhotoRecord({
+        ...baseMeta,
+        id: 'ph_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        hasBoard: hasBoardDefault,
+        dataUrl: hasBoardDefault ? boardDataUrl : rawDataUrl,
+        boardDataUrl,
+        rawDataUrl,
+        annotatedDataUrl: null,
+        isAnnotated: false,
+        origHash,
+        rawHash
+      });
+
+      showToast(`📸 保存完了【${wt.label}】${preset.label} / SHA-256記録済`);
     }
 
     document.getElementById('btnShutter').addEventListener('click', async () => {
@@ -2365,8 +2952,8 @@
         dctx.fillStyle = grad;
         dctx.fillRect(0, 0, 1280, 960);
         dctx.fillStyle = '#94a3b8';
-        dctx.font = 'bold 36px sans-serif';
-        dctx.fillText('HIROcamera テスト撮影プレビュー', 60, 100);
+        dctx.font = 'bold 34px sans-serif';
+        dctx.fillText('HIROcamera v3.1 テスト撮影', 60, 100);
         await captureFromSource(dummy, 1280, 960);
       }
     });
@@ -2382,12 +2969,9 @@
       img.src = URL.createObjectURL(file);
     });
 
-    // 工事名 × 工種・マイ黒板の2軸でグループ化
-    function getProjectWorkTypeGroups(boardFilter = 'with') {
+    function getProjectWorkTypeGroups() {
       const map = new Map();
       photosCache.forEach(ph => {
-        if (boardFilter === 'with' && !ph.hasBoard) return;
-        if (boardFilter === 'without' && ph.hasBoard) return;
         const key = `${ph.projectName}|||${ph.workCatLabel}`;
         if (!map.has(key)) {
           map.set(key, {
@@ -2405,52 +2989,57 @@
 
     function updatePhotoBadges() {
       document.getElementById('photoCountLabel').textContent = `${photosCache.length}枚保存中`;
-      const groups = getProjectWorkTypeGroups('with');
-      document.getElementById('pdfGroupBadge').textContent = groups.length;
-
+      document.getElementById('pdfGroupBadge').textContent = getProjectWorkTypeGroups().length;
       const thumbBox = document.getElementById('lastThumbBox');
       if (photosCache.length > 0) {
         const last = photosCache[photosCache.length - 1];
-        thumbBox.innerHTML = `<img src="${last.dataUrl}" alt="thumb" />`;
+        thumbBox.innerHTML = `<img src="${getPhotoDataUrl(last, 'best')}" alt="thumb" />`;
       } else {
         thumbBox.textContent = '🖼️';
       }
     }
 
     // =========================================================================
-    // 9. 写真一覧モーダル（マイ工事×工種・マイ黒板フィルタ）
+    // 10. 写真一覧（複数選択・カメラロール一括保存・単体保存・図形書込起動）
     // =========================================================================
+    let selectedPhotoIds = new Set();
+
     function openGalleryModal() {
       const projSel = document.getElementById('filterProjSelect');
       const wtSel = document.getElementById('filterWtSelect');
-
       const uniqueProjs = Array.from(new Set(photosCache.map(p => p.projectName)));
       projSel.innerHTML = '<option value="ALL">すべての工事</option>' +
-        uniqueProjs.map(name => `<option value="${name}">${name}</option>`).join('');
-
-      const uniqueWts = Array.from(new Set([
-        ...workCategories.map(w => w.label),
-        ...photosCache.map(p => p.workCatLabel)
-      ]));
-      wtSel.innerHTML = '<option value="ALL">すべての工種・マイ黒板</option>' +
-        uniqueWts.map(lbl => `<option value="${lbl}">${lbl}</option>`).join('');
-
+        uniqueProjs.map(n => `<option value="${n}">${n}</option>`).join('');
+      const uniqueWts = Array.from(new Set([...workCategories.map(w => w.label), ...photosCache.map(p => p.workCatLabel)]));
+      wtSel.innerHTML = '<option value="ALL">すべての工種</option>' +
+        uniqueWts.map(l => `<option value="${l}">${l}</option>`).join('');
+      selectedPhotoIds.clear();
       renderGalleryGrid();
       openModal('modalGallery');
     }
 
-    function renderGalleryGrid() {
+    function getFilteredGalleryPhotos() {
       const pFilter = document.getElementById('filterProjSelect').value;
       const wFilter = document.getElementById('filterWtSelect').value;
-
-      const filtered = photosCache.filter(ph => {
+      return photosCache.filter(ph => {
         if (pFilter !== 'ALL' && ph.projectName !== pFilter) return false;
         if (wFilter !== 'ALL' && ph.workCatLabel !== wFilter) return false;
         return true;
       });
+    }
 
-      document.getElementById('galleryFilterCount').textContent = `表示：${filtered.length}枚`;
+    function updateSelectedCountUi() {
+      const filtered = getFilteredGalleryPhotos();
+      document.getElementById('galleryFilterCount').textContent = `表示：${filtered.length}枚（選択：${selectedPhotoIds.size}枚）`;
+      document.getElementById('selectedSaveCount').textContent = selectedPhotoIds.size;
+    }
+
+    function renderGalleryGrid() {
+      const filtered = getFilteredGalleryPhotos();
+      const variant = document.getElementById('galleryImageVariant').value;
       const grid = document.getElementById('photoGrid');
+      updateSelectedCountUi();
+
       if (filtered.length === 0) {
         grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:24px;font-size:12px;">該当する写真がありません</div>';
         return;
@@ -2458,91 +3047,305 @@
 
       grid.innerHTML = '';
       filtered.forEach(ph => {
+        const isSel = selectedPhotoIds.has(ph.id);
         const card = document.createElement('div');
-        card.className = 'photo-item';
+        card.className = 'photo-item' + (isSel ? ' selected' : '');
+        const imgUrl = getPhotoDataUrl(ph, variant);
         card.innerHTML = `
-          <img src="${ph.dataUrl}" alt="photo" />
+          <input type="checkbox" class="photo-check" ${isSel ? 'checked' : ''} />
+          <div class="photo-status-pill">🛡️ ${ph.resolution || '4:3'}</div>
+          <img src="${imgUrl}" alt="photo" />
           <div class="photo-meta">
             <div>
-              <span class="badge-tag tag-proj">${ph.projectName.slice(0, 10)}</span>
+              <span class="badge-tag tag-proj">${ph.projectName.slice(0, 9)}</span>
               <span class="badge-tag tag-wt">${ph.workCatLabel}</span>
+              ${ph.isAnnotated ? '<span class="badge-tag tag-ann">書込済</span>' : ''}
             </div>
-            <div style="font-weight:800;margin-top:3px;">${ph.step} ｜ ${ph.location}</div>
-            <div style="color:#94a3b8;">${ph.date} (${ph.hasBoard ? '黒板あり' : 'なし'})</div>
+            <div style="font-weight:800;margin-top:2px;">${ph.step} ｜ ${ph.location}</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:5px;">
+              <button class="btn btn-amber btn-xs act-annot">✏️ 図形書込</button>
+              <button class="btn btn-primary btn-xs act-save-one">💾 単体保存</button>
+            </div>
           </div>
         `;
+        const cb = card.querySelector('.photo-check');
+        cb.addEventListener('change', () => {
+          if (cb.checked) selectedPhotoIds.add(ph.id);
+          else selectedPhotoIds.delete(ph.id);
+          card.classList.toggle('selected', cb.checked);
+          updateSelectedCountUi();
+        });
+        card.querySelector('.act-annot').addEventListener('click', () => openAnnotateModal(ph));
+        card.querySelector('.act-save-one').addEventListener('click', () => savePhotosToCameraRoll([ph], variant));
         grid.appendChild(card);
       });
+    }
+
+    async function savePhotosToCameraRoll(targetPhotos, variant = 'best') {
+      if (!targetPhotos || targetPhotos.length === 0) {
+        showToast('保存する写真を選択してください');
+        return;
+      }
+      const suffix = variant === 'raw' ? '黒板なし' : (variant === 'board' ? '黒板あり' : '仕上り');
+      const files = targetPhotos.map((ph, idx) => {
+        const url = getPhotoDataUrl(ph, variant);
+        const bytes = dataUrlToUint8Array(url);
+        const safeP = ph.projectName.replace(/[\\/:*?"<>|]/g, '_').slice(0, 18);
+        const fname = `${safeP}_${ph.workCatLabel}_${ph.step}_${suffix}_${idx + 1}.jpg`;
+        return new File([bytes], fname, { type: 'image/jpeg' });
+      });
+
+      // iPhone/Androidの共有シート経由で「◯枚の画像を保存」→ カメラロールへ一括保存
+      if (navigator.canShare && navigator.canShare({ files })) {
+        try {
+          await navigator.share({
+            files,
+            title: `HIROcamera写真（${files.length}枚）`
+          });
+          showToast(`${files.length}枚の保存シートを開きました`);
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+      }
+
+      // フォールバック：順次ダウンロード
+      for (let i = 0; i < files.length; i++) {
+        triggerDownloadBlob(files[i], files[i].name);
+        await new Promise(r => setTimeout(r, 350));
+      }
+      showToast(`${files.length}枚の画像をダウンロードしました`);
     }
 
     document.getElementById('btnOpenGallery').addEventListener('click', openGalleryModal);
     document.getElementById('filterProjSelect').addEventListener('change', renderGalleryGrid);
     document.getElementById('filterWtSelect').addEventListener('change', renderGalleryGrid);
+    document.getElementById('galleryImageVariant').addEventListener('change', renderGalleryGrid);
 
-    document.getElementById('btnDeleteFiltered').addEventListener('click', async () => {
-      const pFilter = document.getElementById('filterProjSelect').value;
-      const wFilter = document.getElementById('filterWtSelect').value;
-      const targets = photosCache.filter(ph => {
-        if (pFilter !== 'ALL' && ph.projectName !== pFilter) return false;
-        if (wFilter !== 'ALL' && ph.workCatLabel !== wFilter) return false;
-        return true;
-      });
-      if (targets.length === 0) return;
-      if (!confirm(`表示中の ${targets.length}枚 の写真を削除しますか？`)) return;
-      await deletePhotoRecords(targets.map(t => t.id));
+    document.getElementById('btnSelectAllGallery').addEventListener('click', () => {
+      const filtered = getFilteredGalleryPhotos();
+      const allSelected = filtered.length > 0 && filtered.every(p => selectedPhotoIds.has(p.id));
+      if (allSelected) {
+        filtered.forEach(p => selectedPhotoIds.delete(p.id));
+      } else {
+        filtered.forEach(p => selectedPhotoIds.add(p.id));
+      }
       renderGalleryGrid();
-      showToast(`${targets.length}枚を削除しました`);
+    });
+
+    document.getElementById('btnDeleteSelected').addEventListener('click', async () => {
+      const ids = Array.from(selectedPhotoIds);
+      if (ids.length === 0) { showToast('削除する写真にチェックを入れてください'); return; }
+      if (!confirm(`選択した ${ids.length}枚 の写真を削除しますか？`)) return;
+      await deletePhotoRecords(ids);
+      selectedPhotoIds.clear();
+      renderGalleryGrid();
+      showToast(`${ids.length}枚を削除しました`);
+    });
+
+    document.getElementById('btnBatchSaveCameraRoll').addEventListener('click', () => {
+      const targets = photosCache.filter(p => selectedPhotoIds.has(p.id));
+      const variant = document.getElementById('galleryImageVariant').value;
+      savePhotosToCameraRoll(targets, variant);
     });
 
     // =========================================================================
-    // 10. 純粋JSマルチページPDF生成＆アプリ内仕上がりプレビューエンジン
+    // 11. ✏️ 写真への図形書き込みエディタ（◯・□・線・矢印・ペン）
+    // =========================================================================
+    let annotPhoto = null;
+    let annotBaseImg = null;
+    let annotShapes = [];
+    let annotTool = 'circle';
+    let annotColor = '#ef4444';
+    let annotDrawing = false;
+    let annotCurrentShape = null;
+
+    function openAnnotateModal(ph) {
+      annotPhoto = ph;
+      annotShapes = [];
+      document.getElementById('annotBaseSelect').value = 'board';
+      loadAnnotBaseImage();
+      openModal('modalAnnotate');
+    }
+
+    function loadAnnotBaseImage() {
+      if (!annotPhoto) return;
+      const baseType = document.getElementById('annotBaseSelect').value;
+      const srcUrl = (baseType === 'raw') ? (annotPhoto.rawDataUrl || annotPhoto.dataUrl) : (annotPhoto.boardDataUrl || annotPhoto.dataUrl);
+      const img = new Image();
+      img.onload = () => {
+        annotBaseImg = img;
+        const canvas = document.getElementById('annotCanvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        redrawAnnotCanvas();
+      };
+      img.src = srcUrl;
+    }
+
+    document.getElementById('annotBaseSelect').addEventListener('change', () => {
+      annotShapes = [];
+      loadAnnotBaseImage();
+    });
+
+    document.querySelectorAll('.tool-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        annotTool = btn.getAttribute('data-tool');
+      });
+    });
+
+    document.querySelectorAll('.color-dot').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.color-dot').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        annotColor = btn.getAttribute('data-color');
+      });
+    });
+
+    function drawOneShape(ctx, s) {
+      ctx.save();
+      ctx.strokeStyle = s.color;
+      ctx.fillStyle = s.color;
+      ctx.lineWidth = s.width;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (s.tool === 'circle') {
+        const cx = (s.x1 + s.x2) / 2;
+        const cy = (s.y1 + s.y2) / 2;
+        const rx = Math.abs(s.x2 - s.x1) / 2;
+        const ry = Math.abs(s.y2 - s.y1) / 2;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, Math.max(2, rx), Math.max(2, ry), 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (s.tool === 'rect') {
+        ctx.strokeRect(s.x1, s.y1, s.x2 - s.x1, s.y2 - s.y1);
+      } else if (s.tool === 'line') {
+        ctx.beginPath();
+        ctx.moveTo(s.x1, s.y1);
+        ctx.lineTo(s.x2, s.y2);
+        ctx.stroke();
+      } else if (s.tool === 'arrow') {
+        ctx.beginPath();
+        ctx.moveTo(s.x1, s.y1);
+        ctx.lineTo(s.x2, s.y2);
+        ctx.stroke();
+        const angle = Math.atan2(s.y2 - s.y1, s.x2 - s.x1);
+        const headLen = Math.max(18, s.width * 3.8);
+        ctx.beginPath();
+        ctx.moveTo(s.x2, s.y2);
+        ctx.lineTo(s.x2 - headLen * Math.cos(angle - Math.PI / 6), s.y2 - headLen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(s.x2 - headLen * Math.cos(angle + Math.PI / 6), s.y2 - headLen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+      } else if (s.tool === 'pen' && s.points && s.points.length > 1) {
+        ctx.beginPath();
+        ctx.moveTo(s.points[0].x, s.points[0].y);
+        for (let i = 1; i < s.points.length; i++) ctx.lineTo(s.points[i].x, s.points[i].y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function redrawAnnotCanvas() {
+      const canvas = document.getElementById('annotCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (annotBaseImg) ctx.drawImage(annotBaseImg, 0, 0);
+      annotShapes.forEach(s => drawOneShape(ctx, s));
+      if (annotCurrentShape) drawOneShape(ctx, annotCurrentShape);
+    }
+
+    (function bindAnnotCanvasEvents() {
+      const canvas = document.getElementById('annotCanvas');
+      function getCanvasPoint(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+      function startDraw(cx, cy) {
+        const pt = getCanvasPoint(cx, cy);
+        const w = Number(document.getElementById('annotWidthSelect').value) || 7;
+        annotDrawing = true;
+        annotCurrentShape = {
+          tool: annotTool, color: annotColor, width: w,
+          x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y,
+          points: [{ x: pt.x, y: pt.y }]
+        };
+        redrawAnnotCanvas();
+      }
+      function moveDraw(cx, cy) {
+        if (!annotDrawing || !annotCurrentShape) return;
+        const pt = getCanvasPoint(cx, cy);
+        annotCurrentShape.x2 = pt.x;
+        annotCurrentShape.y2 = pt.y;
+        if (annotCurrentShape.tool === 'pen') annotCurrentShape.points.push(pt);
+        redrawAnnotCanvas();
+      }
+      function endDraw() {
+        if (!annotDrawing) return;
+        annotDrawing = false;
+        if (annotCurrentShape) {
+          annotShapes.push(annotCurrentShape);
+          annotCurrentShape = null;
+          redrawAnnotCanvas();
+        }
+      }
+
+      canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDraw(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+      canvas.addEventListener('touchmove',  (e) => { e.preventDefault(); moveDraw(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+      canvas.addEventListener('touchend',   () => endDraw());
+      canvas.addEventListener('mousedown',  (e) => startDraw(e.clientX, e.clientY));
+      window.addEventListener('mousemove',  (e) => { if (annotDrawing) moveDraw(e.clientX, e.clientY); });
+      window.addEventListener('mouseup',    () => { if (annotDrawing) endDraw(); });
+    })();
+
+    document.getElementById('btnAnnotUndo').addEventListener('click', () => {
+      annotShapes.pop();
+      redrawAnnotCanvas();
+    });
+    document.getElementById('btnAnnotClear').addEventListener('click', () => {
+      annotShapes = [];
+      redrawAnnotCanvas();
+    });
+    document.getElementById('btnAnnotSave').addEventListener('click', async () => {
+      if (!annotPhoto) return;
+      const canvas = document.getElementById('annotCanvas');
+      const annotatedUrl = canvas.toDataURL('image/jpeg', 0.86);
+      annotPhoto.annotatedDataUrl = annotatedUrl;
+      annotPhoto.isAnnotated = annotShapes.length > 0;
+      await savePhotoRecord(annotPhoto);
+      closeModal('modalAnnotate');
+      renderGalleryGrid();
+      showToast('図形書き込みを保存しました（原本ハッシュは保持）');
+    });
+
+    // =========================================================================
+    // 12. 純粋JSマルチページPDF生成＆アプリ内プレビュー
     // =========================================================================
     function buildPdfFromJpegPages(jpegDataUrls) {
-      const pageW = 595.28;
-      const pageH = 841.89;
+      const pageW = 595.28, pageH = 841.89;
       const encoder = new TextEncoder();
       const chunks = [];
       let offset = 0;
       const xref = [0];
-
-      function pushStr(str) {
-        const bytes = encoder.encode(str);
-        chunks.push(bytes);
-        offset += bytes.length;
-      }
-      function pushBytes(bytes) {
-        chunks.push(bytes);
-        offset += bytes.length;
-      }
-      function startObj(id) {
-        xref[id] = offset;
-        pushStr(`${id} 0 obj\n`);
-      }
+      const pushStr = (s) => { const b = encoder.encode(s); chunks.push(b); offset += b.length; };
+      const pushBytes = (b) => { chunks.push(b); offset += b.length; };
+      const startObj = (id) => { xref[id] = offset; pushStr(`${id} 0 obj\n`); };
 
       pushStr('%PDF-1.4\n');
-
-      startObj(1);
-      pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-
+      startObj(1); pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
       const pageCount = jpegDataUrls.length;
-      const pageObjIds = [];
-      for (let i = 0; i < pageCount; i++) {
-        pageObjIds.push(3 + i * 3);
-      }
-
-      startObj(2);
-      pushStr(`<< /Type /Pages /Kids [${pageObjIds.map(id => `${id} 0 R`).join(' ')}] /Count ${pageCount} >>\nendobj\n`);
+      const pageObjIds = Array.from({ length: pageCount }, (_, i) => 3 + i * 3);
+      startObj(2); pushStr(`<< /Type /Pages /Kids [${pageObjIds.map(id => `${id} 0 R`).join(' ')}] /Count ${pageCount} >>\nendobj\n`);
 
       for (let i = 0; i < pageCount; i++) {
-        const pageObjId = 3 + i * 3;
-        const contentObjId = pageObjId + 1;
-        const imgObjId = pageObjId + 2;
-
-        const b64 = jpegDataUrls[i].split(',')[1];
-        const binStr = atob(b64);
-        const imgBytes = new Uint8Array(binStr.length);
-        for (let j = 0; j < binStr.length; j++) imgBytes[j] = binStr.charCodeAt(j);
-
+        const pageObjId = 3 + i * 3, contentObjId = pageObjId + 1, imgObjId = pageObjId + 2;
+        const imgBytes = dataUrlToUint8Array(jpegDataUrls[i]);
         let imgW = 1240, imgH = 1754;
         for (let k = 2; k < imgBytes.length - 9; k++) {
           if (imgBytes[k] === 0xFF && (imgBytes[k + 1] === 0xC0 || imgBytes[k + 1] === 0xC2)) {
@@ -2551,30 +3354,20 @@
             break;
           }
         }
-
-        const contentStream = `q\n${pageW} 0 0 ${pageH} 0 0 cm\n/Im${i} Do\nQ\n`;
-
+        const cs = `q\n${pageW} 0 0 ${pageH} 0 0 cm\n/Im${i} Do\nQ\n`;
         startObj(pageObjId);
         pushStr(`<< /Type /Page /Parent 2 0 R /Resources << /XObject << /Im${i} ${imgObjId} 0 R >> >> /MediaBox [0 0 ${pageW} ${pageH}] /Contents ${contentObjId} 0 R >>\nendobj\n`);
-
         startObj(contentObjId);
-        pushStr(`<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
-
+        pushStr(`<< /Length ${cs.length} >>\nstream\n${cs}endstream\nendobj\n`);
         startObj(imgObjId);
         pushStr(`<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
-        pushBytes(imgBytes);
-        pushStr('\nendstream\nendobj\n');
+        pushBytes(imgBytes); pushStr('\nendstream\nendobj\n');
       }
 
-      const xrefStart = offset;
-      const totalObjs = 3 + pageCount * 3;
-      pushStr(`xref\n0 ${totalObjs}\n`);
-      pushStr('0000000000 65535 f \n');
-      for (let id = 1; id < totalObjs; id++) {
-        pushStr(String(xref[id]).padStart(10, '0') + ' 00000 n \n');
-      }
+      const xrefStart = offset, totalObjs = 3 + pageCount * 3;
+      pushStr(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+      for (let id = 1; id < totalObjs; id++) pushStr(String(xref[id]).padStart(10, '0') + ' 00000 n \n');
       pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
-
       return new Blob(chunks, { type: 'application/pdf' });
     }
 
@@ -2586,134 +3379,88 @@
       });
     }
 
-    async function generateGroupPdfPages(group, perPage = 2) {
-      const pw = 1240;
-      const ph = 1754;
+    async function generateGroupPdfPages(group, perPage = 2, variant = 'best') {
+      const pw = 1240, ph = 1754;
       const pages = [];
-
       for (let i = 0; i < group.photos.length; i += perPage) {
         const slice = group.photos.slice(i, i + perPage);
         const canvas = document.createElement('canvas');
-        canvas.width = pw;
-        canvas.height = ph;
+        canvas.width = pw; canvas.height = ph;
         const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, pw, ph);
 
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, pw, ph);
-
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(50, 45, pw - 100, 74);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 26px sans-serif';
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(50, 45, pw - 100, 74);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 26px sans-serif';
         ctx.fillText(`工事写真帳 ｜ ${group.projectName}`, 72, 82);
-        ctx.fillStyle = '#fde68a';
-        ctx.font = 'bold 22px sans-serif';
-        ctx.fillText(`工種分類：【${group.workCatLabel}】 ${group.workTitle}　（Page ${Math.floor(i / perPage) + 1} / ${Math.ceil(group.photos.length / perPage)}）`, 72, 110);
+        ctx.fillStyle = '#fde68a'; ctx.font = 'bold 21px sans-serif';
+        ctx.fillText(`工種：【${group.workCatLabel}】 ${group.workTitle}　（Page ${Math.floor(i / perPage) + 1} / ${Math.ceil(group.photos.length / perPage)}）`, 72, 110);
 
-        const topMargin = 145;
-        const bottomMargin = 60;
-        const availH = ph - topMargin - bottomMargin;
+        const topMargin = 145, bottomMargin = 60, availH = ph - topMargin - bottomMargin;
         const slotH = Math.floor(availH / perPage) - 18;
 
         for (let idx = 0; idx < slice.length; idx++) {
           const item = slice[idx];
           const sy = topMargin + idx * (slotH + 18);
-
-          ctx.strokeStyle = '#64748b';
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
           ctx.strokeRect(50, sy, pw - 100, slotH);
 
-          const imgBoxW = 680;
-          const imgBoxH = slotH - 24;
-          const img = await loadImageAsync(item.dataUrl);
+          const imgBoxW = 680, imgBoxH = slotH - 24;
+          const img = await loadImageAsync(getPhotoDataUrl(item, variant));
           const ratio = Math.min(imgBoxW / img.width, imgBoxH / img.height);
-          const dw = Math.round(img.width * ratio);
-          const dh = Math.round(img.height * ratio);
-          const dx = 62 + Math.round((imgBoxW - dw) / 2);
-          const dy = sy + 12 + Math.round((imgBoxH - dh) / 2);
-          ctx.drawImage(img, dx, dy, dw, dh);
+          const dw = Math.round(img.width * ratio), dh = Math.round(img.height * ratio);
+          ctx.drawImage(img, 62 + Math.round((imgBoxW - dw) / 2), sy + 12 + Math.round((imgBoxH - dh) / 2), dw, dh);
 
-          const infoX = 758;
-          const infoW = pw - 50 - infoX - 12;
-          ctx.strokeStyle = '#94a3b8';
-          ctx.lineWidth = 1.5;
+          const infoX = 758, infoW = pw - 50 - infoX - 12;
+          ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
           ctx.strokeRect(infoX, sy + 12, infoW, imgBoxH);
 
+          const hashShort = item.origHash ? item.origHash.slice(0, 16) + '...' : '未記録';
           const metaRows = [
-            ['写真番号', `No. ${i + idx + 1}`],
+            ['写真番号', `No. ${i + idx + 1} (${item.resolution || '4:3'})`],
             ['工事名', item.projectName],
             ['工種分類', `【${item.workCatLabel}】 ${item.workTitle}`],
             ['工　程', item.step],
             ['撮影場所', item.location],
             ['施工内容', item.detail],
             ['撮影日時', item.date],
-            ['施工業者', item.contractor]
+            ['施工業者', item.contractor],
+            ['原本検証', `SHA256: ${hashShort}`]
           ];
-
           const rH = Math.floor(imgBoxH / metaRows.length);
           metaRows.forEach((mr, rIdx) => {
             const ry = sy + 12 + rIdx * rH;
-            if (rIdx > 0) {
-              ctx.beginPath();
-              ctx.moveTo(infoX, ry);
-              ctx.lineTo(infoX + infoW, ry);
-              ctx.stroke();
-            }
-            ctx.fillStyle = '#f1f5f9';
-            ctx.fillRect(infoX + 1, ry + 1, 108, rH - 2);
-
-            ctx.fillStyle = '#1e293b';
-            ctx.font = 'bold 17px sans-serif';
-            ctx.fillText(mr[0], infoX + 10, ry + Math.round(rH * 0.62));
-
-            ctx.fillStyle = '#0f172a';
-            ctx.font = '17px sans-serif';
-            ctx.fillText(String(mr[1] || ''), infoX + 118, ry + Math.round(rH * 0.62), infoW - 126);
+            if (rIdx > 0) { ctx.beginPath(); ctx.moveTo(infoX, ry); ctx.lineTo(infoX + infoW, ry); ctx.stroke(); }
+            ctx.fillStyle = '#f1f5f9'; ctx.fillRect(infoX + 1, ry + 1, 106, rH - 2);
+            ctx.fillStyle = '#1e293b'; ctx.font = 'bold 16px sans-serif';
+            ctx.fillText(mr[0], infoX + 9, ry + Math.round(rH * 0.62));
+            ctx.fillStyle = '#0f172a'; ctx.font = '16px sans-serif';
+            ctx.fillText(String(mr[1] || ''), infoX + 114, ry + Math.round(rH * 0.62), infoW - 120);
           });
         }
-
         pages.push(canvas.toDataURL('image/jpeg', 0.86));
       }
-
       return pages;
-    }
-
-    async function generateGroupPdfBlob(group, perPage = 2) {
-      const pages = await generateGroupPdfPages(group, perPage);
-      return buildPdfFromJpegPages(pages);
     }
 
     function triggerDownloadBlob(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 5000);
     }
 
-    // アプリ内PDFプレビュー表示ロジック
-    let activePreviewGroup = null;
-    let activePreviewPages = [];
-    let previewZoomPercent = 100;
+    let activePreviewGroup = null, activePreviewPages = [], previewZoomPercent = 100;
 
     async function openPdfPreviewModal(group) {
       activePreviewGroup = group;
       previewZoomPercent = 100;
       document.getElementById('previewZoomLabel').textContent = '100%';
-      const perPage = Number(document.getElementById('pdfPerPage').value) || 2;
-      document.getElementById('previewPerPageSelect').value = String(perPage);
-
+      document.getElementById('previewPerPageSelect').value = document.getElementById('pdfPerPage').value;
       const safeProj = group.projectName.replace(/[\\/:*?"<>|]/g, '_');
-      const filename = `${safeProj}_${group.workCatLabel}.pdf`;
-
       document.getElementById('previewModalTitle').textContent = `👁️ プレビュー：【${group.workCatLabel}】`;
-      document.getElementById('previewFileNameInfo').textContent = filename;
-      document.getElementById('previewSubInfo').textContent = `${group.projectName} ｜ 作成中...`;
+      document.getElementById('previewFileNameInfo').textContent = `${safeProj}_${group.workCatLabel}.pdf`;
       document.getElementById('previewScrollArea').innerHTML = '<div style="color:#94a3b8;padding:30px;font-size:12px;">PDFページを生成しています...</div>';
-
       openModal('modalPdfPreview');
       await renderPreviewPagesInModal();
     }
@@ -2721,29 +3468,17 @@
     async function renderPreviewPagesInModal() {
       if (!activePreviewGroup) return;
       const perPage = Number(document.getElementById('previewPerPageSelect').value) || 2;
-      const pages = await generateGroupPdfPages(activePreviewGroup, perPage);
+      const variant = document.getElementById('pdfVariantSelect').value;
+      const pages = await generateGroupPdfPages(activePreviewGroup, perPage, variant);
       activePreviewPages = pages;
-
-      document.getElementById('previewSubInfo').textContent =
-        `${activePreviewGroup.projectName}（全${pages.length}ページ・写真${activePreviewGroup.photos.length}枚）`;
-
+      document.getElementById('previewSubInfo').textContent = `${activePreviewGroup.projectName}（全${pages.length}頁・${activePreviewGroup.photos.length}枚）`;
       const area = document.getElementById('previewScrollArea');
       area.innerHTML = '';
       pages.forEach((dataUrl, idx) => {
         const wrap = document.createElement('div');
         wrap.className = 'pdf-sheet-wrap';
-        wrap.innerHTML = `
-          <div class="pdf-sheet-label">📄 ${idx + 1} / ${pages.length} ページ目</div>
-          <img class="pdf-sheet-img" src="${dataUrl}" alt="Page ${idx + 1}" style="width:${previewZoomPercent}%;" />
-        `;
+        wrap.innerHTML = `<div class="pdf-sheet-label">📄 ${idx + 1} / ${pages.length} ページ目</div><img class="pdf-sheet-img" src="${dataUrl}" style="width:${previewZoomPercent}%;" />`;
         area.appendChild(wrap);
-      });
-    }
-
-    function applyPreviewZoom() {
-      document.getElementById('previewZoomLabel').textContent = `${previewZoomPercent}%`;
-      document.querySelectorAll('#previewScrollArea .pdf-sheet-img').forEach(img => {
-        img.style.width = `${previewZoomPercent}%`;
       });
     }
 
@@ -2751,41 +3486,31 @@
       document.getElementById('pdfPerPage').value = document.getElementById('previewPerPageSelect').value;
       renderPreviewPagesInModal();
     });
-
     document.getElementById('btnZoomInPreview').addEventListener('click', () => {
       previewZoomPercent = Math.min(220, previewZoomPercent + 30);
-      applyPreviewZoom();
+      document.getElementById('previewZoomLabel').textContent = `${previewZoomPercent}%`;
+      document.querySelectorAll('#previewScrollArea .pdf-sheet-img').forEach(img => img.style.width = `${previewZoomPercent}%`);
     });
-
     document.getElementById('btnZoomOutPreview').addEventListener('click', () => {
       previewZoomPercent = Math.max(70, previewZoomPercent - 30);
-      applyPreviewZoom();
+      document.getElementById('previewZoomLabel').textContent = `${previewZoomPercent}%`;
+      document.querySelectorAll('#previewScrollArea .pdf-sheet-img').forEach(img => img.style.width = `${previewZoomPercent}%`);
     });
-
     document.getElementById('btnDownloadFromPreview').addEventListener('click', () => {
       if (!activePreviewGroup || activePreviewPages.length === 0) return;
       const safeProj = activePreviewGroup.projectName.replace(/[\\/:*?"<>|]/g, '_');
       const filename = `${safeProj}_${activePreviewGroup.workCatLabel}.pdf`;
-      const blob = buildPdfFromJpegPages(activePreviewPages);
-      triggerDownloadBlob(blob, filename);
+      triggerDownloadBlob(buildPdfFromJpegPages(activePreviewPages), filename);
       showToast(`保存完了: ${filename}`);
     });
-
     document.getElementById('btnShareFromPreview').addEventListener('click', async () => {
       if (!activePreviewGroup || activePreviewPages.length === 0) return;
       const safeProj = activePreviewGroup.projectName.replace(/[\\/:*?"<>|]/g, '_');
       const filename = `${safeProj}_${activePreviewGroup.workCatLabel}.pdf`;
       const blob = buildPdfFromJpegPages(activePreviewPages);
       const file = new File([blob], filename, { type: 'application/pdf' });
-
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            files: [file],
-            title: filename,
-            text: `${activePreviewGroup.projectName}（${activePreviewGroup.workCatLabel}）の工事写真帳PDFです。`
-          });
-        } catch (e) {}
+        try { await navigator.share({ files: [file], title: filename }); } catch (e) {}
       } else {
         triggerDownloadBlob(blob, filename);
         showToast(`PDFを保存しました: ${filename}`);
@@ -2793,15 +3518,12 @@
     });
 
     function renderPdfGroupList() {
-      const bFilter = document.getElementById('pdfBoardFilter').value;
-      const groups = getProjectWorkTypeGroups(bFilter);
+      const groups = getProjectWorkTypeGroups();
       const list = document.getElementById('pdfGroupList');
-
       if (groups.length === 0) {
-        list.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:20px;font-size:12px;">対象の写真がありません。先に撮影してください。</div>';
+        list.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:18px;font-size:12px;">写真がありません</div>';
         return;
       }
-
       list.innerHTML = '';
       groups.forEach(grp => {
         const safeProj = grp.projectName.replace(/[\\/:*?"<>|]/g, '_');
@@ -2810,24 +3532,371 @@
         row.className = 'group-row';
         row.innerHTML = `
           <div>
-            <div style="font-size:12px;font-weight:800;color:#93c5fd;">${grp.projectName}</div>
-            <div style="font-size:13px;font-weight:800;color:#6ee7b7;margin-top:2px;">
-              工種：【${grp.workCatLabel}】（${grp.photos.length}枚）
-            </div>
-            <div style="font-size:10px;color:#94a3b8;margin-top:2px;">ファイル名: ${filename}</div>
+            <div style="font-size:11.5px;font-weight:800;color:#93c5fd;">${grp.projectName}</div>
+            <div style="font-size:12.5px;font-weight:800;color:#6ee7b7;">工種：【${grp.workCatLabel}】（${grp.photos.length}枚）</div>
           </div>
           <div class="grid-2">
             <button class="btn btn-cyan btn-sm act-preview">👁️ 中身プレビュー</button>
             <button class="btn btn-primary btn-sm act-save">📄 PDF保存</button>
           </div>
         `;
-        row.querySelector('.act-preview').addEventListener('click', () => {
-          openPdfPreviewModal(grp);
-        });
+        row.querySelector('.act-preview').addEventListener('click', () => openPdfPreviewModal(grp));
         row.querySelector('.act-save').addEventListener('click', async () => {
           const perPage = Number(document.getElementById('pdfPerPage').value) || 2;
+          const variant = document.getElementById('pdfVariantSelect').value;
           showToast(`「${grp.workCatLabel}」のPDFを作成中...`);
-          const blob = await generateGroupPdfBlob(grp, perPage);
+          const pages = await generateGroupPdfPages(grp, perPage, variant);
+          triggerDownloadBlob(buildPdfFromJpegPages(pages), filename);
+          showToast(`保存完了: ${filename}`);
+        });
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById('btnOpenPdfModal').addEventListener('click', () => { renderPdfGroupList(); openModal('modalPdfExport'); });
+    document.getElementById('btnExportAllGroupsPdf').addEventListener('click', async () => {
+      const groups = getProjectWorkTypeGroups();
+      if (groups.length === 0) { showToast('出力できる写真がありません'); return; }
+      const perPage = Number(document.getElementById('pdfPerPage').value) || 2;
+      const variant = document.getElementById('pdfVariantSelect').value;
+      for (let i = 0; i < groups.length; i++) {
+        const grp = groups[i];
+        const safeProj = grp.projectName.replace(/[\\/:*?"<>|]/g, '_');
+        const filename = `${safeProj}_${grp.workCatLabel}.pdf`;
+        showToast(`(${i + 1}/${groups.length}) ${filename} 作成中...`);
+        const pages = await generateGroupPdfPages(grp, perPage, variant);
+        triggerDownloadBlob(buildPdfFromJpegPages(pages), filename);
+        await new Promise(r => setTimeout(r, 500));
+      }
+      showToast(`全${groups.length}種類のPDFを出力しました`);
+    });
+
+    // =========================================================================
+    // 13. 📊 ピュアJS 写真付きExcel (.xlsx) 生成エンジン（完全オフライン対応）
+    // =========================================================================
+    const CRC32_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32Bytes(u8) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < u8.length; i++) c = CRC32_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildStoreZip(entries) {
+      // entries: [{ name: string, data: Uint8Array }]
+      const enc = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      entries.forEach(ent => {
+        const nameBytes = enc.encode(ent.name);
+        const data = ent.data;
+        const crc = crc32Bytes(data);
+        const size = data.length;
+
+        const lh = new ArrayBuffer(30);
+        const ldv = new DataView(lh);
+        ldv.setUint32(0, 0x04034b50, true);
+        ldv.setUint16(4, 20, true);
+        ldv.setUint16(6, 0x0800, true); // UTF-8 flag
+        ldv.setUint16(8, 0, true);      // STORE (no compression)
+        ldv.setUint16(10, 0, true);
+        ldv.setUint16(12, 0x5421, true);
+        ldv.setUint32(14, crc, true);
+        ldv.setUint32(18, size, true);
+        ldv.setUint32(22, size, true);
+        ldv.setUint16(26, nameBytes.length, true);
+        ldv.setUint16(28, 0, true);
+
+        localParts.push(new Uint8Array(lh), nameBytes, data);
+
+        const ch = new ArrayBuffer(46);
+        const cdv = new DataView(ch);
+        cdv.setUint32(0, 0x02014b50, true);
+        cdv.setUint16(4, 20, true);
+        cdv.setUint16(6, 20, true);
+        cdv.setUint16(8, 0x0800, true);
+        cdv.setUint16(10, 0, true);
+        cdv.setUint16(12, 0, true);
+        cdv.setUint16(14, 0x5421, true);
+        cdv.setUint32(16, crc, true);
+        cdv.setUint32(20, size, true);
+        cdv.setUint32(24, size, true);
+        cdv.setUint16(28, nameBytes.length, true);
+        cdv.setUint16(30, 0, true);
+        cdv.setUint16(32, 0, true);
+        cdv.setUint16(34, 0, true);
+        cdv.setUint16(36, 0, true);
+        cdv.setUint32(38, 0, true);
+        cdv.setUint32(42, offset, true);
+
+        centralParts.push(new Uint8Array(ch), nameBytes);
+        offset += 30 + nameBytes.length + size;
+      });
+
+      const cdStart = offset;
+      let cdSize = 0;
+      centralParts.forEach(p => { cdSize += p.length; });
+
+      const eocd = new ArrayBuffer(22);
+      const edv = new DataView(eocd);
+      edv.setUint32(0, 0x06054b50, true);
+      edv.setUint16(4, 0, true);
+      edv.setUint16(6, 0, true);
+      edv.setUint16(8, entries.length, true);
+      edv.setUint16(10, entries.length, true);
+      edv.setUint32(12, cdSize, true);
+      edv.setUint32(16, cdStart, true);
+      edv.setUint16(20, 0, true);
+
+      return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      });
+    }
+
+    function xmlEsc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+    }
+
+    async function buildPhotoExcelXlsxBlob(photoList, sheetTitle = '工事写真台帳', variant = 'best') {
+      const enc = new TextEncoder();
+      const zipEntries = [];
+      const rowsXml = [];
+      const mergeXml = [];
+      const anchorsXml = [];
+      const drawingRels = [];
+
+      // ヘッダー行 (Row 1)
+      rowsXml.push(
+        `<row r="1" ht="26" customHeight="1">` +
+        `<c r="A1" t="inlineStr" s="1"><is><t>No</t></is></c>` +
+        `<c r="B1" t="inlineStr" s="1"><is><t>工事写真（画像埋込）</t></is></c>` +
+        `<c r="C1" t="inlineStr" s="1"><is><t>項目</t></is></c>` +
+        `<c r="D1" t="inlineStr" s="1"><is><t>内容・詳細</t></is></c>` +
+        `</row>`
+      );
+
+      let curRow = 2; // 1-indexed Excel row
+
+      for (let i = 0; i < photoList.length; i++) {
+        const ph = photoList[i];
+        const imgUrl = getPhotoDataUrl(ph, variant);
+        const imgEl = await loadImageAsync(imgUrl);
+
+        // Excel用に見やすく軽量化（長辺640px）してJPEG化
+        const maxSide = 640;
+        const sc = Math.min(1, maxSide / Math.max(imgEl.width, imgEl.height));
+        const iw = Math.round(imgEl.width * sc);
+        const ih = Math.round(imgEl.height * sc);
+        const c = document.createElement('canvas');
+        c.width = iw; c.height = ih;
+        c.getContext('2d').drawImage(imgEl, 0, 0, iw, ih);
+        const jpgBytes = dataUrlToUint8Array(c.toDataURL('image/jpeg', 0.84));
+        const imgIndex = i + 1;
+
+        zipEntries.push({ name: `xl/media/image${imgIndex}.jpg`, data: jpgBytes });
+        drawingRels.push(
+          `<Relationship Id="rId${imgIndex}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image${imgIndex}.jpg"/>`
+        );
+
+        const fields = [
+          ['工事名', ph.projectName],
+          ['工種', `【${ph.workCatLabel}】 ${ph.workTitle}`],
+          ['工程', ph.step],
+          ['撮影場所', ph.location],
+          ['施工内容', ph.detail],
+          ['撮影日', ph.date],
+          ['施工業者', ph.contractor],
+          ['改ざん検証', `SHA-256: ${(ph.origHash || '').slice(0, 24)}...`]
+        ];
+
+        const startRow = curRow;
+        const endRow = curRow + fields.length - 1;
+
+        fields.forEach((f, fIdx) => {
+          const r = startRow + fIdx;
+          const aCell = fIdx === 0
+            ? `<c r="A${r}" t="inlineStr" s="2"><is><t>${imgIndex}</t></is></c>`
+            : `<c r="A${r}" s="2"/>`;
+          rowsXml.push(
+            `<row r="${r}" ht="23" customHeight="1">` +
+            aCell +
+            `<c r="B${r}" s="3"/>` +
+            `<c r="C${r}" t="inlineStr" s="2"><is><t>${xmlEsc(f[0])}</t></is></c>` +
+            `<c r="D${r}" t="inlineStr" s="3"><is><t>${xmlEsc(f[1])}</t></is></c>` +
+            `</row>`
+          );
+        });
+
+        mergeXml.push(`<mergeCell ref="A${startRow}:A${endRow}"/>`);
+        mergeXml.push(`<mergeCell ref="B${startRow}:B${endRow}"/>`);
+
+        // B列（幅約310px相当）× 8行（高さ約245px相当）内に縦横比維持で配置（oneCellAnchor）
+        const boxPxW = 304, boxPxH = 228;
+        const fit = Math.min(boxPxW / iw, boxPxH / ih);
+        const emuW = Math.round(iw * fit * 9525);
+        const emuH = Math.round(ih * fit * 9525);
+        const offX = Math.round(((boxPxW - iw * fit) / 2 + 8) * 9525);
+        const offY = Math.round(((boxPxH - ih * fit) / 2 + 6) * 9525);
+
+        anchorsXml.push(
+          `<xdr:oneCellAnchor>` +
+          `<xdr:from><xdr:col>1</xdr:col><xdr:colOff>${offX}</xdr:colOff><xdr:row>${startRow - 1}</xdr:row><xdr:rowOff>${offY}</xdr:rowOff></xdr:from>` +
+          `<xdr:ext cx="${emuW}" cy="${emuH}"/>` +
+          `<xdr:pic>` +
+          `<xdr:nvPicPr><xdr:cNvPr id="${imgIndex + 1}" name="Photo${imgIndex}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>` +
+          `<xdr:blipFill><a:blip r:embed="rId${imgIndex}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>` +
+          `<xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr>` +
+          `</xdr:pic><xdr:clientData/>` +
+          `</xdr:oneCellAnchor>`
+        );
+
+        // 写真間の余白行
+        const spacerRow = endRow + 1;
+        rowsXml.push(`<row r="${spacerRow}" ht="10" customHeight="1"/>`);
+        curRow = spacerRow + 1;
+      }
+
+      const safeSheetName = sheetTitle.replace(/[\\/?*[\]:]/g, '').slice(0, 28) || '工事写真台帳';
+
+      const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Default Extension="jpg" ContentType="image/jpeg"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  <Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>
+</Types>`;
+
+      const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets><sheet name="${xmlEsc(safeSheetName)}" sheetId="1" r:id="rId1"/></sheets>
+</workbook>`;
+
+      const workbookRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="3">
+    <font><sz val="10"/><name val="Meiryo UI"/></font>
+    <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Meiryo UI"/></font>
+    <font><b/><sz val="10"/><color rgb="FF0F172A"/><name val="Meiryo UI"/></font>
+  </fonts>
+  <fills count="4">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF1E3A5F"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF1F5F9"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FF94A3B8"/></left>
+      <right style="thin"><color rgb="FF94A3B8"/></right>
+      <top style="thin"><color rgb="FF94A3B8"/></top>
+      <bottom style="thin"><color rgb="FF94A3B8"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="4">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+      const sheet1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <cols>
+    <col min="1" max="1" width="6" customWidth="1"/>
+    <col min="2" max="2" width="46" customWidth="1"/>
+    <col min="3" max="3" width="14" customWidth="1"/>
+    <col min="4" max="4" width="42" customWidth="1"/>
+  </cols>
+  <sheetData>${rowsXml.join('')}</sheetData>
+  <mergeCells count="${mergeXml.length}">${mergeXml.join('')}</mergeCells>
+  <drawing r:id="rId1"/>
+</worksheet>`;
+
+      const sheet1Rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/>
+</Relationships>`;
+
+      const drawing1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+${anchorsXml.join('')}
+</xdr:wsDr>`;
+
+      const drawing1RelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+${drawingRels.join('')}
+</Relationships>`;
+
+      zipEntries.unshift(
+        { name: '[Content_Types].xml', data: enc.encode(contentTypes) },
+        { name: '_rels/.rels', data: enc.encode(rootRels) },
+        { name: 'xl/workbook.xml', data: enc.encode(workbookXml) },
+        { name: 'xl/_rels/workbook.xml.rels', data: enc.encode(workbookRels) },
+        { name: 'xl/styles.xml', data: enc.encode(stylesXml) },
+        { name: 'xl/worksheets/sheet1.xml', data: enc.encode(sheet1Xml) },
+        { name: 'xl/worksheets/_rels/sheet1.xml.rels', data: enc.encode(sheet1Rels) },
+        { name: 'xl/drawings/drawing1.xml', data: enc.encode(drawing1Xml) },
+        { name: 'xl/drawings/_rels/drawing1.xml.rels', data: enc.encode(drawing1RelsXml) }
+      );
+
+      return buildStoreZip(zipEntries);
+    }
+
+    function renderExcelGroupList() {
+      const groups = getProjectWorkTypeGroups();
+      const list = document.getElementById('excelGroupList');
+      if (groups.length === 0) {
+        list.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:18px;font-size:12px;">写真がありません</div>';
+        return;
+      }
+      list.innerHTML = '';
+      groups.forEach(grp => {
+        const safeProj = grp.projectName.replace(/[\\/:*?"<>|]/g, '_');
+        const filename = `${safeProj}_${grp.workCatLabel}_写真台帳.xlsx`;
+        const row = document.createElement('div');
+        row.className = 'group-row';
+        row.innerHTML = `
+          <div>
+            <div style="font-size:11.5px;font-weight:800;color:#93c5fd;">${grp.projectName}</div>
+            <div style="font-size:12.5px;font-weight:800;color:#6ee7b7;">工種：【${grp.workCatLabel}】（${grp.photos.length}枚）</div>
+            <div style="font-size:10px;color:#94a3b8;">${filename}</div>
+          </div>
+          <button class="btn btn-green btn-sm act-xlsx">📊 この写真付きExcel (.xlsx) を保存</button>
+        `;
+        row.querySelector('.act-xlsx').addEventListener('click', async () => {
+          const variant = document.getElementById('excelVariantSelect').value;
+          showToast(`写真付きExcelを作成中...`);
+          const blob = await buildPhotoExcelXlsxBlob(grp.photos, grp.workCatLabel, variant);
           triggerDownloadBlob(blob, filename);
           showToast(`保存完了: ${filename}`);
         });
@@ -2835,104 +3904,138 @@
       });
     }
 
-    document.getElementById('btnOpenPdfModal').addEventListener('click', () => {
-      renderPdfGroupList();
-      openModal('modalPdfExport');
-    });
-    document.getElementById('pdfBoardFilter').addEventListener('change', renderPdfGroupList);
+    document.getElementById('btnOpenExcelModal').addEventListener('click', () => { renderExcelGroupList(); openModal('modalExcelExport'); });
 
-    document.getElementById('btnExportAllGroupsPdf').addEventListener('click', async () => {
-      const bFilter = document.getElementById('pdfBoardFilter').value;
-      const groups = getProjectWorkTypeGroups(bFilter);
-      if (groups.length === 0) {
-        showToast('出力できる写真がありません');
-        return;
-      }
-      const perPage = Number(document.getElementById('pdfPerPage').value) || 2;
+    document.getElementById('btnExportAllGroupsExcel').addEventListener('click', async () => {
+      const groups = getProjectWorkTypeGroups();
+      if (groups.length === 0) { showToast('写真がありません'); return; }
+      const variant = document.getElementById('excelVariantSelect').value;
       for (let i = 0; i < groups.length; i++) {
         const grp = groups[i];
         const safeProj = grp.projectName.replace(/[\\/:*?"<>|]/g, '_');
-        const filename = `${safeProj}_${grp.workCatLabel}.pdf`;
-        showToast(`(${i + 1}/${groups.length}) ${filename} を作成中...`);
-        const blob = await generateGroupPdfBlob(grp, perPage);
+        const filename = `${safeProj}_${grp.workCatLabel}_写真台帳.xlsx`;
+        showToast(`(${i + 1}/${groups.length}) ${filename} 作成中...`);
+        const blob = await buildPhotoExcelXlsxBlob(grp.photos, grp.workCatLabel, variant);
         triggerDownloadBlob(blob, filename);
-        await new Promise(r => setTimeout(r, 600));
+        await new Promise(r => setTimeout(r, 500));
       }
-      showToast(`全${groups.length}種類のPDF出力が完了しました`);
+      showToast(`全${groups.length}件の写真付きExcelを保存しました`);
+    });
+
+    document.getElementById('btnExportMergedExcel').addEventListener('click', async () => {
+      if (photosCache.length === 0) { showToast('写真がありません'); return; }
+      const variant = document.getElementById('excelVariantSelect').value;
+      const sorted = [...photosCache].sort((a, b) =>
+        a.projectName.localeCompare(b.projectName, 'ja') ||
+        a.workCatLabel.localeCompare(b.workCatLabel, 'ja') ||
+        a.timestamp - b.timestamp
+      );
+      showToast(`全${sorted.length}枚の写真付きExcelを作成中...`);
+      const blob = await buildPhotoExcelXlsxBlob(sorted, '工事写真台帳', variant);
+      triggerDownloadBlob(blob, `HIROcamera_写真付台帳_${todayStr().replace(/\//g, '')}.xlsx`);
+      showToast('まとめ写真付きExcel (.xlsx) を保存しました');
+    });
+
+    document.getElementById('btnExportCsvFallback').addEventListener('click', () => {
+      if (photosCache.length === 0) { showToast('写真がありません'); return; }
+      const header = ['No', '工事名', '工種', '黒板工種', '工程', '撮影場所', '施工内容', '撮影日', '施工業者', '解像度', '原本SHA256ハッシュ'];
+      const lines = [header.join(',')];
+      photosCache.forEach((ph, i) => {
+        lines.push([i + 1, ph.projectName, ph.workCatLabel, ph.workTitle, ph.step, ph.location, ph.detail, ph.date, ph.contractor, ph.resolution || '', ph.origHash || '']
+          .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      });
+      const blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      triggerDownloadBlob(blob, `HIROcamera_台帳ハッシュ一覧_${todayStr().replace(/\//g, '')}.csv`);
+      showToast('CSVを保存しました');
     });
 
     // =========================================================================
-    // 11. Excel写真台帳出力（CSV UTF-8 BOM付き・工事名×工種順ソート）
+    // 14. 🛡️ 改ざん検知・SHA-256原本検証センター
     // =========================================================================
-    document.getElementById('btnExportExcel').addEventListener('click', () => {
+    async function runAllTamperVerification() {
+      const list = document.getElementById('tamperResultList');
       if (photosCache.length === 0) {
-        showToast('保存されている写真がありません');
+        list.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:14px;font-size:12px;">検証対象の写真がありません</div>';
         return;
       }
-      const sorted = [...photosCache].sort((a, b) => {
-        if (a.projectName !== b.projectName) return a.projectName.localeCompare(b.projectName, 'ja');
-        if (a.workCatLabel !== b.workCatLabel) return a.workCatLabel.localeCompare(b.workCatLabel, 'ja');
-        return a.timestamp - b.timestamp;
-      });
+      list.innerHTML = '<div style="color:#93c5fd;font-size:12px;">SHA-256ハッシュを再計算して検証中...</div>';
+      const htmlParts = [];
+      let okCount = 0;
 
-      const header = ['No', '工事名', '工種分類', '黒板工種表記', '工程', '撮影場所', '施工内容', '撮影日', '施工業者', '黒板有無'];
-      const lines = [header.join(',')];
-      sorted.forEach((ph, idx) => {
-        const cols = [
-          idx + 1,
-          ph.projectName,
-          ph.workCatLabel,
-          ph.workTitle,
-          ph.step,
-          ph.location,
-          ph.detail,
-          ph.date,
-          ph.contractor,
-          ph.hasBoard ? 'あり' : 'なし'
-        ].map(v => `"${String(v || '').replace(/"/g, '""')}"`);
-        lines.push(cols.join(','));
-      });
+      for (let i = 0; i < photosCache.length; i++) {
+        const ph = photosCache[i];
+        const targetUrl = ph.boardDataUrl || ph.dataUrl;
+        const calcHash = await computeSha256Hex(dataUrlToUint8Array(targetUrl));
+        const isValid = ph.origHash && (calcHash === ph.origHash);
+        if (isValid) okCount++;
 
-      const bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
-      const blob = new Blob([bom, lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-      triggerDownloadBlob(blob, `HIROcamera_工事写真台帳_${todayStr().replace(/\//g, '')}.csv`);
-      showToast('Excel用写真台帳（CSV）を保存しました');
+        const statusBadge = isValid
+          ? '<span style="color:#6ee7b7;font-weight:800;">✅ 改ざんなし（原本一致）</span>'
+          : (ph.origHash ? '<span style="color:#fca5a5;font-weight:800;">⚠️ 改ざん検知（不一致）</span>' : '<span style="color:#fcd34d;font-weight:800;">ℹ️ 旧Ver撮影（ハッシュ未記録）</span>');
+
+        htmlParts.push(`
+          <div class="card-box" style="padding:9px 10px;font-size:11px;">
+            <div style="display:flex;justify-content:space-between;gap:6px;">
+              <strong>#${i + 1} ${ph.workCatLabel} / ${ph.step}</strong>
+              ${statusBadge}
+            </div>
+            <div style="color:#94a3b8;font-size:10px;margin-top:2px;">
+              ${ph.projectName} ｜ ${ph.resolution || '標準'} ${ph.isAnnotated ? '｜ ✏️注釈版あり（原本保護済）' : ''}
+            </div>
+            <div style="font-family:monospace;font-size:9.5px;color:#7dd3fc;margin-top:3px;word-break:break-all;">
+              SHA-256: ${calcHash}
+            </div>
+          </div>
+        `);
+      }
+
+      list.innerHTML = htmlParts.join('');
+      showToast(`検証完了: ${okCount} / ${photosCache.length}枚が原本一致`);
+    }
+
+    document.getElementById('btnOpenTamperQuick').addEventListener('click', () => { openModal('modalTamperCheck'); runAllTamperVerification(); });
+    document.getElementById('btnRunAllTamperVerify').addEventListener('click', runAllTamperVerification);
+
+    document.getElementById('externalVerifyInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const arrBuf = await file.arrayBuffer();
+      const hex = await computeSha256Hex(new Uint8Array(arrBuf));
+      const matched = photosCache.find(p => p.origHash === hex || p.rawHash === hex);
+      const box = document.getElementById('externalVerifyResult');
+      if (matched) {
+        box.innerHTML = `<div style="padding:8px;border-radius:8px;background:#064e3b;color:#d1fae5;">
+          <strong>✅ 改ざんなし（原本と完全一致！）</strong><br>
+          一致写真：${matched.projectName} / 【${matched.workCatLabel}】${matched.step}（${matched.date}）<br>
+          <span style="font-family:monospace;font-size:9.5px;">SHA-256: ${hex}</span>
+        </div>`;
+      } else {
+        box.innerHTML = `<div style="padding:8px;border-radius:8px;background:#7f1d1d;color:#fee2e2;">
+          <strong>⚠️ 一致する原本データがありません（改ざん・再圧縮・または別端末の写真）</strong><br>
+          <span style="font-family:monospace;font-size:9.5px;">算出SHA-256: ${hex}</span>
+        </div>`;
+      }
+      e.target.value = '';
     });
 
     // =========================================================================
-    // 12. メニュー＆👑 承認・ユーザー管理画面
+    // 15. メニュー＆👑 承認・ユーザー管理 ＆ 対象者への工事個別配信
     // =========================================================================
     document.getElementById('btnOpenMenu').addEventListener('click', () => openModal('modalMenu'));
-
-    document.getElementById('btnOpenProjectsFromMenu').addEventListener('click', () => {
-      closeModal('modalMenu');
-      renderProjectManageList();
-      openModal('modalProjects');
-    });
-
-    document.getElementById('btnOpenBoardFromMenu').addEventListener('click', () => {
-      closeModal('modalMenu');
-      openBoardEditModal(false);
-    });
-
-    document.getElementById('btnOpenPdfFromMenu').addEventListener('click', () => {
-      closeModal('modalMenu');
-      renderPdfGroupList();
-      openModal('modalPdfExport');
-    });
+    document.getElementById('btnOpenProjectsFromMenu').addEventListener('click', () => { closeModal('modalMenu'); renderProjectManageList(); openModal('modalProjects'); });
+    document.getElementById('btnOpenBoardFromMenu').addEventListener('click', () => { closeModal('modalMenu'); openBoardEditModal(false); });
+    document.getElementById('btnOpenPdfFromMenu').addEventListener('click', () => { closeModal('modalMenu'); renderPdfGroupList(); openModal('modalPdfExport'); });
+    document.getElementById('btnOpenExcelFromMenu').addEventListener('click', () => { closeModal('modalMenu'); renderExcelGroupList(); openModal('modalExcelExport'); });
+    document.getElementById('btnOpenTamperFromMenu').addEventListener('click', () => { closeModal('modalMenu'); openModal('modalTamperCheck'); runAllTamperVerification(); });
 
     document.getElementById('btnResetDefaultWorkTypes').addEventListener('click', () => {
-      if (!confirm('工種・工程ボタンを初期の9工種セットに戻しますか？（追加したマイ黒板は消えます）')) return;
+      if (!confirm('工種・工程ボタンを初期9工種に戻しますか？')) return;
       workCategories = cloneDefaultWorkCategories();
       const wt = workCategories[3];
-      appState.workCatId = wt.id;
-      appState.workTitle = wt.workTitle;
-      appState.step = wt.steps[0];
-      appState.detail = wt.detail;
-      appState.boardTheme = wt.theme;
-      saveStateAndRender();
-      closeModal('modalMenu');
-      showToast('基本9工種と工程ボタンを初期状態に戻しました');
+      appState.workCatId = wt.id; appState.workTitle = wt.workTitle; appState.step = wt.steps[0];
+      appState.detail = wt.detail; appState.boardTheme = wt.theme;
+      saveStateAndRender(); closeModal('modalMenu');
+      showToast('基本9工種を初期状態に戻しました');
     });
 
     document.getElementById('btnClearAllPhotos').addEventListener('click', async () => {
@@ -2943,12 +4046,63 @@
       showToast('すべての写真を削除しました');
     });
 
+    function renderPushTargetSection() {
+      const presetSel = document.getElementById('pushProjPresetSelect');
+      presetSel.innerHTML = '<option value="">-- 自分のマイ工事から選ぶ --</option>' +
+        projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+
+      const targetList = document.getElementById('pushTargetUserList');
+      const approvedUsers = userRequests.filter(r => r.status === 'approved');
+      if (approvedUsers.length === 0) {
+        targetList.innerHTML = '<div style="font-size:11px;color:#cbd5e1;">承認済みスタッフがまだいません（下の申請一覧で承認すると選択できます）</div>';
+        return;
+      }
+      targetList.innerHTML = '';
+      approvedUsers.forEach(u => {
+        const lbl = document.createElement('label');
+        lbl.style.cssText = 'display:flex;align-items:center;gap:8px;background:#0f172a;padding:7px 9px;border-radius:8px;font-size:11.5px;cursor:pointer;';
+        lbl.innerHTML = `<input type="checkbox" class="push-user-cb" value="${u.id}" style="width:17px;height:17px;accent-color:#a855f7;" /> <span><strong>${u.name}</strong>（${u.company}）</span>`;
+        targetList.appendChild(lbl);
+      });
+    }
+
+    document.getElementById('pushProjPresetSelect').addEventListener('change', (e) => {
+      const p = projects.find(x => x.id === e.target.value);
+      if (p) {
+        document.getElementById('pushProjNameInput').value = p.name;
+        document.getElementById('pushProjContractorInput').value = p.contractor || '';
+      }
+    });
+
+    document.getElementById('btnSendProjectToSelected').addEventListener('click', async () => {
+      const base = cleanFirebaseBaseUrl(cloudDbUrl);
+      if (!base) { showToast('クラウド同期URLが未設定です'); return; }
+      const projName = document.getElementById('pushProjNameInput').value.trim();
+      const contractor = document.getElementById('pushProjContractorInput').value.trim() || appState.contractor;
+      if (!projName) { showToast('配信する工事名を入力してください'); return; }
+
+      const checkedIds = Array.from(document.querySelectorAll('.push-user-cb:checked')).map(el => el.value);
+      if (checkedIds.length === 0) { showToast('配信先のスタッフにチェックを入れてください'); return; }
+
+      const pid = 'proj_push_' + Date.now();
+      const payload = { id: pid, name: projName, contractor, pushedAt: Date.now() };
+      let ok = 0;
+      for (const uid of checkedIds) {
+        try {
+          const res = await fetch(`${base}/assignments/${encodeURIComponent(uid)}/${encodeURIComponent(pid)}.json`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+          });
+          if (res.ok) ok++;
+        } catch (e) {}
+      }
+      showToast(`🚀 選択した ${ok}名だけに工事「${projName}」を配信しました`);
+    });
+
     function renderUserAdminList() {
+      renderPushTargetSection();
       const wrap = document.getElementById('userRequestList');
       document.getElementById('cloudUrlInput').value = cloudDbUrl;
-      document.getElementById('cloudStatusBadge').textContent = cloudDbUrl
-        ? '同期: ☁ クラウド同期ON'
-        : '同期: ⚠️ ローカルのみ';
+      document.getElementById('cloudStatusBadge').textContent = cloudDbUrl ? '同期: ☁ クラウド同期ON' : '同期: ⚠️ ローカルのみ';
 
       if (userRequests.length === 0) {
         wrap.innerHTML = '<div class="card-box" style="text-align:center;font-size:12px;color:#94a3b8;">利用申請はまだありません</div>';
@@ -2971,27 +4125,13 @@
           </div>
           <div style="display:flex;gap:6px;margin-top:8px;">
             <button class="btn btn-green btn-sm act-approve">✓ 承認</button>
-            <button class="btn btn-red btn-sm act-revoke">⛔ 利用停止</button>
+            <button class="btn btn-red btn-sm act-revoke">⛔ 停止</button>
             <button class="btn btn-ghost btn-sm act-delete">🗑️ 削除</button>
           </div>
         `;
-        card.querySelector('.act-approve').addEventListener('click', async () => {
-          req.status = 'approved';
-          await pushRequestToCloud(req);
-          renderUserAdminList();
-          showToast(`${req.name} を承認しました`);
-        });
-        card.querySelector('.act-revoke').addEventListener('click', async () => {
-          req.status = 'revoked';
-          await pushRequestToCloud(req);
-          renderUserAdminList();
-          showToast(`${req.name} を利用停止にしました`);
-        });
-        card.querySelector('.act-delete').addEventListener('click', async () => {
-          await deleteRequestFromCloud(req.id);
-          renderUserAdminList();
-          showToast('削除しました');
-        });
+        card.querySelector('.act-approve').addEventListener('click', async () => { req.status = 'approved'; await pushRequestToCloud(req); renderUserAdminList(); showToast(`${req.name} を承認しました`); });
+        card.querySelector('.act-revoke').addEventListener('click', async () => { req.status = 'revoked'; await pushRequestToCloud(req); renderUserAdminList(); showToast(`${req.name} を利用停止にしました`); });
+        card.querySelector('.act-delete').addEventListener('click', async () => { await deleteRequestFromCloud(req.id); renderUserAdminList(); showToast('削除しました'); });
         wrap.appendChild(card);
       });
     }
@@ -3002,77 +4142,48 @@
       await syncRequestsFromCloud();
       renderUserAdminList();
     });
-
     document.getElementById('btnReloadRequests').addEventListener('click', async () => {
-      showToast('クラウドから最新一覧を取得中...');
-      await syncRequestsFromCloud();
-      renderUserAdminList();
-      showToast('最新の申請一覧に更新しました');
+      await syncRequestsFromCloud(); renderUserAdminList(); showToast('最新一覧に更新しました');
     });
-
     document.getElementById('btnTestRequest').addEventListener('click', async () => {
-      const testObj = {
-        id: 'DEV-TEST-' + Math.floor(100 + Math.random() * 900),
-        deviceId: 'DEV-TEST',
-        name: 'テスト職人 太郎',
-        company: '〇〇塗装',
-        note: 'テスト申請',
-        status: 'pending',
-        createdAt: Date.now()
-      };
-      await pushRequestToCloud(testObj);
-      renderUserAdminList();
-      showToast('テスト申請を追加しました');
+      await pushRequestToCloud({ id: 'DEV-TEST-' + Math.floor(100 + Math.random() * 900), deviceId: 'DEV-TEST', name: 'テスト職人 太郎', company: '〇〇塗装', note: 'テスト', status: 'pending', createdAt: Date.now() });
+      renderUserAdminList(); showToast('テスト申請を追加しました');
     });
-
     document.getElementById('btnSaveCloudUrl').addEventListener('click', async () => {
-      const val = cleanFirebaseBaseUrl(document.getElementById('cloudUrlInput').value);
-      cloudDbUrl = val;
+      cloudDbUrl = cleanFirebaseBaseUrl(document.getElementById('cloudUrlInput').value);
       safeSet(LS_KEYS.CLOUD_URL, cloudDbUrl);
-      await syncRequestsFromCloud();
-      renderUserAdminList();
-      showToast('クラウドURLを保存して同期しました');
+      await syncRequestsFromCloud(); renderUserAdminList(); showToast('クラウドURLを保存しました');
     });
-
     document.getElementById('btnResetCloudUrl').addEventListener('click', async () => {
-      cloudDbUrl = DEFAULT_CLOUD_URL;
-      safeSet(LS_KEYS.CLOUD_URL, cloudDbUrl);
-      await syncRequestsFromCloud();
-      renderUserAdminList();
-      showToast('初期Firebase URLに戻しました');
+      cloudDbUrl = DEFAULT_CLOUD_URL; safeSet(LS_KEYS.CLOUD_URL, cloudDbUrl);
+      await syncRequestsFromCloud(); renderUserAdminList(); showToast('初期URLに戻しました');
     });
-
     document.getElementById('btnChangeAdminPin').addEventListener('click', () => {
       const np = document.getElementById('newAdminPinInput').value.trim();
-      if (np.length < 4) {
-        showToast('4文字以上のPINを入力してください');
-        return;
-      }
-      adminPin = np;
-      safeSet(LS_KEYS.ADMIN_PIN, adminPin);
+      if (np.length < 4) { showToast('4文字以上のPINを入力してください'); return; }
+      adminPin = np; safeSet(LS_KEYS.ADMIN_PIN, adminPin);
       document.getElementById('newAdminPinInput').value = '';
       showToast('管理者PINを変更しました');
     });
-
     document.getElementById('btnCopyShareUrl').addEventListener('click', async () => {
       const shareUrl = location.href.startsWith('http') ? location.href.split('#')[0].split('?')[0] : SHARE_PUBLIC_URL;
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        showToast('共有用URLをコピーしました');
-      } catch (e) {
-        prompt('以下のURLをコピーして共有してください:', shareUrl);
-      }
+      try { await navigator.clipboard.writeText(shareUrl); showToast('共有用URLをコピーしました'); }
+      catch (e) { prompt('コピーして共有してください:', shareUrl); }
     });
 
     // =========================================================================
-    // 13. 起動初期化
+    // 16. 起動初期化
     // =========================================================================
     async function initCameraAndUI() {
       if (!cameraInitialized) {
         cameraInitialized = true;
         saveStateAndRender();
+        updateZoomButtonsUi();
+        setTimeout(updateCaptureFrameLayout, 60);
         await loadAllPhotos();
         startCamera();
+        // 起動時に自分宛ての個別配信工事だけ自動同期
+        syncMyAssignedProjects(true);
       }
     }
 
