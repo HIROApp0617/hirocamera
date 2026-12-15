@@ -1,0 +1,19 @@
+{
+  "name": "HIROcamera",
+  "short_name": "HIROcamera",
+  "description": "現場写真・電子黒板・PDF／写真付Excel管理アプリ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1d3d",
+  "theme_color": "#142f63",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

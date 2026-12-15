@@ -1,9 +1,10 @@
-// HIROcamera Service Worker (Cache Version v5)
-const CACHE_NAME = 'hirocamera-cache-v5';
+// HIROcamera Service Worker (Cache Version v6)
+const CACHE_NAME = 'hirocamera-cache-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
