@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <!-- HIROcamera series icon v4 -->
+  <!-- HIROcamera v5: ID/PW Auth + Account Settings + Admin PW Reset + PC Responsive + SW -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1041,6 +1041,309 @@
       opacity: 0;
       transition: opacity 0.15s ease-out;
     }
+
+    /* ===== 2-TAB AUTH GATE ===== */
+    .gate-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--navy-deep);
+      border: 1px solid var(--navy-border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+
+    .gate-tab-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: transparent;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .gate-tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-main));
+      color: var(--navy-deep);
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+    }
+
+    .gate-msg {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .gate-msg-error {
+      background: rgba(185, 28, 28, 0.25);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+    }
+    .gate-msg-info {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-light);
+    }
+
+    /* ===== HEADER ACCOUNT BUTTON & ALERT BADGE ===== */
+    .top-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .account-btn {
+      position: relative;
+      background: var(--navy-elev);
+      border: 1px solid var(--gold-main);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      line-height: 1;
+    }
+    .account-btn:active { transform: scale(0.95); }
+
+    .account-alert-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ===== STATUS BANNERS & ADMIN MEMBER BADGES ===== */
+    .status-banner {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .status-banner-warn {
+      background: rgba(212, 175, 55, 0.2);
+      border: 1.5px solid var(--gold-light);
+      color: var(--gold-light);
+    }
+    .status-banner-info {
+      background: var(--navy-card);
+      border: 1px solid var(--gold-main);
+      color: var(--white);
+    }
+    .status-banner-ok {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid #10b981;
+      color: #a7f3d0;
+    }
+
+    .pw-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 99px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .pw-pill-ok {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+    }
+    .pw-pill-temp {
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+    }
+    .pw-pill-none {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #f87171;
+      color: #fca5a5;
+    }
+    .role-pill-admin {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-main));
+      color: var(--navy-deep);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    #modalAccount { z-index: 175; }
+    #modalAdminResetPw { z-index: 195; }
+
+    /* ===== WORKSPACE BODY WRAPPER (Mobile: vertical column) ===== */
+    .workspace-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .camera-stage {
+      min-height: 0;
+    }
+    .bottom-dock {
+      flex-shrink: 0;
+    }
+
+    /* ===== PC / TABLET RESPONSIVE LAYOUT (>= 768px) ===== */
+    @media (min-width: 768px) {
+      body {
+        background: radial-gradient(circle at top, #132c57 0%, #061024 72%);
+      }
+
+      #appMain {
+        max-width: 980px;
+        margin: 0 auto;
+        border-left: 1px solid rgba(212, 175, 55, 0.35);
+        border-right: 1px solid rgba(212, 175, 55, 0.35);
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.72);
+      }
+
+      .top-bar {
+        padding: 10px 16px 8px 16px;
+        gap: 7px;
+      }
+
+      .app-title {
+        font-size: 17px;
+      }
+
+      .mode-pill {
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+
+      .menu-btn {
+        padding: 6px 13px;
+        font-size: 12.5px;
+      }
+
+      .account-btn {
+        padding: 6px 10px;
+        font-size: 14px;
+      }
+
+      .workspace-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 310px;
+        overflow: hidden;
+      }
+
+      .camera-stage {
+        height: 100%;
+        border-right: 1.5px solid rgba(212, 175, 55, 0.4);
+      }
+
+      .bottom-dock {
+        border-top: none;
+        padding: 14px 14px 16px 14px;
+        justify-content: space-between;
+        overflow-y: auto;
+        gap: 12px;
+      }
+
+      .bottom-dock #stepStrip {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        align-content: flex-start;
+        gap: 6px;
+      }
+
+      .bottom-dock .step-chip,
+      .bottom-dock .step-edit-chip {
+        font-size: 11.5px;
+        padding: 6px 10px;
+      }
+
+      .bottom-dock .action-row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .bottom-dock .shutter-btn {
+        align-self: center;
+        order: -1;
+        width: 72px;
+        height: 72px;
+        margin: 4px 0;
+      }
+
+      .bottom-dock .gallery-btn {
+        padding: 9px 11px;
+      }
+
+      .bottom-dock .export-stack {
+        gap: 7px;
+      }
+
+      .bottom-dock .export-btn {
+        padding: 9px 10px;
+        font-size: 11.5px;
+      }
+
+      .gate-card {
+        max-width: 460px;
+        padding: 28px 24px;
+      }
+
+      .modal-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+
+      .modal-box {
+        max-width: 660px;
+        max-height: 88vh;
+      }
+
+      #modalGallery .modal-box,
+      #modalUserAdmin .modal-box,
+      #modalPdfPreview .modal-box {
+        max-width: 780px;
+      }
+
+      .photo-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      #userRequestList {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1053,11 +1356,38 @@
     <div class="gate-card">
       <div class="gate-logo">
         <span>📷 HIROcamera</span>
-        
       </div>
       <div class="gate-sub">縦持4:3撮影・写真付Excel・SHA-256改ざん検知・図形書込・個別工事配信</div>
 
-      <div id="gateFormBox">
+      <!-- 2タブ切替（承認待ち／停止表示中は非表示） -->
+      <div id="gateTabsWrap" class="gate-tabs">
+        <button type="button" class="gate-tab-btn active" data-gatetab="login">🔑 ID・PWログイン</button>
+        <button type="button" class="gate-tab-btn" data-gatetab="register">📝 新規申請・初回登録</button>
+      </div>
+
+      <div id="gateLoginMsg" class="gate-msg gate-msg-error hidden"></div>
+
+      <!-- タブ①：ID・PWログイン -->
+      <div id="gateLoginBox">
+        <div class="form-group">
+          <label class="form-label">ログインID（大文字・小文字は区別しません）</label>
+          <input id="loginIdInput" type="text" class="form-input" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="例：yamada01" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">パスワード</label>
+          <input id="loginPwInput" type="password" class="form-input" autocomplete="current-password" placeholder="パスワードを入力" />
+        </div>
+        <button id="btnIdPwLogin" class="btn btn-primary btn-block" style="margin-top:6px;">
+          🔑 ログインしてアカウントを引き継ぐ
+        </button>
+        <div style="font-size:10.5px;color:#cbd5e1;line-height:1.5;margin-top:9px;text-align:center;">
+          PC・別端末・機種変更時も同じID・PWでそのまま引き継げます。<br>
+          忘れた場合は管理者へ仮パスワード発行をご依頼ください。
+        </div>
+      </div>
+
+      <!-- タブ②：新規申請・初回登録 -->
+      <div id="gateFormBox" class="hidden">
         <div class="form-group">
           <label class="form-label">お名前（必須）</label>
           <input id="reqName" type="text" class="form-input" placeholder="例：山田 太郎" />
@@ -1070,11 +1400,29 @@
           <label class="form-label">担当工種・備考（任意）</label>
           <input id="reqNote" type="text" class="form-input" placeholder="例：外壁塗装・屋上防水担当" />
         </div>
-        <button id="btnSubmitReq" class="btn btn-primary btn-block" style="margin-top:6px;">
-          📩 利用申請を送信する
+        <div class="form-group">
+          <label class="form-label">希望ログインID（必須・スペース不可・重複不可）</label>
+          <input id="reqLoginId" type="text" class="form-input" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="例：yamada01" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">パスワード（4文字以上）</label>
+            <input id="reqPassword" type="password" class="form-input" autocomplete="new-password" placeholder="4文字以上" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">確認用パスワード</label>
+            <input id="reqPasswordConfirm" type="password" class="form-input" autocomplete="new-password" placeholder="もう一度入力" />
+          </div>
+        </div>
+        <button id="btnSubmitReq" class="btn btn-primary btn-block" style="margin-top:4px;">
+          📩 利用申請・初回登録を送信する
         </button>
+        <div style="font-size:10px;color:#cbd5e1;line-height:1.45;margin-top:8px;text-align:center;">
+          ※すでに招待済みでPW未設定のアカウントと一致する場合は、自動で紐付けて引き継ぎます。
+        </div>
       </div>
 
+      <!-- 承認待ち画面 -->
       <div id="gatePendingBox" class="hidden" style="text-align:center;padding:10px 0;">
         <div style="font-size:34px;margin-bottom:6px;">⏳</div>
         <div style="font-size:15px;font-weight:800;margin-bottom:6px;">管理者の承認待ちです</div>
@@ -1082,18 +1430,21 @@
           利用申請を受け付けました。<br>管理者が承認するとカメラ画面が開きます。
         </div>
         <div id="pendingDeviceInfo" style="font-size:10px;color:#94a3b8;margin-bottom:12px;"></div>
-        <button id="btnRecheckStatus" class="btn btn-amber btn-block">🔄 承認状態を確認する</button>
+        <button id="btnRecheckStatus" class="btn btn-amber btn-block" style="margin-bottom:8px;">🔄 承認状態を確認する</button>
+        <button id="btnBackToLoginFromPending" class="btn btn-ghost btn-sm btn-block">🔑 別アカウントでログイン／入力へ戻る</button>
       </div>
 
+      <!-- 利用停止画面 -->
       <div id="gateRevokedBox" class="hidden" style="text-align:center;padding:10px 0;">
         <div style="font-size:34px;margin-bottom:6px;">⛔</div>
-        <div style="font-size:15px;font-weight:800;color:#fca5a5;margin-bottom:6px;">現在この端末は利用停止中です</div>
+        <div style="font-size:15px;font-weight:800;color:#fca5a5;margin-bottom:6px;">現在このアカウントは利用停止中です</div>
         <div style="font-size:12px;color:#cbd5e1;margin-bottom:12px;">管理者へお問い合わせください。</div>
-        <button id="btnRecheckRevoked" class="btn btn-ghost btn-block">🔄 状態を再確認</button>
+        <button id="btnRecheckRevoked" class="btn btn-ghost btn-block" style="margin-bottom:8px;">🔄 状態を再確認</button>
+        <button id="btnBackToLoginFromRevoked" class="btn btn-ghost btn-sm btn-block">🔑 別アカウントでログイン</button>
       </div>
 
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid #334155;">
-        <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;font-weight:700;">👑 管理者ログイン（PIN入力）</div>
+        <div style="font-size:11px;color:#f3d576;margin-bottom:6px;font-weight:700;">👑 オーナーPIN認証（既存管理者UIDを自動引き継ぎ）</div>
         <div style="display:flex;gap:6px;">
           <input id="adminPinInput" type="password" class="form-input" placeholder="管理者PINを入力" style="padding:8px 10px;font-size:13px;" />
           <button id="btnAdminLogin" class="btn btn-ghost" style="white-space:nowrap;">解除</button>
@@ -1117,7 +1468,13 @@
           <button class="mode-pill" data-bmode="both">両方</button>
         </div>
 
-        <button id="btnOpenMenu" class="menu-btn">☰ メニュー</button>
+        <div class="top-actions-right">
+          <button id="btnOpenAccount" class="account-btn" aria-label="アカウント設定" title="アカウント設定">
+            👤
+            <span id="accountAlertBadge" class="account-alert-badge hidden">!</span>
+          </button>
+          <button id="btnOpenMenu" class="menu-btn">☰ メニュー</button>
+        </div>
       </div>
 
       <!-- 1段目：マイ工事バー（個別配信された工事も自動反映） -->
@@ -1138,6 +1495,7 @@
       </div>
     </div>
 
+    <div class="workspace-body">
     <!-- Camera Stage with Aspect-Locked Capture Frame -->
     <div class="camera-stage" id="cameraStage">
       <div id="captureFrame">
@@ -1229,6 +1587,7 @@
           </button>
         </div>
       </div>
+    </div>
     </div>
   </div>
 
@@ -1630,8 +1989,11 @@
         <button id="btnOpenTamperFromMenu" class="btn btn-ghost btn-block" style="justify-content:flex-start;">
           🛡️ 改ざん検知・SHA-256原本検証
         </button>
+        <button id="btnOpenAccountFromMenu" class="btn btn-ghost btn-block" style="justify-content:flex-start;">
+          👤 アカウント設定（ID・パスワード・URLコピー・ログアウト）
+        </button>
         <button id="btnOpenUserAdmin" class="btn btn-amber btn-block hidden" style="justify-content:flex-start;">
-          👑 承認・ユーザー管理 ＆ 対象者への工事個別配信
+          👑 承認・ユーザー管理 ＆ 個別工事配信・PW再設定
         </button>
         <button id="btnResetDefaultWorkTypes" class="btn btn-ghost btn-block" style="justify-content:flex-start;">
           🔄 基本9工種・工程ボタンを初期状態に戻す
@@ -1716,6 +2078,140 @@
       </div>
       <div class="modal-footer">
         <button class="btn btn-ghost btn-block" data-close="modalUserAdmin" style="padding:11px;font-size:13px;">✕ 閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 9. MODAL: 👤 全承認メンバー共通 アカウント設定 ===== -->
+  <div id="modalAccount" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-header">
+        <span>👤 アカウント設定・引き継ぎ管理</span>
+        <button class="modal-close-btn" data-close="modalAccount">✕ 閉じる</button>
+      </div>
+      <div class="modal-body">
+        <div id="accStatusBanner" class="status-banner status-banner-info">
+          PC・別端末・機種変更時の引き継ぎ用にログインIDとパスワードを設定できます。
+        </div>
+
+        <div class="card-box" style="font-size:11px;display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span>アカウント権限：<strong id="accRoleLabel" style="color:#f3d576;">承認メンバー</strong></span>
+            <span id="accPwStateBadge" class="pw-pill pw-pill-none">PW未設定</span>
+          </div>
+          <div style="color:#94a3b8;font-size:10px;word-break:break-all;">
+            ユーザーID（uid）：<span id="accUidLabel">-</span>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div style="font-size:12px;font-weight:800;color:#f3d576;margin-bottom:8px;">
+            🔑 表示名・ログインID・パスワード設定
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">表示名（お名前・必須）</label>
+              <input id="accNameInput" type="text" class="form-input" placeholder="例：山田 太郎" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">会社名・所属</label>
+              <input id="accCompanyInput" type="text" class="form-input" placeholder="例：〇〇塗装工業" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ログインID（スペース不可・大文字小文字区別なし）</label>
+            <input id="accLoginIdInput" type="text" class="form-input" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="例：yamada01" />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">新しいパスワード（4文字以上）</label>
+              <input id="accNewPwInput" type="password" class="form-input" autocomplete="new-password" placeholder="変更時のみ入力" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">確認用パスワード</label>
+              <input id="accNewPwConfirmInput" type="password" class="form-input" autocomplete="new-password" placeholder="もう一度入力" />
+            </div>
+          </div>
+          <button id="btnSaveAccountSettings" class="btn btn-primary btn-block">
+            ✓ アカウント設定を保存する
+          </button>
+        </div>
+
+        <div class="card-box" style="border-color:#d4af37;">
+          <div style="font-size:12px;font-weight:800;color:#f3d576;margin-bottom:4px;">
+            💻 PC・別端末で開く方法
+          </div>
+          <div style="font-size:11px;color:#e2e8f0;line-height:1.5;margin-bottom:8px;">
+            下のURLをPCや別スマホのブラウザで開き、<strong>「🔑 ID・PWログイン」</strong>から同じログインIDとパスワードを入力するとアカウントを引き継げます。
+          </div>
+          <div id="accAppUrlText" style="font-size:10.5px;color:#f3d576;background:#0c1d3d;padding:6px 8px;border-radius:7px;word-break:break-all;margin-bottom:8px;border:1px solid #2a4a7f;">
+            https://hiroapp0617.github.io/hirocamera/
+          </div>
+          <button id="btnCopyAppUrlAccount" class="btn btn-amber btn-block btn-sm">
+            📋 アプリURLをコピー（PC・別端末で開く用）
+          </button>
+        </div>
+
+        <div class="card-box" style="border-color:#ef4444;">
+          <div style="font-size:12px;font-weight:800;color:#fecaca;margin-bottom:4px;">
+            🚪 ログアウト（別アカウントへ切替）
+          </div>
+          <div style="font-size:10.5px;color:#cbd5e1;line-height:1.45;margin-bottom:8px;">
+            ログアウトすると端末内の写真・ローカル設定をクリアし、別アカウントのデータと混ざらない状態でログイン画面へ戻ります。
+          </div>
+          <button id="btnLogoutAccount" class="btn btn-red btn-block btn-sm">
+            🚪 ログアウトして別アカウントへ切替
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-block" data-close="modalAccount" style="padding:11px;font-size:13px;">✕ 閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 10. MODAL: 🔑 オーナー用 仮パスワード発行・ID設定 ===== -->
+  <div id="modalAdminResetPw" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:500px;">
+      <div class="modal-header">
+        <span>🔑 PW再設定・仮パスワード発行</span>
+        <button class="modal-close-btn" data-close="modalAdminResetPw">✕ 閉じる</button>
+      </div>
+      <div class="modal-body">
+        <div id="resetTargetUserInfo" class="card-box" style="font-size:12px;line-height:1.5;"></div>
+
+        <div class="card-box">
+          <div class="form-group">
+            <label class="form-label">ログインIDの確認・設定（未設定の人もここで付与可能）</label>
+            <input id="resetTargetLoginId" type="text" class="form-input" autocapitalize="none" spellcheck="false" placeholder="例：yamada01" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">仮パスワード（自動生成または手動入力・4文字以上）</label>
+            <div style="display:flex;gap:6px;">
+              <input id="resetTempPwInput" type="text" class="form-input" autocapitalize="none" spellcheck="false" placeholder="例：K7M4P9" style="font-family:monospace;font-size:15px;font-weight:800;letter-spacing:1.5px;" />
+              <button id="btnGenTempPw" type="button" class="btn btn-amber btn-sm" style="white-space:nowrap;">🎲 自動生成</button>
+            </div>
+          </div>
+          <div style="font-size:10.5px;color:#cbd5e1;line-height:1.45;margin-bottom:8px;">
+            ※確定すると対象ユーザーのログインID・パスワードハッシュ・仮PWフラグのみ上書きします（本人の既存データや配信工事は一切消えません）。
+          </div>
+          <button id="btnConfirmResetPw" class="btn btn-primary btn-block">
+            ✓ 仮パスワードを確定・発行する
+          </button>
+        </div>
+
+        <div id="resetResultBox" class="card-box hidden" style="border-color:#d4af37;">
+          <div style="font-size:12px;font-weight:800;color:#f3d576;margin-bottom:6px;">
+            ✅ 仮パスワードを発行しました（そのままLINEで送信できます）
+          </div>
+          <textarea id="resetLinePreview" class="form-input" rows="8" readonly style="font-size:11.5px;line-height:1.5;margin-bottom:8px;resize:vertical;"></textarea>
+          <button id="btnCopyResetLineText" class="btn btn-green btn-block">
+            📋 LINE送信用テキストをコピー
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-block" data-close="modalAdminResetPw" style="padding:11px;font-size:13px;">✕ 閉じる</button>
       </div>
     </div>
   </div>
@@ -1878,6 +2374,74 @@
       });
     }
 
+    async function clearAllPhotosInDB() {
+      try {
+        if (!dbInstance) await openPhotoDB();
+        await new Promise((resolve) => {
+          const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (e) {}
+      photosCache = [];
+      updatePhotoBadges();
+    }
+
+    function createDefaultProjects() {
+      return [
+        { id: 'proj_1', name: 'A工事（〇〇団地 外壁改修工事）', contractor: '株式会社HIRO建設' },
+        { id: 'proj_2', name: 'B工事（△△ビル 大規模修繕工事）', contractor: '株式会社HIRO建設' }
+      ];
+    }
+
+    function createDefaultAppState(projList, catList) {
+      const p0 = projList[0] || { id: 'proj_1', contractor: '株式会社HIRO建設' };
+      const wt3 = catList[3] || catList[0];
+      return {
+        projectId: p0.id,
+        workCatId: wt3.id,
+        workTitle: wt3.workTitle,
+        step: (wt3.steps && wt3.steps[0]) || '現状',
+        location: '1号棟 南面 3F',
+        detail: wt3.detail,
+        date: todayStr(),
+        contractor: p0.contractor || '株式会社HIRO建設',
+        boardTheme: 'navy',
+        boardMode: 'with',
+        boardScale: 1.0,
+        aspectRatio: '4:3',
+        boardPos: { rx: 0.03, ry: 0.45 },
+        cameraZoom: 1.0,
+        flashMode: 'auto'
+      };
+    }
+
+    async function clearLocalUserData(regenerateDeviceId = false) {
+      await clearAllPhotosInDB();
+      try {
+        localStorage.removeItem(LS_KEYS.AUTH);
+        localStorage.removeItem(LS_KEYS.PROJECTS);
+        localStorage.removeItem(LS_KEYS.WORK_CATS);
+        localStorage.removeItem(LS_KEYS.STATE);
+        localStorage.removeItem(LS_KEYS.REQUESTS);
+        if (regenerateDeviceId) {
+          localStorage.removeItem(LS_KEYS.DEVICE_ID);
+        }
+      } catch (e) {}
+
+      if (regenerateDeviceId) {
+        deviceId = 'DEV-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Date.now().toString(36).slice(-4).toUpperCase();
+        safeSet(LS_KEYS.DEVICE_ID, deviceId);
+      }
+
+      authCache = { role: 'guest', status: 'none', name: '', company: '', loginId: '', hasPw: false, mustChangePw: false };
+      projects = createDefaultProjects();
+      workCategories = cloneDefaultWorkCategories();
+      appState = createDefaultAppState(projects, workCategories);
+      selectedPhotoIds.clear();
+    }
+
     // 写真レコードから指定タイプ（best / board / raw）のDataURLを取得
     function getPhotoDataUrl(ph, variant = 'best') {
       if (variant === 'raw') return ph.rawDataUrl || ph.dataUrl;
@@ -1955,6 +2519,46 @@
       return sha256PureJs(uint8Bytes);
     }
 
+    const AUTH_PW_PREFIX = 'HIROcamera::AUTH_v1::';
+
+    function normalizeLoginId(val) {
+      return String(val || '').trim().toLowerCase();
+    }
+
+    function isValidLoginId(val) {
+      const s = String(val || '').trim();
+      return s.length >= 2 && !/\s/.test(s);
+    }
+
+    function isUserSuspended(status) {
+      return status === 'revoked' || status === 'suspended';
+    }
+
+    async function hashPassword(plainPw) {
+      const bytes = new TextEncoder().encode(AUTH_PW_PREFIX + String(plainPw));
+      return await computeSha256Hex(bytes);
+    }
+
+    function generateTempPassword(len = 6) {
+      // 紛らわしい文字（0, O, o, 1, I, l）を除外した英数字
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(len);
+        window.crypto.getRandomValues(arr);
+        for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+      } else {
+        for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
     // =========================================================================
     // 4. UIヘルパー・モーダル
     // =========================================================================
@@ -1982,15 +2586,19 @@
     });
 
     // =========================================================================
-    // 5. Firebase Realtime Database同期（認証＆対象者個別工事配信）
+    // 5. Firebase Realtime Database同期（認証・ID/PW引き継ぎ・個別工事配信）
     // =========================================================================
+    let lastCloudSyncOk = false;
+    let currentGateTab = 'login';
+    let promptedTempPwThisSession = false;
+
     function cleanFirebaseBaseUrl(url) {
       return url ? url.trim().replace(/\/+$/, '') : '';
     }
 
     async function syncRequestsFromCloud() {
       const base = cleanFirebaseBaseUrl(cloudDbUrl);
-      if (!base) return userRequests;
+      if (!base) { lastCloudSyncOk = false; return userRequests; }
       try {
         const res = await fetch(`${base}/requests.json?t=${Date.now()}`);
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -2004,8 +2612,10 @@
         list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         userRequests = list;
         safeSet(LS_KEYS.REQUESTS, userRequests);
+        lastCloudSyncOk = true;
         return list;
       } catch (err) {
+        lastCloudSyncOk = false;
         return userRequests;
       }
     }
@@ -2013,13 +2623,27 @@
     async function pushRequestToCloud(reqObj) {
       const base = cleanFirebaseBaseUrl(cloudDbUrl);
       const idx = userRequests.findIndex(r => r.id === reqObj.id);
-      if (idx >= 0) userRequests[idx] = reqObj;
+      if (idx >= 0) userRequests[idx] = { ...userRequests[idx], ...reqObj };
       else userRequests.unshift(reqObj);
       safeSet(LS_KEYS.REQUESTS, userRequests);
       if (!base) return true;
       try {
         const res = await fetch(`${base}/requests/${encodeURIComponent(reqObj.id)}.json`, {
           method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reqObj)
+        });
+        return res.ok;
+      } catch (err) { return false; }
+    }
+
+    async function patchRequestInCloud(reqId, partialObj) {
+      const base = cleanFirebaseBaseUrl(cloudDbUrl);
+      const idx = userRequests.findIndex(r => r.id === reqId);
+      if (idx >= 0) userRequests[idx] = { ...userRequests[idx], ...partialObj };
+      safeSet(LS_KEYS.REQUESTS, userRequests);
+      if (!base) return true;
+      try {
+        const res = await fetch(`${base}/requests/${encodeURIComponent(reqId)}.json`, {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(partialObj)
         });
         return res.ok;
       } catch (err) { return false; }
@@ -2033,7 +2657,7 @@
       try { await fetch(`${base}/requests/${encodeURIComponent(reqId)}.json`, { method: 'DELETE' }); } catch (e) {}
     }
 
-    // 自分（deviceId）宛てに管理者から個別配信された工事だけを取得して反映
+    // 自分（deviceId = uid）宛てに管理者から個別配信された工事だけを取得して反映
     async function syncMyAssignedProjects(silent = false) {
       const base = cleanFirebaseBaseUrl(cloudDbUrl);
       if (!base) return 0;
@@ -2073,9 +2697,105 @@
       }
     }
 
+    function getCurrentUserRecord() {
+      return userRequests.find(r => r.id === deviceId || r.deviceId === deviceId) || null;
+    }
+
+    function syncAuthCacheFromRecord(rec) {
+      if (!rec) return;
+      if (rec.role === 'admin') authCache.role = 'admin';
+      else if (authCache.role !== 'admin') authCache.role = rec.role || 'user';
+      authCache.status = rec.status || authCache.status;
+      authCache.name = rec.name || authCache.name;
+      authCache.company = rec.company || authCache.company;
+      authCache.loginId = rec.loginId || '';
+      authCache.hasPw = !!rec.pwHash;
+      authCache.mustChangePw = !!rec.mustChangePw;
+      safeSet(LS_KEYS.AUTH, authCache);
+    }
+
+    function updateAccountAlertBadge() {
+      const badge = document.getElementById('accountAlertBadge');
+      if (!badge) return;
+      const rec = getCurrentUserRecord();
+      const loginIdVal = rec ? (rec.loginId || '') : (authCache.loginId || '');
+      const hasPwVal = rec ? !!rec.pwHash : !!authCache.hasPw;
+      const mustChgVal = rec ? !!rec.mustChangePw : !!authCache.mustChangePw;
+      const needAttention = !loginIdVal || !hasPwVal || mustChgVal;
+      badge.classList.toggle('hidden', !needAttention);
+    }
+
+    function showGateMessage(msg, type = 'error') {
+      const el = document.getElementById('gateLoginMsg');
+      if (!el) return;
+      if (!msg) {
+        el.classList.add('hidden');
+        el.textContent = '';
+        return;
+      }
+      el.className = 'gate-msg ' + (type === 'info' ? 'gate-msg-info' : 'gate-msg-error');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function switchGateTab(tabName) {
+      currentGateTab = tabName === 'register' ? 'register' : 'login';
+      document.querySelectorAll('.gate-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-gatetab') === currentGateTab);
+      });
+      document.getElementById('gateLoginBox').classList.toggle('hidden', currentGateTab !== 'login');
+      document.getElementById('gateFormBox').classList.toggle('hidden', currentGateTab !== 'register');
+      showGateMessage('');
+    }
+
+    document.querySelectorAll('.gate-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchGateTab(btn.getAttribute('data-gatetab'));
+      });
+    });
+
+    async function ensureAdminRecordInCloud() {
+      const list = await syncRequestsFromCloud();
+      if (!lastCloudSyncOk) {
+        updateAccountAlertBadge();
+        return;
+      }
+      let mine = list.find(r => r.id === deviceId || r.deviceId === deviceId);
+      if (mine) {
+        if (mine.role !== 'admin') {
+          await patchRequestInCloud(mine.id, { role: 'admin', status: 'approved' });
+          mine = getCurrentUserRecord();
+        }
+        syncAuthCacheFromRecord(mine);
+      } else {
+        const anyAdmin = list.find(r => r.role === 'admin');
+        if (!anyAdmin) {
+          const adminObj = {
+            id: deviceId,
+            deviceId,
+            name: authCache.name || '管理者',
+            company: authCache.company || 'HIROes',
+            note: 'オーナー',
+            role: 'admin',
+            status: 'approved',
+            createdAt: Date.now()
+          };
+          await pushRequestToCloud(adminObj);
+          syncAuthCacheFromRecord(adminObj);
+        }
+      }
+      updateAccountAlertBadge();
+      if (authCache.mustChangePw && !promptedTempPwThisSession) {
+        promptedTempPwThisSession = true;
+        openAccountModal(true);
+      }
+    }
+
     async function evaluateAccessGate() {
       const gate = document.getElementById('accessGate');
       const main = document.getElementById('appMain');
+      const tabsWrap = document.getElementById('gateTabsWrap');
+      const loginBox = document.getElementById('gateLoginBox');
       const formBox = document.getElementById('gateFormBox');
       const pendingBox = document.getElementById('gatePendingBox');
       const revokedBox = document.getElementById('gateRevokedBox');
@@ -2085,75 +2805,511 @@
         main.classList.remove('hidden');
         document.getElementById('btnOpenUserAdmin').classList.remove('hidden');
         initCameraAndUI();
+        updateAccountAlertBadge();
+        ensureAdminRecordInCloud();
         return;
       }
 
       const list = await syncRequestsFromCloud();
       const mine = list.find(r => r.id === deviceId || r.deviceId === deviceId);
       if (mine) {
-        authCache.status = mine.status;
-        authCache.name = mine.name;
-        authCache.company = mine.company;
-        safeSet(LS_KEYS.AUTH, authCache);
+        syncAuthCacheFromRecord(mine);
+      }
+
+      if (authCache.role === 'admin') {
+        gate.classList.add('hidden');
+        main.classList.remove('hidden');
+        document.getElementById('btnOpenUserAdmin').classList.remove('hidden');
+        initCameraAndUI();
+        updateAccountAlertBadge();
+        if (authCache.mustChangePw && !promptedTempPwThisSession) {
+          promptedTempPwThisSession = true;
+          openAccountModal(true);
+        }
+        return;
       }
 
       if (authCache.status === 'approved') {
         gate.classList.add('hidden');
         main.classList.remove('hidden');
+        document.getElementById('btnOpenUserAdmin').classList.add('hidden');
         initCameraAndUI();
+        updateAccountAlertBadge();
+        if (authCache.mustChangePw && !promptedTempPwThisSession) {
+          promptedTempPwThisSession = true;
+          openAccountModal(true);
+        }
         return;
       }
 
       gate.classList.remove('hidden');
       main.classList.add('hidden');
+      tabsWrap.classList.add('hidden');
+      loginBox.classList.add('hidden');
       formBox.classList.add('hidden');
       pendingBox.classList.add('hidden');
       revokedBox.classList.add('hidden');
+      showGateMessage('');
 
       if (authCache.status === 'pending') {
         pendingBox.classList.remove('hidden');
         document.getElementById('pendingDeviceInfo').textContent = `申請者: ${authCache.name}（${authCache.company}） / ID: ${deviceId}`;
-      } else if (authCache.status === 'revoked') {
+      } else if (isUserSuspended(authCache.status)) {
         revokedBox.classList.remove('hidden');
       } else {
-        formBox.classList.remove('hidden');
+        tabsWrap.classList.remove('hidden');
+        switchGateTab(currentGateTab);
       }
     }
 
+    // タブ①：ID・PWログイン（同一uid復元・仮PW自動誘導）
+    document.getElementById('btnIdPwLogin').addEventListener('click', async () => {
+      const loginIdRaw = document.getElementById('loginIdInput').value.trim();
+      const pwRaw = document.getElementById('loginPwInput').value;
+      showGateMessage('');
+
+      if (!loginIdRaw || !pwRaw) {
+        showGateMessage('ログインIDとパスワードを入力してください。');
+        return;
+      }
+
+      showToast('認証情報を確認中...');
+      const list = await syncRequestsFromCloud();
+      if (!lastCloudSyncOk) {
+        showGateMessage('クラウドに接続できませんでした。インターネット接続を確認してもう一度お試しください。');
+        return;
+      }
+
+      const targetIdLower = normalizeLoginId(loginIdRaw);
+      const matched = list.find(r => normalizeLoginId(r.loginId) === targetIdLower);
+      if (!matched || !matched.pwHash) {
+        showGateMessage('ログインIDまたはパスワードが正しくありません。');
+        return;
+      }
+
+      const inputHash = await hashPassword(pwRaw);
+      if (inputHash !== matched.pwHash) {
+        showGateMessage('ログインIDまたはパスワードが正しくありません。');
+        return;
+      }
+
+      // 別アカウントが同じ端末に残っていた場合はローカルデータを完全クリアして混在防止
+      const prevUid = deviceId;
+      if (prevUid && prevUid !== matched.id) {
+        await clearLocalUserData(false);
+        cameraInitialized = false;
+      }
+
+      deviceId = matched.id;
+      safeSet(LS_KEYS.DEVICE_ID, deviceId);
+      syncAuthCacheFromRecord(matched);
+
+      document.getElementById('loginPwInput').value = '';
+
+      if (isUserSuspended(matched.status)) {
+        showToast('このアカウントは現在利用停止中です');
+        evaluateAccessGate();
+        return;
+      }
+
+      if (matched.status !== 'approved' && matched.role !== 'admin') {
+        showToast('管理者の承認待ちです');
+        evaluateAccessGate();
+        return;
+      }
+
+      promptedTempPwThisSession = false;
+      showToast(`🔓 ${matched.name} としてログインしました`);
+      await evaluateAccessGate();
+    });
+
+    // タブ②：新規申請・初回登録（招待済みPW未設定アカウントの自動紐付け対応）
     document.getElementById('btnSubmitReq').addEventListener('click', async () => {
       const name = document.getElementById('reqName').value.trim();
       const company = document.getElementById('reqCompany').value.trim();
       const note = document.getElementById('reqNote').value.trim();
-      if (!name || !company) { showToast('お名前と会社名を入力してください'); return; }
-      const reqObj = { id: deviceId, deviceId, name, company, note, status: 'pending', createdAt: Date.now() };
-      await pushRequestToCloud(reqObj);
-      authCache = { role: 'user', status: 'pending', name, company };
-      safeSet(LS_KEYS.AUTH, authCache);
+      const loginId = document.getElementById('reqLoginId').value.trim();
+      const pw = document.getElementById('reqPassword').value;
+      const pwConfirm = document.getElementById('reqPasswordConfirm').value;
+      showGateMessage('');
+
+      if (!name || !company) {
+        showGateMessage('お名前と会社名・所属を入力してください。');
+        return;
+      }
+      if (!isValidLoginId(loginId)) {
+        showGateMessage('希望ログインIDは2文字以上・スペースなしで入力してください。');
+        return;
+      }
+      if (!pw || pw.length < 4) {
+        showGateMessage('パスワードは4文字以上で入力してください。');
+        return;
+      }
+      if (pw !== pwConfirm) {
+        showGateMessage('確認用パスワードが一致しません。');
+        return;
+      }
+
+      showToast('申請内容を確認中...');
+      const list = await syncRequestsFromCloud();
+      if (!lastCloudSyncOk) {
+        showGateMessage('オフラインのため送信できません。インターネット接続を確認してください。');
+        return;
+      }
+
+      const loginIdLower = normalizeLoginId(loginId);
+
+      // すでに招待済み／登録済みでパスワード未設定のアカウントに一致するか判定
+      const invitedMatch = list.find(r => {
+        if (r.pwHash) return false;
+        const sameUid = (r.id === deviceId || r.deviceId === deviceId);
+        const samePreLoginId = r.loginId && normalizeLoginId(r.loginId) === loginIdLower;
+        const sameNameAndCompany = (String(r.name || '').trim() === name && String(r.company || '').trim() === company);
+        return sameUid || samePreLoginId || sameNameAndCompany;
+      });
+
+      // 他ユーザーとのログインID重複チェック
+      const duplicate = list.find(r => {
+        if (invitedMatch && r.id === invitedMatch.id) return false;
+        return normalizeLoginId(r.loginId) === loginIdLower;
+      });
+      if (duplicate) {
+        showGateMessage('このログインIDはすでに使用されています。別のIDを入力してください。');
+        return;
+      }
+
+      const pwHash = await hashPassword(pw);
+
+      if (invitedMatch) {
+        // 既存アカウント（招待済み・PW未設定）にID・PWを紐付けてuidごと引き継ぎ
+        const prevUid = deviceId;
+        if (prevUid && prevUid !== invitedMatch.id) {
+          await clearLocalUserData(false);
+          cameraInitialized = false;
+        }
+        deviceId = invitedMatch.id;
+        safeSet(LS_KEYS.DEVICE_ID, deviceId);
+
+        const patchOk = await patchRequestInCloud(invitedMatch.id, {
+          name,
+          company,
+          note: note || invitedMatch.note || '',
+          loginId,
+          pwHash,
+          mustChangePw: false,
+          updatedAt: Date.now()
+        });
+        if (!patchOk) {
+          showGateMessage('登録の保存に失敗しました。通信環境を確認して再試行してください。');
+          return;
+        }
+        const updatedRec = getCurrentUserRecord() || { ...invitedMatch, name, company, loginId, pwHash, mustChangePw: false };
+        syncAuthCacheFromRecord(updatedRec);
+        document.getElementById('reqPassword').value = '';
+        document.getElementById('reqPasswordConfirm').value = '';
+        showToast('既存アカウントにID・パスワードを紐付けました');
+        await evaluateAccessGate();
+        return;
+      }
+
+      // 新規申請を作成
+      const reqObj = {
+        id: deviceId,
+        deviceId,
+        name,
+        company,
+        note,
+        role: 'user',
+        status: 'pending',
+        loginId,
+        pwHash,
+        mustChangePw: false,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      const pushed = await pushRequestToCloud(reqObj);
+      if (!pushed) {
+        showGateMessage('申請の送信に失敗しました。インターネット接続を確認してください。');
+        return;
+      }
+      syncAuthCacheFromRecord(reqObj);
+      document.getElementById('reqPassword').value = '';
+      document.getElementById('reqPasswordConfirm').value = '';
       showToast('利用申請を送信しました');
-      evaluateAccessGate();
+      await evaluateAccessGate();
     });
 
     document.getElementById('btnRecheckStatus').addEventListener('click', async () => {
       showToast('承認状態を確認中...');
       await evaluateAccessGate();
-      if (authCache.status !== 'approved') showToast('まだ承認待ちです');
+      if (authCache.status !== 'approved' && authCache.role !== 'admin') showToast('まだ承認待ちです');
     });
     document.getElementById('btnRecheckRevoked').addEventListener('click', () => evaluateAccessGate());
 
-    document.getElementById('btnAdminLogin').addEventListener('click', () => {
+    function returnToGateLoginTab() {
+      authCache = { role: 'guest', status: 'none', name: '', company: '', loginId: '', hasPw: false, mustChangePw: false };
+      safeSet(LS_KEYS.AUTH, authCache);
+      currentGateTab = 'login';
+      evaluateAccessGate();
+    }
+    document.getElementById('btnBackToLoginFromPending').addEventListener('click', returnToGateLoginTab);
+    document.getElementById('btnBackToLoginFromRevoked').addEventListener('click', returnToGateLoginTab);
+
+    // オーナーPIN認証（Firebase上に既存の管理者アカウントがあれば同一uidを自動引き継ぎ）
+    document.getElementById('btnAdminLogin').addEventListener('click', async () => {
       const val = document.getElementById('adminPinInput').value.trim();
-      if (val === adminPin || val === DEFAULT_ADMIN_PIN) {
-        authCache = { role: 'admin', status: 'approved', name: '管理者', company: 'HIROes' };
-        safeSet(LS_KEYS.AUTH, authCache);
-        showToast('管理者としてロックを解除しました');
-        evaluateAccessGate();
-      } else {
+      showGateMessage('');
+      if (val !== adminPin && val !== DEFAULT_ADMIN_PIN) {
         showToast('PINが一致しません');
+        return;
+      }
+
+      showToast('管理者アカウントを確認中...');
+      const list = await syncRequestsFromCloud();
+      const existingAdmin = list.find(r => r.role === 'admin');
+
+      if (existingAdmin) {
+        const prevUid = deviceId;
+        if (prevUid && prevUid !== existingAdmin.id) {
+          await clearLocalUserData(false);
+          cameraInitialized = false;
+        }
+        deviceId = existingAdmin.id;
+        safeSet(LS_KEYS.DEVICE_ID, deviceId);
+        syncAuthCacheFromRecord(existingAdmin);
+        authCache.role = 'admin';
+        authCache.status = 'approved';
+        safeSet(LS_KEYS.AUTH, authCache);
+        document.getElementById('adminPinInput').value = '';
+        showToast('👑 既存の管理者アカウントを引き継ぎました');
+      } else {
+        const adminObj = {
+          id: deviceId,
+          deviceId,
+          name: '管理者',
+          company: 'HIROes',
+          note: 'オーナー',
+          role: 'admin',
+          status: 'approved',
+          createdAt: Date.now()
+        };
+        await pushRequestToCloud(adminObj);
+        syncAuthCacheFromRecord(adminObj);
+        authCache.role = 'admin';
+        authCache.status = 'approved';
+        safeSet(LS_KEYS.AUTH, authCache);
+        document.getElementById('adminPinInput').value = '';
+        showToast('👑 管理者としてロックを解除しました');
+      }
+
+      promptedTempPwThisSession = false;
+      await evaluateAccessGate();
+    });
+
+    // === 👤 全承認メンバー共通「アカウント設定」モーダル ===
+    function openAccountModal(forceTempPwNotice = false) {
+      const rec = getCurrentUserRecord();
+      const curName = (rec && rec.name) || authCache.name || '';
+      const curCompany = (rec && rec.company) || authCache.company || '';
+      const curLoginId = (rec && rec.loginId) || authCache.loginId || '';
+      const hasPw = rec ? !!rec.pwHash : !!authCache.hasPw;
+      const mustChg = forceTempPwNotice || (rec ? !!rec.mustChangePw : !!authCache.mustChangePw);
+
+      document.getElementById('accUidLabel').textContent = deviceId;
+      document.getElementById('accRoleLabel').textContent = authCache.role === 'admin' ? '👑 オーナー（管理者）' : '承認メンバー';
+
+      const pwBadge = document.getElementById('accPwStateBadge');
+      pwBadge.className = 'pw-pill ' + (mustChg ? 'pw-pill-temp' : (hasPw ? 'pw-pill-ok' : 'pw-pill-none'));
+      pwBadge.textContent = mustChg ? '🔑 仮PW中（変更が必要）' : (hasPw ? '🔒 PW設定済' : '⚠️ PW未設定');
+
+      const banner = document.getElementById('accStatusBanner');
+      if (mustChg) {
+        banner.className = 'status-banner status-banner-warn';
+        banner.textContent = '⚠️ 仮パスワードでログイン中です。安全のため、下の欄からご自身の新しいパスワードへ変更して保存してください。';
+      } else if (!curLoginId || !hasPw) {
+        banner.className = 'status-banner status-banner-info';
+        banner.textContent = '💡 PC・別端末・機種変更時の引き継ぎ用に、ログインIDとパスワードを設定しておきましょう。';
+      } else {
+        banner.className = 'status-banner status-banner-ok';
+        banner.textContent = '✅ ログインID・パスワード設定済みです。PCや別のスマホから同じアカウントを引き継げます。';
+      }
+
+      document.getElementById('accNameInput').value = curName;
+      document.getElementById('accCompanyInput').value = curCompany;
+      document.getElementById('accLoginIdInput').value = curLoginId;
+      document.getElementById('accNewPwInput').value = '';
+      document.getElementById('accNewPwConfirmInput').value = '';
+
+      const publicUrl = location.href.startsWith('http') ? location.href.split('#')[0].split('?')[0] : SHARE_PUBLIC_URL;
+      document.getElementById('accAppUrlText').textContent = publicUrl;
+
+      openModal('modalAccount');
+    }
+
+    document.getElementById('btnOpenAccount').addEventListener('click', async () => {
+      openAccountModal(false);
+      await syncRequestsFromCloud();
+      const rec = getCurrentUserRecord();
+      if (rec) {
+        syncAuthCacheFromRecord(rec);
+        updateAccountAlertBadge();
       }
     });
 
+    document.getElementById('btnOpenAccountFromMenu').addEventListener('click', () => {
+      closeModal('modalMenu');
+      openAccountModal(false);
+    });
+
+    document.getElementById('btnSaveAccountSettings').addEventListener('click', async () => {
+      const name = document.getElementById('accNameInput').value.trim();
+      const company = document.getElementById('accCompanyInput').value.trim();
+      const loginId = document.getElementById('accLoginIdInput').value.trim();
+      const newPw = document.getElementById('accNewPwInput').value;
+      const newPwConfirm = document.getElementById('accNewPwConfirmInput').value;
+
+      if (!name) { showToast('表示名（お名前）を入力してください'); return; }
+      if (!isValidLoginId(loginId)) { showToast('ログインIDは2文字以上・スペースなしで入力してください'); return; }
+
+      const recBefore = getCurrentUserRecord();
+      const isMustChange = (recBefore && recBefore.mustChangePw) || authCache.mustChangePw;
+      const hasExistingPw = (recBefore && !!recBefore.pwHash) || !!authCache.hasPw;
+
+      if (isMustChange && !newPw) {
+        showToast('仮パスワードからご自身の新しいパスワードへ変更してください');
+        return;
+      }
+      if (!hasExistingPw && !newPw) {
+        showToast('初回設定のためパスワード（4文字以上）を入力してください');
+        return;
+      }
+      if (newPw) {
+        if (newPw.length < 4) { showToast('パスワードは4文字以上で入力してください'); return; }
+        if (newPw !== newPwConfirm) { showToast('確認用パスワードが一致しません'); return; }
+      }
+
+      showToast('アカウント設定を保存中...');
+      const list = await syncRequestsFromCloud();
+      if (!lastCloudSyncOk) {
+        showToast('⚠️ クラウドに接続できません。通信状態を確認してください');
+        return;
+      }
+
+      const loginIdLower = normalizeLoginId(loginId);
+      const dup = list.find(r => r.id !== deviceId && normalizeLoginId(r.loginId) === loginIdLower);
+      if (dup) {
+        showToast('このログインIDは他のメンバーが使用中です');
+        return;
+      }
+
+      const existing = list.find(r => r.id === deviceId || r.deviceId === deviceId);
+      const pwHash = newPw ? await hashPassword(newPw) : null;
+
+      let saveOk = false;
+      if (existing) {
+        const patchObj = {
+          name,
+          company,
+          loginId,
+          updatedAt: Date.now()
+        };
+        if (pwHash) {
+          patchObj.pwHash = pwHash;
+          patchObj.mustChangePw = false;
+        }
+        saveOk = await patchRequestInCloud(existing.id, patchObj);
+      } else {
+        const newRec = {
+          id: deviceId,
+          deviceId,
+          name,
+          company: company || (authCache.role === 'admin' ? 'HIROes' : ''),
+          note: authCache.role === 'admin' ? 'オーナー' : '',
+          role: authCache.role || 'user',
+          status: authCache.status || 'approved',
+          loginId,
+          pwHash: pwHash || '',
+          mustChangePw: false,
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+        saveOk = await pushRequestToCloud(newRec);
+      }
+
+      if (!saveOk) {
+        showToast('⚠️ 保存に失敗しました。通信環境を確認してください');
+        return;
+      }
+
+      authCache.name = name;
+      authCache.company = company;
+      authCache.loginId = loginId;
+      if (pwHash) {
+        authCache.hasPw = true;
+        authCache.mustChangePw = false;
+      }
+      safeSet(LS_KEYS.AUTH, authCache);
+      updateAccountAlertBadge();
+      closeModal('modalAccount');
+      showToast('✅ アカウント設定を保存しました');
+    });
+
+    document.getElementById('btnCopyAppUrlAccount').addEventListener('click', async () => {
+      const shareUrl = location.href.startsWith('http') ? location.href.split('#')[0].split('?')[0] : SHARE_PUBLIC_URL;
+      const loginIdCur = authCache.loginId || (getCurrentUserRecord() && getCurrentUserRecord().loginId) || '';
+      const msg = loginIdCur
+        ? `HIROcamera（PC・別端末アクセス用）\nURL：${shareUrl}\nログインID：${loginIdCur}`
+        : shareUrl;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('📋 アプリURLをコピーしました（PCブラウザで開けます）');
+      } catch (e) {
+        prompt('コピーしてPCや別端末で開いてください:', msg);
+      }
+    });
+
+    async function logoutCurrentAccount() {
+      const ok = confirm('ログアウトして別アカウントへ切り替えますか？\n\n※前ユーザーのデータが混ざらないよう、端末内の写真・ローカル設定をクリアしてログイン画面へ戻ります。\n（必要な写真がある場合は先にPDF／Excel／カメラロールへ保存してください）');
+      if (!ok) return;
+
+      closeModal('modalAccount');
+      closeModal('modalMenu');
+      closeModal('modalUserAdmin');
+
+      if (lowLightCheckTimer) {
+        clearInterval(lowLightCheckTimer);
+        lowLightCheckTimer = null;
+      }
+      await setHardwareTorch(false);
+      if (currentStream) {
+        currentStream.getTracks().forEach(t => t.stop());
+        currentStream = null;
+      }
+
+      document.getElementById('btnOpenUserAdmin').classList.add('hidden');
+      cameraInitialized = false;
+      promptedTempPwThisSession = false;
+      await clearLocalUserData(true);
+
+      document.getElementById('loginIdInput').value = '';
+      document.getElementById('loginPwInput').value = '';
+      currentGateTab = 'login';
+      await evaluateAccessGate();
+      showToast('🚪 ログアウトしました');
+    }
+
+    document.getElementById('btnLogoutAccount').addEventListener('click', logoutCurrentAccount);
+
+    // PC操作向け：Enterキーでログイン・PIN解除を実行
+    document.getElementById('loginPwInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('btnIdPwLogin').click();
+    });
+    document.getElementById('adminPinInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('btnAdminLogin').click();
+    });
+
     // =========================================================================
-    // 6. カメラ制御＆アスペクト比撮影枠（縦持ちのまま横4:3など）
+        // 6. カメラ制御＆アスペクト比撮影枠（縦持ちのまま横4:3など）
     // =========================================================================
     let currentStream = null;
     let facingMode = 'environment';
@@ -4376,6 +5532,118 @@ ${drawingRels.join('')}
       showToast(`🚀 選択した ${ok}名だけに工事「${projName}」を配信しました`);
     });
 
+    let resetTargetUser = null;
+
+    function openAdminResetPwModal(req) {
+      resetTargetUser = req;
+      const pwStateText = req.pwHash ? (req.mustChangePw ? '🔑 仮PW中' : '🔒 PW済') : '⚠️ PW未設定';
+      document.getElementById('resetTargetUserInfo').innerHTML = `
+        <div><strong>${escapeHtml(req.name)}</strong>（${escapeHtml(req.company || '未設定')}） ${req.role === 'admin' ? '<span class="role-pill-admin">管理者</span>' : ''}</div>
+        <div style="font-size:10.5px;color:#cbd5e1;margin-top:2px;">現在の状態：${pwStateText} ｜ uid：${escapeHtml(req.id)}</div>
+      `;
+      document.getElementById('resetTargetLoginId').value = req.loginId || '';
+      document.getElementById('resetTempPwInput').value = generateTempPassword(6);
+      document.getElementById('resetResultBox').classList.add('hidden');
+      document.getElementById('resetLinePreview').value = '';
+      openModal('modalAdminResetPw');
+    }
+
+    document.getElementById('btnGenTempPw').addEventListener('click', () => {
+      document.getElementById('resetTempPwInput').value = generateTempPassword(6);
+      showToast('新しい仮パスワードを生成しました');
+    });
+
+    document.getElementById('btnConfirmResetPw').addEventListener('click', async () => {
+      if (!resetTargetUser) return;
+      const loginId = document.getElementById('resetTargetLoginId').value.trim();
+      const tempPw = document.getElementById('resetTempPwInput').value.trim();
+
+      if (!isValidLoginId(loginId)) {
+        showToast('ログインIDは2文字以上・スペースなしで入力してください');
+        return;
+      }
+      if (!tempPw || tempPw.length < 4) {
+        showToast('仮パスワードは4文字以上で入力してください');
+        return;
+      }
+
+      showToast('仮パスワードを発行中...');
+      const list = await syncRequestsFromCloud();
+      if (!lastCloudSyncOk) {
+        showToast('⚠️ クラウドに接続できません。通信状態を確認してください');
+        return;
+      }
+
+      const loginIdLower = normalizeLoginId(loginId);
+      const dup = list.find(r => r.id !== resetTargetUser.id && normalizeLoginId(r.loginId) === loginIdLower);
+      if (dup) {
+        showToast(`ログインID「${loginId}」は他のメンバー（${dup.name}）が使用中です`);
+        return;
+      }
+
+      const pwHash = await hashPassword(tempPw);
+      // 該当ユーザーの loginId / pwHash / mustChangePw: true のみ上書き（既存データ保護）
+      const ok = await patchRequestInCloud(resetTargetUser.id, {
+        loginId,
+        pwHash,
+        mustChangePw: true,
+        updatedAt: Date.now()
+      });
+
+      if (!ok) {
+        showToast('⚠️ 仮パスワードの保存に失敗しました');
+        return;
+      }
+
+      if (resetTargetUser.id === deviceId) {
+        authCache.loginId = loginId;
+        authCache.hasPw = true;
+        authCache.mustChangePw = true;
+        safeSet(LS_KEYS.AUTH, authCache);
+        updateAccountAlertBadge();
+      }
+
+      renderUserAdminList();
+
+      const appUrl = location.href.startsWith('http') ? location.href.split('#')[0].split('?')[0] : SHARE_PUBLIC_URL;
+      const lineText = [
+        `【HIROcamera ログイン情報・仮パスワードのご案内】`,
+        `${resetTargetUser.name} 様`,
+        ``,
+        `▼ アプリURL`,
+        appUrl,
+        ``,
+        `▼ ログインID`,
+        loginId,
+        ``,
+        `▼ 仮パスワード`,
+        tempPw,
+        ``,
+        `【ログイン手順】`,
+        `1. アプリを開き「🔑 ID・PWログイン」タブを選択`,
+        `2. 上のログインIDと仮パスワードでログイン`,
+        `3. ログイン直後に「👤 アカウント設定」が開きますので、ご自身の新しいパスワードへ変更して保存してください。`
+      ].join('\n');
+
+      document.getElementById('resetLinePreview').value = lineText;
+      document.getElementById('resetResultBox').classList.remove('hidden');
+      showToast('✅ 仮パスワードを発行しました');
+    });
+
+    document.getElementById('btnCopyResetLineText').addEventListener('click', async () => {
+      const txt = document.getElementById('resetLinePreview').value;
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('📋 LINE送信用テキストをコピーしました');
+      } catch (e) {
+        const ta = document.getElementById('resetLinePreview');
+        ta.select();
+        try { document.execCommand('copy'); showToast('📋 LINE送信用テキストをコピーしました'); }
+        catch (err) { prompt('コピーしてLINEで送信してください:', txt); }
+      }
+    });
+
     function renderUserAdminList() {
       renderPushTargetSection();
       const wrap = document.getElementById('userRequestList');
@@ -4389,27 +5657,61 @@ ${drawingRels.join('')}
 
       wrap.innerHTML = '';
       userRequests.forEach(req => {
-        const badgeText = req.status === 'approved' ? '✅ 承認済' : (req.status === 'revoked' ? '⛔ 利用停止' : '⏳ 申請中');
-        const badgeColor = req.status === 'approved' ? '#6ee7b7' : (req.status === 'revoked' ? '#fca5a5' : '#fcd34d');
+        const isSusp = isUserSuspended(req.status);
+        const badgeText = req.status === 'approved' ? '✅ 承認済' : (isSusp ? '⛔ 利用停止' : '⏳ 申請中');
+        const badgeColor = req.status === 'approved' ? '#6ee7b7' : (isSusp ? '#fca5a5' : '#fcd34d');
+        const pwPillClass = req.pwHash ? (req.mustChangePw ? 'pw-pill-temp' : 'pw-pill-ok') : 'pw-pill-none';
+        const pwPillLabel = req.pwHash ? (req.mustChangePw ? '🔑 仮PW中' : '🔒 PW済') : '⚠️ PW未設定';
+        const loginIdDisp = req.loginId ? escapeHtml(req.loginId) : '未設定';
+        const roleTag = req.role === 'admin' ? '<span class="role-pill-admin">👑 管理者</span>' : '';
+
         const card = document.createElement('div');
         card.className = 'card-box';
         card.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
-            <div>
-              <div style="font-size:13px;font-weight:800;">${req.name}（${req.company}）</div>
-              <div style="font-size:10px;color:#94a3b8;">備考: ${req.note || 'なし'} ｜ ID: ${req.id}</div>
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:800;">${roleTag}${escapeHtml(req.name)}（${escapeHtml(req.company || '')}）</div>
+              <div style="font-size:11px;color:#f3d576;margin-top:3px;font-weight:700;">
+                ログインID: <span>${loginIdDisp}</span><span class="pw-pill ${pwPillClass}">${pwPillLabel}</span>
+              </div>
+              <div style="font-size:10px;color:#94a3b8;margin-top:2px;">備考: ${escapeHtml(req.note || 'なし')} ｜ uid: ${escapeHtml(req.id)}</div>
             </div>
-            <span style="font-size:11px;font-weight:800;color:${badgeColor};">${badgeText}</span>
+            <span style="font-size:11px;font-weight:800;color:${badgeColor};white-space:nowrap;">${badgeText}</span>
           </div>
-          <div style="display:flex;gap:6px;margin-top:8px;">
-            <button class="btn btn-green btn-sm act-approve">✓ 承認</button>
-            <button class="btn btn-red btn-sm act-revoke">⛔ 停止</button>
-            <button class="btn btn-ghost btn-sm act-delete">🗑️ 削除</button>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">
+            <button class="btn btn-green btn-xs act-approve">✓ 承認</button>
+            <button class="btn btn-amber btn-xs act-reset-pw">🔑 PW再設定</button>
+            <button class="btn btn-red btn-xs act-revoke">⛔ 停止</button>
+            <button class="btn btn-ghost btn-xs act-delete">🗑️ 削除</button>
           </div>
         `;
-        card.querySelector('.act-approve').addEventListener('click', async () => { req.status = 'approved'; await pushRequestToCloud(req); renderUserAdminList(); showToast(`${req.name} を承認しました`); });
-        card.querySelector('.act-revoke').addEventListener('click', async () => { req.status = 'revoked'; await pushRequestToCloud(req); renderUserAdminList(); showToast(`${req.name} を利用停止にしました`); });
-        card.querySelector('.act-delete').addEventListener('click', async () => { await deleteRequestFromCloud(req.id); renderUserAdminList(); showToast('削除しました'); });
+        card.querySelector('.act-approve').addEventListener('click', async () => {
+          await patchRequestInCloud(req.id, { status: 'approved', updatedAt: Date.now() });
+          renderUserAdminList();
+          showToast(`${req.name} を承認しました`);
+        });
+        card.querySelector('.act-reset-pw').addEventListener('click', () => {
+          openAdminResetPwModal(req);
+        });
+        card.querySelector('.act-revoke').addEventListener('click', async () => {
+          if (req.id === deviceId && req.role === 'admin') {
+            showToast('自分自身の管理者アカウントは停止できません');
+            return;
+          }
+          await patchRequestInCloud(req.id, { status: 'revoked', updatedAt: Date.now() });
+          renderUserAdminList();
+          showToast(`${req.name} を利用停止にしました`);
+        });
+        card.querySelector('.act-delete').addEventListener('click', async () => {
+          if (req.id === deviceId && req.role === 'admin') {
+            showToast('自分自身の管理者アカウントは削除できません');
+            return;
+          }
+          if (!confirm(`${req.name} を一覧から削除しますか？`)) return;
+          await deleteRequestFromCloud(req.id);
+          renderUserAdminList();
+          showToast('削除しました');
+        });
         wrap.appendChild(card);
       });
     }
@@ -4463,6 +5765,15 @@ ${drawingRels.join('')}
         // 起動時に自分宛ての個別配信工事だけ自動同期
         syncMyAssignedProjects(true);
       }
+    }
+
+    // Service Worker 登録（キャッシュバージョン更新連動）
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          if (reg && reg.update) reg.update();
+        }).catch(() => {});
+      });
     }
 
     evaluateAccessGate();
